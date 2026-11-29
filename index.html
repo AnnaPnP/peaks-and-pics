@@ -159,6 +159,17 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:
 .empty{text-align:center;color:var(--muted);padding:60px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* world map */
+#world{height:min(60vh,460px);background:var(--line);border:1px solid var(--line)}
+.pin svg{display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.pin path{fill:var(--accent);stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:transform .2s;transform-origin:12px 20px}
+.pin:hover path{transform:scale(1.25)}
+.leaflet-popup-content{margin:10px}
+a.pop{display:flex;flex-direction:column;gap:4px;color:#1b2125;text-decoration:none;font-family:var(--sans)}
+a.pop img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:4px}
+a.pop .eyebrow{font-size:10px;color:#6a747a}
+a.pop b{font-weight:500;font-size:15px;line-height:1.3}
+a.pop em{font-style:normal;font-size:12px;letter-spacing:.08em;color:#3c6474}
 /* real map */
 #map{height:min(70vh,520px);background:var(--line);border:1px solid var(--line)}
 .leaflet-container{font-family:var(--sans)}
@@ -184,9 +195,9 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:
 "use strict";
 var LANGS=["en","de","no"];
 var T={
- en:{home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"Mountain trips, country by country.",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
- de:{home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Bergtouren, Land für Land.",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
- no:{home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"Fjellturer, land for land.",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
+ en:{whereBeen:"Where I've been",readStory:"Read the story",home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"Mountain trips, country by country.",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
+ de:{whereBeen:"Wo ich unterwegs war",readStory:"Zur Geschichte",home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Bergtouren, Land für Land.",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
+ no:{whereBeen:"Hvor jeg har vært",readStory:"Les historien",home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"Fjellturer, land for land.",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
 };
 var MONTHS={en:"January February March April May June July August September October November December",de:"Januar Februar März April Mai Juni Juli August September Oktober November Dezember",no:"Januar Februar Mars April Mai Juni Juli August September Oktober November Desember"};
 var BASE=location.pathname.replace(/[^\/]*$/,"");
@@ -213,9 +224,10 @@ function renderNav(){
 }
 document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("[data-lang]");if(!b)return;state.lang=b.getAttribute("data-lang");try{localStorage.setItem("pp-lang",state.lang)}catch(_){}document.documentElement.lang=state.lang==="no"?"nb":state.lang;render()});
 
-var map=null;
+var map=null,world=null,startCache={};
 function render(){
   if(map){map.remove();map=null}
+  if(world){world.remove();world=null}
   renderNav();
   var r=route(),app=document.getElementById("app"),html,post=null;
   if(r==="blog")html=vBlog();else if(r==="portfolio")html=vPortfolio();else if(r==="about")html=vAbout();
@@ -225,6 +237,7 @@ function render(){
   app.innerHTML=html;
   markOrientation();
   if(post&&post.gpx)loadTrack(post);
+  if(document.getElementById("world"))drawWorld();
   document.title=post?L(post.title)+" — Peaks and Pics":"Peaks and Pics";
 }
 window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
@@ -238,6 +251,7 @@ function countryTiles(){
 function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t("noPosts"))+"</p>";var f=ps[0],c=country(f.country);
   var h='<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
   if(ps.length>1)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="grid">'+ps.slice(1,7).map(card).join("")+"</div>";
+  if(ps.some(function(p){return p.gpx||p.start}))h+='<div class="section-h"><span class="eyebrow">'+esc(t("whereBeen"))+'</span></div><div id="world"></div>';
   return h+'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()}
 function vBlog(){return'<h1 class="ph">'+esc(t("blog"))+'</h1><p class="sub">'+esc(t("blogSub"))+"</p>"+(state.stories.length?countryTiles():'<p class="empty">'+esc(t("noPosts"))+"</p>")}
 function vCountry(id){var c=country(id),ps=stories().filter(function(p){return p.country===id});if(!ps.length)return vBlog();
@@ -272,6 +286,28 @@ document.addEventListener("click",function(e){var el=e.target;
   if(el.closest(".lb")){if(el.closest("[data-lbn]"))lb.i=(lb.i+1)%lb.list.length;else if(el.closest("[data-lbp]"))lb.i=(lb.i-1+lb.list.length)%lb.list.length;else if(el.closest("[data-lbx]")||el.classList.contains("lb"))lb=null;else return;drawLb();return}
   var fig=el.closest("figure[data-lb]");if(!fig)return;var gal=fig.closest("[data-gallery]"),figs=gal.querySelectorAll("figure[data-lb]");
   lb={list:Array.prototype.map.call(figs,function(f){return f.querySelector("img").src}),i:Array.prototype.indexOf.call(figs,fig)};drawLb()});
+
+/* world map on the home page */
+function startOf(p){
+  if(Array.isArray(p.start)&&p.start.length>=2&&!isNaN(+p.start[0]))return Promise.resolve([+p.start[0],+p.start[1]]);
+  if(!p.gpx)return Promise.resolve(null);
+  if(startCache[p.gpx])return Promise.resolve(startCache[p.gpx]);
+  return fetch(asset(p.gpx)).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<(?:trkpt|rtept)[^>]*?lat="([-\d.]+)"[^>]*?lon="([-\d.]+)"/.exec(t)||/<(?:trkpt|rtept)[^>]*?lon="([-\d.]+)"[^>]*?lat="([-\d.]+)"/.exec(t);
+    if(!m)return null;var ll=/lat="[-\d.]+"[^>]*?lon=/.test(m[0])?[+m[1],+m[2]]:[+m[2],+m[1]];startCache[p.gpx]=ll;return ll}).catch(function(){return null})}
+function drawWorld(){
+  if(!window.L)return;var el=document.getElementById("world"),dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";
+  world=window.L.map(el,{scrollWheelZoom:false,worldCopyJump:true,minZoom:2,zoomSnap:.5}).setView([55,10],3);
+  window.L.tileLayer("https://{s}.basemaps.cartocdn.com/"+(dark?"dark_all":"light_all")+"/{z}/{x}/{y}{r}.png",{maxZoom:18,subdomains:"abcd",attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(world);
+  world.on("click",function(){world.scrollWheelZoom.enable()});
+  var me=world,ps=stories().filter(function(p){return p.gpx||p.start});
+  Promise.all(ps.map(function(p){return startOf(p).then(function(ll){return ll?{p:p,ll:ll}:null})})).then(function(list){
+    if(world!==me)return;list=list.filter(Boolean);if(!list.length)return;
+    var icon=window.L.divIcon({className:"pin",html:'<svg viewBox="0 0 24 22" width="24" height="22"><path d="M12 2 L22 20 H2 Z"/></svg>',iconSize:[24,22],iconAnchor:[12,20],popupAnchor:[0,-18]});
+    var pts=[];list.forEach(function(x){var p=x.p,c=country(p.country);pts.push(x.ll);
+      window.L.marker(x.ll,{icon:icon,title:L(p.title),riseOnHover:true}).addTo(world).bindPopup('<a class="pop" href="#post-'+esc(p.id)+'">'+(cover(p)?'<img alt="" src="'+esc(cover(p))+'">':"")+'<span class="eyebrow">'+esc(L(c.name))+(p.trip?" · "+esc(p.trip):"")+"</span><b>"+esc(L(p.title))+"</b><em>"+esc(t("readStory"))+" →</em></a>",{maxWidth:240,minWidth:200})});
+    if(pts.length===1)world.setView(pts[0],6);else world.fitBounds(pts,{padding:[50,50],maxZoom:7});
+  });
+}
 
 /* route: real map + elevation profile */
 function hav(a,b){var r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])*r,s=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)*Math.sin(dLo/2);return 12742*Math.asin(Math.sqrt(s))}

@@ -248,7 +248,7 @@ function vStory(orig){
       var pts=[];gs.forEach(function(g){pts=pts.concat(g.pts)});
       var text=gs.length===1&&fs.length===1?null:toGpx(pts,(s.title_en||"Route"));
       var whole=parseGpx(text||toGpx(pts,"r"));
-      gpxNew={text:text||toGpx(pts,s.title_en||"Route"),info:(gs.length>1?gs.length+" parts joined, ":"")+whole.n+" points, "+whole.km+" km"};
+      gpxNew={start:[+pts[0][0].toFixed(5),+pts[0][1].toFixed(5)],text:text||toGpx(pts,s.title_en||"Route"),info:(gs.length>1?gs.length+" parts joined, ":"")+whole.n+" points, "+whole.km+" km"};
       if(gs.length>1||!$("#distance").value)$("#distance").value=whole.km;if((gs.length>1||!$("#ascent").value)&&whole.hm)$("#ascent").value=whole.hm;gpxInfo();status("")});
   };
   $("#cancel").onclick=function(){status("");show("stories")};
@@ -266,7 +266,7 @@ function vStory(orig){
     var gpx=s.gpx||"";if(gpxNew){gpx="/tracks/"+key+"-"+stamp+".gpx";files.push({path:gpx.slice(1),text:gpxNew.text})}
     function num(v){v=parseFloat(v);return isNaN(v)?"":v}
     var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
-      distance:num($("#distance").value),ascent:num($("#ascent").value),duration:$("#duration").value.trim(),komoot:/^https:\/\//.test($("#komoot").value.trim())?$("#komoot").value.trim():"",gpx:gpx,photos:photosOut,
+      distance:num($("#distance").value),ascent:num($("#ascent").value),duration:$("#duration").value.trim(),komoot:/^https:\/\//.test($("#komoot").value.trim())?$("#komoot").value.trim():"",gpx:gpx,start:gpxNew?gpxNew.start:(s.start||""),photos:photosOut,
       text_en:(s.text_en||"").trim(),text_de:(s.text_de||"").trim(),text_no:(s.text_no||"").trim()};
     btn.disabled=true;btn.textContent="Saving…";status("Saving… please keep this page open.");
     Promise.all(files.map(function(f){return f.blob?f.blob.arrayBuffer().then(function(b){return{path:f.path,base64:b64(b)}}):f})).then(function(all){
