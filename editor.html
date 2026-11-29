@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Editor · Peaks and Pics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+:root{--bg:#f7f8f8;--surface:#fff;--fg:#1b2125;--muted:#6a747a;--line:#dde2e4;--accent:#3c6474;--ok:#2f6b45;--bad:#b4442f;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.5 var(--sans);padding:0 max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.logo{font-size:15px;letter-spacing:.34em;text-transform:uppercase;font-weight:400}
+.logo small{letter-spacing:.2em;color:var(--muted);margin-left:10px;font-size:11px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:1px solid transparent;padding:6px 10px;cursor:pointer;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+nav button[aria-current="true"]{color:var(--fg);border-color:var(--fg)}
+h1{font-weight:300;font-size:26px;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 18px}
+h2{font-weight:400;font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 12px}
+.btn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-decoration:none;color:var(--fg);display:inline-block}
+.btn:hover{border-color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--bad);border-color:currentColor}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img{width:72px;height:54px;object-fit:cover;background:var(--line);flex:none}
+.item .tx{flex:1;min-width:0}
+.item .tx b{font-weight:400;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tx span{font-size:13px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px clamp(14px,3vw,24px);margin-bottom:18px}
+.grid{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:0}
+label.f input,label.f select,label.f textarea{font-size:15px;letter-spacing:normal;text-transform:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:9px 10px;border-radius:0;width:100%}
+label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-height:1.55;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0;text-transform:none;letter-spacing:normal}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px;cursor:pointer;font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--fg)}
+.tabs i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ph{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;min-width:0}
+.ph .t{aspect-ratio:1;overflow:hidden;background:var(--line);position:relative}
+.ph .t img{width:100%;height:100%;object-fit:cover}
+.ph .t em{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:11px;padding:2px 6px}
+.ph .c{padding:6px;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.ph input[type=text]{font-size:12px;border:1px solid var(--line);background:var(--surface);padding:4px 6px;width:100%}
+.ph .acts{display:flex;gap:4px}
+.ph .acts button{font-size:12px;padding:3px 8px;border:1px solid var(--line);background:none;cursor:pointer}
+.ph label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.drop{display:block;border:1px dashed var(--muted);padding:22px;text-align:center;color:var(--muted);cursor:pointer;margin-top:12px}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--fg)}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.msg{padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface);margin-bottom:18px}
+.msg.ok{border-color:var(--ok)}.msg.bad{border-color:var(--bad)}
+ol.steps{padding-left:20px}
+ol.steps li{margin-bottom:8px}
+code{background:var(--surface);border:1px solid var(--line);padding:1px 5px}
+.swatch{display:flex;gap:8px;align-items:center}
+.swatch input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);background:var(--bg)}
+.confirm{border:1px solid var(--bad);padding:14px;background:var(--surface);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Peaks and Pics <small>Editor</small></div><nav id="nav" hidden>
+  <button type="button" data-v="stories">Stories</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button>
+  <a class="btn" href="./" target="_blank" rel="noopener" style="padding:6px 10px">View website ↗</a></nav></header>
+<div id="status"></div>
+<main id="view"><p>Loading…</p></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+(function(){
+"use strict";
+var OWNER="AnnaPnP",REPO="peaks-and-pics",BRANCH="main",API="https://api.github.com/repos/"+OWNER+"/"+REPO;
+var SITE=location.pathname.replace(/[^\/]*$/,"");
+var FONTS=["Jost","Montserrat","Raleway","Josefin Sans","Lato","Work Sans","Inter","Nunito Sans","Oswald","Cormorant Garamond","Playfair Display","Libre Baskerville","Lora","Merriweather","EB Garamond","Newsreader","Source Serif 4","DM Serif Display"];
+var SIZES=["small","medium","large","extra large"];
+var MONTHS="January February March April May June July August September October November December".split(" ");
+var token="";try{token=localStorage.getItem("pp-token")||""}catch(e){}
+var S={stories:[],countries:[],about:{},style:{},view:"stories"};
+
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function slug(s){return String(s||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/ø/g,"o").replace(/æ/g,"ae").replace(/å/g,"a").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"story"}
+function siteUrl(p){if(!p)return"";if(/^(blob:|data:|https:)/.test(p))return p;return SITE+String(p).replace(/^\/+/,"")}
+function status(html,kind){$("#status").innerHTML=html?'<div class="msg '+(kind||"")+'" role="status">'+html+"</div>":""}
+
+/* ---------- GitHub API ---------- */
+function gh(path,opt){opt=opt||{};var h={"Authorization":"Bearer "+token,"Accept":opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  if(opt.body)h["Content-Type"]="application/json";
+  return fetch((/^https:/.test(path)?path:API+path)+(opt.raw||opt.nocache?((path.indexOf("?")<0?"?":"&")+"t="+Date.now()):""),{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:"no-store"})
+   .then(function(r){if(r.status===404&&opt.allow404)return null;if(!r.ok)return r.text().then(function(t){var e=new Error("GitHub "+r.status);e.status=r.status;e.detail=t;throw e});return opt.raw?r.text():r.json()})}
+function readFile(path){return gh("/contents/"+encodeURI(path)+"?ref="+BRANCH,{raw:true,allow404:true})}
+function b64(buf){var b=new Uint8Array(buf),s="",i,ch=0x8000;for(i=0;i<b.length;i+=ch)s+=String.fromCharCode.apply(null,b.subarray(i,i+ch));return btoa(s)}
+function utf8b64(str){return b64(new TextEncoder().encode(str).buffer)}
+/* one commit with many files: files = [{path, text}|{path, base64}|{path, del:true}] */
+function commit(files,message,progress){
+  var head,baseTree;
+  return gh("/git/ref/heads/"+BRANCH,{nocache:true}).then(function(r){head=r.object.sha;return gh("/git/commits/"+head)}).then(function(c){baseTree=c.tree.sha;
+    var out=[],i=0;
+    function next(){if(i>=files.length)return Promise.resolve(out);var f=files[i++];
+      if(progress)progress(i,files.length);
+      if(f.del){out.push({path:f.path,mode:"100644",type:"blob",sha:null});return next()}
+      return gh("/git/blobs",{method:"POST",body:{content:f.base64||utf8b64(f.text),encoding:"base64"}}).then(function(b){out.push({path:f.path,mode:"100644",type:"blob",sha:b.sha});return next()})}
+    return next()}).then(function(tree){return gh("/git/trees",{method:"POST",body:{base_tree:baseTree,tree:tree}})})
+   .then(function(t){return gh("/git/commits",{method:"POST",body:{message:message,tree:t.sha,parents:[head]}})})
+   .then(function(c){return gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:{sha:c.sha}})});
+}
+function errText(e){if(e&&e.status===401)return"GitHub didn't accept your key. It may have expired. Log out and set up a new key.";if(e&&e.status===403)return"Your key isn't allowed to change the website. Make sure it has “Contents: Read and write” for peaks-and-pics.";if(e&&e.status===422)return"Someone else changed the website at the same moment. Reload this page and save again.";return"Saving didn't work ("+esc(e&&e.message||"error")+"). Check your internet connection and try again."}
+
+/* ---------- YAML ---------- */
+function parseFM(txt){var m=/^---\s*\n([\s\S]*?)\n---/.exec(txt||"");if(!m)return{};try{return jsyaml.load(m[1])||{}}catch(e){return{}}}
+function dumpFM(o){return"---\n"+jsyaml.dump(o,{lineWidth:-1,noRefs:true})+"---\n"}
+
+/* ---------- login ---------- */
+function vLogin(msg){
+  $("#nav").hidden=true;
+  $("#view").innerHTML=(msg?'<div class="msg bad">'+msg+"</div>":"")+
+  '<h1>Welcome</h1><div class="card"><h2>One-time setup on this computer</h2><p>The editor needs a key from GitHub so it can save to your website. You only do this once per computer.</p><ol class="steps">'+
+  '<li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (you must be signed in to GitHub).</li>'+
+  '<li><b>Token name:</b> type <code>Peaks and Pics editor</code>.</li>'+
+  '<li><b>Expiration:</b> choose the longest option offered.</li>'+
+  '<li><b>Repository access:</b> choose <b>Only select repositories</b> and pick <b>peaks-and-pics</b>.</li>'+
+  '<li><b>Permissions:</b> click <b>Add permissions</b> (or open <b>Repository permissions</b>), find <b>Contents</b> and set it to <b>Read and write</b>.</li>'+
+  '<li>Click <b>Generate token</b> at the bottom and copy the long code that starts with <code>github_pat_</code>.</li>'+
+  '<li>Paste it here and click <b>Connect</b>.</li></ol>'+
+  '<label class="f">Your GitHub key <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>'+
+  '<div class="row" style="margin-top:14px"><button class="btn primary" id="connect" type="button">Connect</button></div>'+
+  '<p class="hint">The key is stored only in this browser on this computer. Treat it like a password and don\'t share it.</p></div>';
+  $("#connect").onclick=function(){var v=$("#tok").value.trim();if(!v)return;token=v;this.disabled=true;
+    gh("").then(function(r){if(!r.permissions||!r.permissions.push)throw{status:403};try{localStorage.setItem("pp-token",token)}catch(e){}start()})
+    .catch(function(e){token="";vLogin(e&&e.status===403?"The key works, but it isn't allowed to change the website. Set <b>Contents</b> to <b>Read and write</b>.":"That key didn't work. Copy it again from GitHub, completely, and paste it.")})};
+}
+function logout(){try{localStorage.removeItem("pp-token")}catch(e){}token="";vLogin()}
+
+/* ---------- load ---------- */
+function start(){
+  status("");$("#view").innerHTML="<p>Loading your stories…</p>";
+  gh("/git/trees/"+BRANCH+"?recursive=1",{nocache:true}).then(function(t){
+    var paths=t.tree.filter(function(x){return x.type==="blob"&&/^_stories\/[^\/]+\.md$/.test(x.path)}).map(function(x){return x.path});
+    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml")]);
+  }).then(function(r){
+    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};
+    $("#nav").hidden=false;show(S.view);
+  }).catch(function(e){if(e&&(e.status===401||e.status===403))vLogin("Your key no longer works. Please set up a new one.");else $("#view").innerHTML='<div class="msg bad">Couldn\'t load your website. Check your internet connection and reload this page.</div>'});
+}
+$("#nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){status("");show(b.getAttribute("data-v"))}});
+function show(v){S.view=v;Array.prototype.forEach.call(document.querySelectorAll("#nav [data-v]"),function(b){b.setAttribute("aria-current",String(b.getAttribute("data-v")===v))});
+  if(v==="about")vAbout();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
+function cname(id){var c=S.countries.find(function(c){return c.id===id});return c?c.en:id||""}
+function sorted(){return S.stories.slice().sort(function(a,b){return ((+b.year||0)*100+(+b.month||0))-((+a.year||0)*100+(+a.month||0))})}
+
+/* ---------- stories list ---------- */
+function vStories(){
+  var h='<div class="row" style="justify-content:space-between"><h1>Stories</h1><button class="btn primary" id="new" type="button">+ New story</button></div><div class="list">';
+  if(!S.stories.length)h+='<p class="hint" style="padding:16px 0">No stories yet. Click “New story” to write your first one.</p>';
+  sorted().forEach(function(s,i){var ph=(s.photos||[]).filter(function(p){return p&&p.image})[0];
+    h+='<div class="item"><img alt="" src="'+esc(ph?siteUrl(ph.image):"")+'"><div class="tx"><b>'+esc(s.title_en||"Untitled")+"</b><span>"+esc([cname(s.country),s.trip,s.month?MONTHS[s.month-1]+" "+(s.year||""):""].filter(Boolean).join(" · "))+'</span></div><button class="btn" type="button" data-edit="'+esc(s.__path)+'">Edit</button></div>'});
+  $("#view").innerHTML=h+'</div><p class="hint" style="margin-top:18px"><button class="btn" id="logout" type="button" style="padding:6px 10px">Log out of the editor</button></p>';
+  $("#new").onclick=function(){vStory(null)};
+  $("#logout").onclick=logout;
+  $(".list").addEventListener("click",function(e){var b=e.target.closest("[data-edit]");if(b)vStory(S.stories.find(function(s){return s.__path===b.getAttribute("data-edit")}))});
+}
+
+/* ---------- photos ---------- */
+function shrink(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){var max=2400,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(url);b?res(b):rej(new Error("encode"))},"image/jpeg",.82)};
+  img.onerror=function(){URL.revokeObjectURL(url);rej(new Error("This file can't be read as a photo (HEIC from iPhone isn't supported; export as JPEG)."))};img.src=url})}
+function parseGpx(text){var doc=new DOMParser().parseFromString(text,"application/xml"),n=doc.getElementsByTagName("trkpt");if(!n.length)n=doc.getElementsByTagName("rtept");var p=[];
+  for(var i=0;i<n.length;i++){var la=+n[i].getAttribute("lat"),lo=+n[i].getAttribute("lon"),e=n[i].getElementsByTagName("ele")[0];if(!isNaN(la)&&!isNaN(lo))p.push([la,lo,e?+e.textContent:null])}
+  var d=0,a=0,r=Math.PI/180;for(var j=1;j<p.length;j++){var x=p[j-1],y=p[j],s=Math.sin((y[0]-x[0])*r/2)*Math.sin((y[0]-x[0])*r/2)+Math.cos(x[0]*r)*Math.cos(y[0]*r)*Math.sin((y[1]-x[1])*r/2)*Math.sin((y[1]-x[1])*r/2);d+=12742*Math.asin(Math.sqrt(s));if(x[2]!=null&&y[2]!=null&&y[2]>x[2])a+=y[2]-x[2]}
+  return{n:p.length,km:Math.round(d*10)/10,hm:Math.round(a)}}
+
+/* ---------- story form ---------- */
+function vStory(orig){
+  var s=orig?JSON.parse(JSON.stringify(orig)):{year:new Date().getFullYear(),month:new Date().getMonth()+1,photos:[]};
+  s.photos=(s.photos||[]).filter(function(p){return p&&p.image}).map(function(p){return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio}});
+  var lang="en",newPhotos=[],gpxNew=null,busy=0;
+  var trips=[];S.stories.forEach(function(x){if(x.trip&&trips.indexOf(x.trip)<0)trips.push(x.trip)});
+  var cs=S.countries.slice().sort(function(a,b){return a.en.localeCompare(b.en)});
+  $("#view").innerHTML='<h1>'+(orig?"Edit story":"New story")+'</h1>'+
+   '<div class="card"><div class="tabs" id="tabs"></div><div class="grid" style="grid-template-columns:1fr"><label class="f"><span id="tl">Title</span><input id="title" type="text"></label><label class="f"><span id="xl">Text</span><textarea id="text"></textarea></label></div><p class="hint">English is the main language. Empty German or Norwegian fields show the English version. Each new line becomes a new paragraph.</p></div>'+
+   '<div class="card"><h2>Details</h2><div class="grid">'+
+     '<label class="f">Country<select id="country"><option value="">Choose…</option>'+cs.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.en)+"</option>"}).join("")+'</select></label>'+
+     '<label class="f">Trip / region<input id="trip" type="text" list="trips"><datalist id="trips">'+trips.map(function(x){return'<option value="'+esc(x)+'">'}).join("")+'</datalist></label>'+
+     '<label class="f">Month<select id="month">'+MONTHS.map(function(m,i){return'<option value="'+(i+1)+'">'+m+"</option>"}).join("")+'</select></label>'+
+     '<label class="f">Year<input id="year" type="number" min="1950" max="2100"></label>'+
+     '<label class="f">Distance (km)<input id="distance" type="number" step="0.1" min="0"></label>'+
+     '<label class="f">Ascent (hm)<input id="ascent" type="number" step="1" min="0"></label>'+
+     '<label class="f">Duration<input id="duration" type="text" placeholder="e.g. 6 h or 2 days"></label>'+
+   '</div><p class="hint">Only the month is shown on the website. The year puts your newest stories first. Stories with the same trip name are grouped together.</p></div>'+
+   '<div class="card"><h2>Photos</h2><div class="photos" id="photos"></div><label class="drop" id="drop">Click to choose photos from your computer, or drag them here. They are made smaller automatically.<input id="files" type="file" accept="image/*" multiple hidden></label><p class="hint">Shown three per row in this order. Tick Portfolio to also show a photo on the Portfolio page.</p></div>'+
+   '<div class="card"><h2>Route</h2><div class="grid"><label class="f">Komoot link (optional)<input id="komoot" type="url" placeholder="https://www.komoot.com/tour/…"></label></div>'+
+     '<div class="row" style="margin-top:14px"><label class="btn">Choose GPX file<input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden></label><span id="gpxinfo" class="hint"></span></div>'+
+     '<p class="hint">In Komoot on a computer: open the tour → ⋯ → Download GPX. The map and elevation profile are drawn from this file, and distance and ascent are filled in if empty.</p></div>'+
+   '<div id="delbox"></div>'+
+   '<div class="bar"><div class="row">'+(orig?'<button class="btn danger" id="del" type="button">Delete story</button>':"")+'</div><div class="row"><button class="btn" id="cancel" type="button">Back</button><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  function tabs(){$("#tabs").innerHTML=["en","de","no"].map(function(l){var has=!!(s["title_"+l]||s["text_"+l]);return'<button type="button" data-l="'+l+'" aria-selected="'+(l===lang)+'">'+{en:"English",de:"Deutsch",no:"Norsk"}[l]+(has?"<i></i>":"")+"</button>"}).join("");
+    $("#tl").textContent="Title"+(lang==="en"?" (required)":"");$("#xl").textContent="Text";$("#title").value=s["title_"+lang]||"";$("#text").value=s["text_"+lang]||"";$("#title").placeholder=lang==="en"?"":(s.title_en||"")}
+  $("#tabs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lang=b.getAttribute("data-l");tabs()}};
+  $("#title").oninput=function(){s["title_"+lang]=this.value};
+  $("#text").oninput=function(){s["text_"+lang]=this.value};
+  ["country","trip","month","year","distance","ascent","duration","komoot"].forEach(function(k){$("#"+k).value=s[k]==null?"":s[k]});
+  function photos(){$("#photos").innerHTML=s.photos.map(function(p,i){return'<div class="ph" data-i="'+i+'"><div class="t"><img alt="" src="'+esc(p.preview||siteUrl(p.image))+'">'+(p.pending?"<em>new</em>":"")+'</div><div class="c"><input type="text" data-cap placeholder="Caption (optional)" value="'+esc(p.caption)+'"><label><input type="checkbox" data-pf'+(p.portfolio?" checked":"")+"> Portfolio</label><div class=\"acts\"><button type=\"button\" data-mv=\"-1\" aria-label=\"Move left\">←</button><button type=\"button\" data-mv=\"1\" aria-label=\"Move right\">→</button><button type=\"button\" data-rm>Remove</button></div></div></div>"}).join("")}
+  $("#photos").addEventListener("input",function(e){var b=e.target.closest("[data-i]");if(!b)return;var p=s.photos[+b.getAttribute("data-i")];if(e.target.hasAttribute("data-cap"))p.caption=e.target.value;if(e.target.hasAttribute("data-pf"))p.portfolio=e.target.checked});
+  $("#photos").addEventListener("change",function(e){if(e.target.hasAttribute("data-pf")){var b=e.target.closest("[data-i]");s.photos[+b.getAttribute("data-i")].portfolio=e.target.checked}});
+  $("#photos").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;var i=+b.getAttribute("data-i");
+    if(e.target.closest("[data-rm]")){s.photos.splice(i,1);photos()}
+    var mv=e.target.closest("[data-mv]");if(mv){var j=i+(+mv.getAttribute("data-mv"));if(j>=0&&j<s.photos.length){var t=s.photos[i];s.photos[i]=s.photos[j];s.photos[j]=t;photos()}}});
+  function addFiles(list){var fs=Array.prototype.filter.call(list,function(f){return/^image\//.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name)});if(!fs.length)return;
+    busy+=fs.length;$("#save").disabled=true;status("Preparing "+busy+" photo"+(busy>1?"s":"")+"…");
+    fs.reduce(function(ch,f){return ch.then(function(){return shrink(f).then(function(blob){s.photos.push({preview:URL.createObjectURL(blob),blob:blob,pending:true,caption:"",portfolio:false});photos()}).catch(function(err){status(esc(f.name)+": "+esc(err.message),"bad")}).then(function(){busy--;if(!busy){$("#save").disabled=false;if(!/bad/.test($("#status").innerHTML))status("")}else status("Preparing "+busy+" photo"+(busy>1?"s":"")+"…")})})},Promise.resolve())}
+  $("#files").onchange=function(){addFiles(this.files);this.value=""};
+  var drop=$("#drop");["dragenter","dragover"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
+  function gpxInfo(){$("#gpxinfo").textContent=gpxNew?"New track ready: "+gpxNew.info:(s.gpx?"Track saved: "+String(s.gpx).split("/").pop():"No track yet")}
+  $("#gpxfile").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){var g=parseGpx(rd.result);if(g.n<2){status("This GPX file has no track points.","bad");return}
+    gpxNew={text:rd.result,info:g.n+" points, "+g.km+" km"};if(!$("#distance").value)$("#distance").value=g.km;if(!$("#ascent").value&&g.hm)$("#ascent").value=g.hm;gpxInfo()};rd.readAsText(f)};
+  $("#cancel").onclick=function(){status("");show("stories")};
+  if(orig)$("#del").onclick=function(){$("#delbox").innerHTML='<div class="confirm"><p>Delete <b>'+esc(orig.title_en)+'</b> from your website? This can\'t be undone here.</p><div class="row"><button class="btn" id="dno" type="button">Keep it</button><button class="btn danger" id="dyes" type="button">Yes, delete</button></div></div>';
+    $("#dno").onclick=function(){$("#delbox").innerHTML=""};
+    $("#dyes").onclick=function(){this.disabled=true;status("Deleting…");commit([{path:orig.__path,del:true}],"Delete story: "+orig.title_en).then(function(){S.stories=S.stories.filter(function(x){return x!==orig});status("Deleted. Your website updates in about 1–2 minutes.","ok");show("stories")}).catch(function(e){status(errText(e),"bad")})}};
+  $("#save").onclick=function(){
+    var btn=this;s.title_en=(s.title_en||"").trim();
+    if(!s.title_en){lang="en";tabs();status("Please add an English title first.","bad");$("#title").focus();return}
+    var country=$("#country").value;if(!country){status("Please choose a country.","bad");$("#country").focus();return}
+    var path=orig?orig.__path:null,base=slug(s.title_en);
+    if(!path){var name=base,n=2;while(S.stories.some(function(x){return x.__path==="_stories/"+name+".md"}))name=base+"-"+n++;path="_stories/"+name+".md"}
+    var key=path.replace(/^_stories\//,"").replace(/\.md$/,""),stamp=Date.now().toString(36),files=[],k=0;
+    var photosOut=s.photos.map(function(p){if(p.pending){k++;var file="images/"+key+"-"+stamp+"-"+k+".jpg";files.push({path:file,blob:p.blob});return{image:"/"+file,caption:p.caption||"",portfolio:!!p.portfolio}}return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio}});
+    var gpx=s.gpx||"";if(gpxNew){gpx="/tracks/"+key+"-"+stamp+".gpx";files.push({path:gpx.slice(1),text:gpxNew.text})}
+    function num(v){v=parseFloat(v);return isNaN(v)?"":v}
+    var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
+      distance:num($("#distance").value),ascent:num($("#ascent").value),duration:$("#duration").value.trim(),komoot:/^https:\/\//.test($("#komoot").value.trim())?$("#komoot").value.trim():"",gpx:gpx,photos:photosOut,
+      text_en:(s.text_en||"").trim(),text_de:(s.text_de||"").trim(),text_no:(s.text_no||"").trim()};
+    btn.disabled=true;btn.textContent="Saving…";status("Saving… please keep this page open.");
+    Promise.all(files.map(function(f){return f.blob?f.blob.arrayBuffer().then(function(b){return{path:f.path,base64:b64(b)}}):f})).then(function(all){
+      all.push({path:path,text:dumpFM(fm)});
+      return commit(all,(orig?"Update":"Add")+" story: "+s.title_en,function(i,n){if(n>1)status("Saving… uploading file "+Math.min(i,n)+" of "+n+". Please keep this page open.")});
+    }).then(function(){fm.__path=path;if(orig)S.stories[S.stories.indexOf(orig)]=fm;else S.stories.push(fm);
+      status('Saved. Your website updates in about 1–2 minutes. <a href="./#post-'+esc(key)+'" target="_blank" rel="noopener">Open this story ↗</a>',"ok");show("stories")})
+    .catch(function(e){btn.disabled=false;btn.textContent="Save & publish";status(errText(e),"bad")});
+  };
+  tabs();photos();gpxInfo();
+}
+
+/* ---------- about ---------- */
+function vAbout(){
+  var a=JSON.parse(JSON.stringify(S.about||{})),lang="en",photo=null;
+  $("#view").innerHTML='<h1>About page</h1><div class="card"><div class="tabs" id="tabs"></div><label class="f">Text<textarea id="text"></textarea></label></div>'+
+   '<div class="card"><h2>Photo</h2><div class="row"><img id="pv" alt="" style="width:120px;aspect-ratio:3/4;object-fit:cover;background:var(--line)"><label class="btn">Choose photo<input id="pf" type="file" accept="image/*" hidden></label></div></div>'+
+   '<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  function tabs(){$("#tabs").innerHTML=["en","de","no"].map(function(l){return'<button type="button" data-l="'+l+'" aria-selected="'+(l===lang)+'">'+{en:"English",de:"Deutsch",no:"Norsk"}[l]+(a["text_"+l]?"<i></i>":"")+"</button>"}).join("");$("#text").value=a["text_"+lang]||""}
+  $("#tabs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lang=b.getAttribute("data-l");tabs()}};
+  $("#text").oninput=function(){a["text_"+lang]=this.value};
+  $("#pv").src=a.photo?siteUrl(a.photo):"";
+  $("#pf").onchange=function(){var f=this.files[0];this.value="";if(!f)return;shrink(f).then(function(b){photo=b;$("#pv").src=URL.createObjectURL(b)}).catch(function(e){status(esc(e.message),"bad")})};
+  $("#save").onclick=function(){var btn=this,files=[];btn.disabled=true;status("Saving…");
+    var p=photo?photo.arrayBuffer().then(function(b){var path="images/about-"+Date.now().toString(36)+".jpg";files.push({path:path,base64:b64(b)});a.photo="/"+path}):Promise.resolve();
+    p.then(function(){var out={photo:a.photo||"",text_en:(a.text_en||"").trim(),text_de:(a.text_de||"").trim(),text_no:(a.text_no||"").trim()};files.push({path:"_data/about.yml",text:jsyaml.dump(out,{lineWidth:-1})});
+      return commit(files,"Update About page").then(function(){S.about=out;photo=null;btn.disabled=false;status("Saved. Your website updates in about 1–2 minutes.","ok")})})
+    .catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+  tabs();
+}
+
+/* ---------- design ---------- */
+function vDesign(){
+  var st=Object.assign({title_font:"Jost",text_font:"Newsreader",menu_font:"Jost",title_size:"medium",text_size:"medium",look:"automatic",background_color:"",text_color:"",accent_color:""},S.style||{});
+  function sel(id,label,vals,hint){return'<label class="f">'+label+'<select id="'+id+'">'+vals.map(function(v){return'<option'+(String(st[id])===v?" selected":"")+">"+esc(v)+"</option>"}).join("")+"</select>"+(hint?'<span class="hint">'+hint+"</span>":"")+"</label>"}
+  function col(id,label,def){return'<label class="f">'+label+'<span class="swatch"><input type="color" id="'+id+'_p" value="'+esc(st[id]||def)+'"><input type="text" id="'+id+'" value="'+esc(st[id])+'" placeholder="standard"></span></label>'}
+  $("#view").innerHTML='<h1>Design</h1>'+
+   '<div class="card"><h2>Fonts</h2><div class="grid">'+sel("title_font","Titles",FONTS,"Blog name, page and story titles")+sel("text_font","Story text",FONTS)+sel("menu_font","Menu and labels",FONTS)+'</div><p id="sample" style="margin:18px 0 0"></p></div>'+
+   '<div class="card"><h2>Sizes</h2><div class="grid">'+sel("title_size","Title size",SIZES)+sel("text_size","Story text size",SIZES)+'</div></div>'+
+   '<div class="card"><h2>Colors</h2><div class="grid">'+sel("look","Light or dark",["automatic","light","dark"],"Automatic follows each visitor's device")+col("background_color","Background","#f7f8f8")+col("text_color","Text","#1b2125")+col("accent_color","Accent","#3c6474")+'</div><p class="hint">Leave a color empty for the standard color. Colors apply to the light look. <button class="btn" type="button" id="reset" style="padding:4px 8px;margin-left:6px">Reset colors</button></p></div>'+
+   '<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  var loaded={};
+  function sample(){var f=[$("#title_font").value,$("#text_font").value];f.forEach(function(n){if(loaded[n])return;loaded[n]=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+"&display=swap";document.head.appendChild(l)});
+    $("#sample").innerHTML='<span style="font-family:\''+esc(f[0])+'\';font-size:26px;letter-spacing:.06em">Flånebba – Smitsetnebba</span><br><span style="font-family:\''+esc(f[1])+'\';font-size:17px">The sun just does not want to set and paints the fjords in gold.</span>'}
+  ["title_font","text_font"].forEach(function(id){$("#"+id).onchange=sample});
+  ["background_color","text_color","accent_color"].forEach(function(id){$("#"+id+"_p").oninput=function(){$("#"+id).value=this.value}});
+  $("#reset").onclick=function(){["background_color","text_color","accent_color"].forEach(function(id){$("#"+id).value=""})};
+  $("#save").onclick=function(){var btn=this,out={};["title_font","text_font","menu_font","title_size","text_size","look"].forEach(function(k){out[k]=$("#"+k).value});
+    ["background_color","text_color","accent_color"].forEach(function(k){var v=$("#"+k).value.trim();out[k]=/^#[0-9a-fA-F]{3,8}$/.test(v)?v:""});
+    btn.disabled=true;status("Saving…");commit([{path:"_data/style.yml",text:jsyaml.dump(out)}],"Update design").then(function(){S.style=out;btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./" target="_blank" rel="noopener">View website ↗</a>',"ok")}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+  sample();
+}
+
+if(!window.jsyaml){$("#view").innerHTML='<div class="msg bad">The editor couldn\'t load. Check your internet connection and reload.</div>'}
+else if(token)start();else vLogin();
+})();
+</script>
+</body>
+</html>
