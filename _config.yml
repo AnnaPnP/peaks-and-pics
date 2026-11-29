@@ -1,0 +1,7 @@
+title: Peaks and Pics
+collections:
+  stories:
+    output: false
+exclude:
+  - README.md
+  - ANLEITUNG.md
