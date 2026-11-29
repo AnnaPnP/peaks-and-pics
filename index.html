@@ -36,8 +36,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 header.site .in{max-width:var(--wide);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;
   padding-block:22px 18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.logo{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
+.logo{display:inline-flex;align-items:center;gap:16px;font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
 .logo b{font-weight:500}
+.logo .mark{height:38px;width:auto;flex:none;display:block}
+@media (max-width:640px){.logo .mark{height:30px}.logo{gap:12px}}
 nav.main{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 nav.main a{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-block:4px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 nav.main a:hover{color:var(--fg)}
@@ -167,7 +169,7 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:
 </head>
 <body>
 <header class="site"><div class="in">
-  <a class="logo" href="#home"><b>Peaks</b> and <b>Pics</b></a>
+  <a class="logo" href="#home" aria-label="Peaks and Pics, home"><svg class="mark" viewBox="0 0 574.71 189.48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" vector-effect="non-scaling-stroke"><polyline points="287.36 189 571.38 101.91 476.39 101.91" vector-effect="non-scaling-stroke"/><polyline points="98.43 101.91 3.34 101.91 287.36 189" vector-effect="non-scaling-stroke"/><line x1="65.43" y1="120.95" x2="43.83" y2="133.41" vector-effect="non-scaling-stroke"/><polyline points="271.91 70.83 212.11 36.32 98.43 101.91" vector-effect="non-scaling-stroke"/><polyline points="476.39 101.91 355.62 .65 271.91 70.83" vector-effect="non-scaling-stroke"/><line x1="519.22" y1="137.81" x2="501.83" y2="123.23" vector-effect="non-scaling-stroke"/><line x1="98.43" y1="101.91" x2="65.43" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="271.91" y1="70.83" x2="212.13" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="501.83" y1="123.23" x2="476.39" y2="101.91" vector-effect="non-scaling-stroke"/></g></svg><span><b>Peaks</b> and <b>Pics</b></span></a>
   <nav class="main" id="nav"></nav>
 </div></header>
 <main class="wrap" id="app"><p class="empty">Loading…</p></main>
@@ -196,7 +198,7 @@ function fmtNum(n,d){var loc=state.lang==="en"?"en-GB":state.lang==="de"?"de-DE"
 function meta(p){var a=[];if(p.month)a.push(MONTHS[state.lang].split(" ")[p.month-1]);if(p.distance)a.push(fmtNum(p.distance)+" km");if(p.ascent)a.push("↑ "+fmtNum(p.ascent,0)+" hm");if(p.duration)a.push(p.duration);return a.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")}
 function stories(){return state.stories.slice().sort(function(a,b){return (b.year*100+b.month)-(a.year*100+a.month)})}
 function country(id){var c=state.countries.find(function(c){return c.id===id});return c?{id:c.id,name:{en:c.en,de:c.de,no:c.no}}:{id:id,name:{en:id}}}
-function cover(p){var ph=(p.photos||[]).filter(function(x){return x&&x.image});return ph.length?asset(ph[0].image):""}
+function cover(p){var ph=(p.photos||[]).filter(function(x){return x&&x.image});var c=ph.find(function(x){return x.cover})||ph[0];return c?asset(c.image):""}
 function paras(s){return String(s||"").split(/\n+/).filter(function(x){return x.trim()}).map(function(x){return"<p>"+esc(x.trim())+"</p>"}).join("")}
 
 function route(){return (location.hash||"#home").slice(1)||"home"}

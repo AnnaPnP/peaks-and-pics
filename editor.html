@@ -19,7 +19,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--accent)}
 .wrap{max-width:960px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 16px;border-bottom:1px solid var(--line);margin-bottom:24px}
-.logo{font-size:15px;letter-spacing:.34em;text-transform:uppercase;font-weight:400}
+.logo{display:inline-flex;align-items:center;gap:14px;font-size:15px;letter-spacing:.34em;text-transform:uppercase;font-weight:400}
+.logo .mark{height:32px;width:auto;flex:none;display:block}
 .logo small{letter-spacing:.2em;color:var(--muted);margin-left:10px;font-size:11px}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav button{background:none;border:0;border-bottom:1px solid transparent;padding:6px 10px;cursor:pointer;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -58,6 +59,7 @@ label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-h
 .ph .acts{display:flex;gap:4px}
 .ph .acts button{font-size:12px;padding:3px 8px;border:1px solid var(--line);background:none;cursor:pointer}
 .ph label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.ph.cv{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .drop{display:block;border:1px dashed var(--muted);padding:22px;text-align:center;color:var(--muted);cursor:pointer;margin-top:12px}
 .drop:hover,.drop.over{border-color:var(--accent);color:var(--fg)}
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
@@ -73,7 +75,7 @@ code{background:var(--surface);border:1px solid var(--line);padding:1px 5px}
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">Peaks and Pics <small>Editor</small></div><nav id="nav" hidden>
+<header><div class="logo"><svg class="mark" viewBox="0 0 574.71 189.48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" vector-effect="non-scaling-stroke"><polyline points="287.36 189 571.38 101.91 476.39 101.91" vector-effect="non-scaling-stroke"/><polyline points="98.43 101.91 3.34 101.91 287.36 189" vector-effect="non-scaling-stroke"/><line x1="65.43" y1="120.95" x2="43.83" y2="133.41" vector-effect="non-scaling-stroke"/><polyline points="271.91 70.83 212.11 36.32 98.43 101.91" vector-effect="non-scaling-stroke"/><polyline points="476.39 101.91 355.62 .65 271.91 70.83" vector-effect="non-scaling-stroke"/><line x1="519.22" y1="137.81" x2="501.83" y2="123.23" vector-effect="non-scaling-stroke"/><line x1="98.43" y1="101.91" x2="65.43" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="271.91" y1="70.83" x2="212.13" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="501.83" y1="123.23" x2="476.39" y2="101.91" vector-effect="non-scaling-stroke"/></g></svg><span>Peaks and Pics <small>Editor</small></span></div><nav id="nav" hidden>
   <button type="button" data-v="stories">Stories</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button>
   <a class="btn" href="./" target="_blank" rel="noopener" style="padding:6px 10px">View website ↗</a></nav></header>
 <div id="status"></div>
@@ -166,7 +168,7 @@ function sorted(){return S.stories.slice().sort(function(a,b){return ((+b.year||
 function vStories(){
   var h='<div class="row" style="justify-content:space-between"><h1>Stories</h1><button class="btn primary" id="new" type="button">+ New story</button></div><div class="list">';
   if(!S.stories.length)h+='<p class="hint" style="padding:16px 0">No stories yet. Click “New story” to write your first one.</p>';
-  sorted().forEach(function(s,i){var ph=(s.photos||[]).filter(function(p){return p&&p.image})[0];
+  sorted().forEach(function(s,i){var all=(s.photos||[]).filter(function(p){return p&&p.image}),ph=all.find(function(p){return p.cover})||all[0];
     h+='<div class="item"><img alt="" src="'+esc(ph?siteUrl(ph.image):"")+'"><div class="tx"><b>'+esc(s.title_en||"Untitled")+"</b><span>"+esc([cname(s.country),s.trip,s.month?MONTHS[s.month-1]+" "+(s.year||""):""].filter(Boolean).join(" · "))+'</span></div><button class="btn" type="button" data-edit="'+esc(s.__path)+'">Edit</button></div>'});
   $("#view").innerHTML=h+'</div><p class="hint" style="margin-top:18px"><button class="btn" id="logout" type="button" style="padding:6px 10px">Log out of the editor</button></p>';
   $("#new").onclick=function(){vStory(null)};
@@ -187,7 +189,7 @@ function parseGpx(text){var doc=new DOMParser().parseFromString(text,"applicatio
 /* ---------- story form ---------- */
 function vStory(orig){
   var s=orig?JSON.parse(JSON.stringify(orig)):{year:new Date().getFullYear(),month:new Date().getMonth()+1,photos:[]};
-  s.photos=(s.photos||[]).filter(function(p){return p&&p.image}).map(function(p){return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio}});
+  s.photos=(s.photos||[]).filter(function(p){return p&&p.image}).map(function(p){return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}});
   var lang="en",newPhotos=[],gpxNew=null,busy=0;
   var trips=[];S.stories.forEach(function(x){if(x.trip&&trips.indexOf(x.trip)<0)trips.push(x.trip)});
   var cs=S.countries.slice().sort(function(a,b){return a.en.localeCompare(b.en)});
@@ -202,7 +204,7 @@ function vStory(orig){
      '<label class="f">Ascent (hm)<input id="ascent" type="number" step="1" min="0"></label>'+
      '<label class="f">Duration<input id="duration" type="text" placeholder="e.g. 6 h or 2 days"></label>'+
    '</div><p class="hint">Only the month is shown on the website. The year puts your newest stories first. Stories with the same trip name are grouped together.</p></div>'+
-   '<div class="card"><h2>Photos</h2><div class="photos" id="photos"></div><label class="drop" id="drop">Click to choose photos from your computer, or drag them here. They are made smaller automatically.<input id="files" type="file" accept="image/*" multiple hidden></label><p class="hint">Shown three per row in this order. Tick Portfolio to also show a photo on the Portfolio page.</p></div>'+
+   '<div class="card"><h2>Photos</h2><div class="photos" id="photos"></div><label class="drop" id="drop">Click to choose photos from your computer, or drag them here. They are made smaller automatically.<input id="files" type="file" accept="image/*" multiple hidden></label><p class="hint">Shown three per row in this order. <b>Title picture</b> is the photo shown on the story card and at the top of the home page (if none is chosen, the first photo is used). Tick Portfolio to also show a photo on the Portfolio page.</p></div>'+
    '<div class="card"><h2>Route</h2><div class="grid"><label class="f">Komoot link (optional)<input id="komoot" type="url" placeholder="https://www.komoot.com/tour/…"></label></div>'+
      '<div class="row" style="margin-top:14px"><label class="btn">Choose GPX file<input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden></label><span id="gpxinfo" class="hint"></span></div>'+
      '<p class="hint">In Komoot on a computer: open the tour → ⋯ → Download GPX. The map and elevation profile are drawn from this file, and distance and ascent are filled in if empty.</p></div>'+
@@ -214,9 +216,9 @@ function vStory(orig){
   $("#title").oninput=function(){s["title_"+lang]=this.value};
   $("#text").oninput=function(){s["text_"+lang]=this.value};
   ["country","trip","month","year","distance","ascent","duration","komoot"].forEach(function(k){$("#"+k).value=s[k]==null?"":s[k]});
-  function photos(){$("#photos").innerHTML=s.photos.map(function(p,i){return'<div class="ph" data-i="'+i+'"><div class="t"><img alt="" src="'+esc(p.preview||siteUrl(p.image))+'">'+(p.pending?"<em>new</em>":"")+'</div><div class="c"><input type="text" data-cap placeholder="Caption (optional)" value="'+esc(p.caption)+'"><label><input type="checkbox" data-pf'+(p.portfolio?" checked":"")+"> Portfolio</label><div class=\"acts\"><button type=\"button\" data-mv=\"-1\" aria-label=\"Move left\">←</button><button type=\"button\" data-mv=\"1\" aria-label=\"Move right\">→</button><button type=\"button\" data-rm>Remove</button></div></div></div>"}).join("")}
+  function photos(){$("#photos").innerHTML=s.photos.map(function(p,i){return'<div class="ph'+(p.cover?" cv":"")+'" data-i="'+i+'"><div class="t"><img alt="" src="'+esc(p.preview||siteUrl(p.image))+'">'+(p.pending?"<em>new</em>":"")+'</div><div class="c"><input type="text" data-cap placeholder="Caption (optional)" value="'+esc(p.caption)+'"><label><input type="radio" name="cover" data-cv'+(p.cover?" checked":"")+'> Title picture</label><label><input type="checkbox" data-pf'+(p.portfolio?" checked":"")+"> Portfolio</label><div class=\"acts\"><button type=\"button\" data-mv=\"-1\" aria-label=\"Move left\">←</button><button type=\"button\" data-mv=\"1\" aria-label=\"Move right\">→</button><button type=\"button\" data-rm>Remove</button></div></div></div>"}).join("")}
   $("#photos").addEventListener("input",function(e){var b=e.target.closest("[data-i]");if(!b)return;var p=s.photos[+b.getAttribute("data-i")];if(e.target.hasAttribute("data-cap"))p.caption=e.target.value;if(e.target.hasAttribute("data-pf"))p.portfolio=e.target.checked});
-  $("#photos").addEventListener("change",function(e){if(e.target.hasAttribute("data-pf")){var b=e.target.closest("[data-i]");s.photos[+b.getAttribute("data-i")].portfolio=e.target.checked}});
+  $("#photos").addEventListener("change",function(e){var b=e.target.closest("[data-i]");if(!b)return;var p=s.photos[+b.getAttribute("data-i")];if(e.target.hasAttribute("data-pf"))p.portfolio=e.target.checked;if(e.target.hasAttribute("data-cv")){s.photos.forEach(function(x){x.cover=false});p.cover=true;photos()}});
   $("#photos").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;var i=+b.getAttribute("data-i");
     if(e.target.closest("[data-rm]")){s.photos.splice(i,1);photos()}
     var mv=e.target.closest("[data-mv]");if(mv){var j=i+(+mv.getAttribute("data-mv"));if(j>=0&&j<s.photos.length){var t=s.photos[i];s.photos[i]=s.photos[j];s.photos[j]=t;photos()}}});
@@ -241,7 +243,7 @@ function vStory(orig){
     var path=orig?orig.__path:null,base=slug(s.title_en);
     if(!path){var name=base,n=2;while(S.stories.some(function(x){return x.__path==="_stories/"+name+".md"}))name=base+"-"+n++;path="_stories/"+name+".md"}
     var key=path.replace(/^_stories\//,"").replace(/\.md$/,""),stamp=Date.now().toString(36),files=[],k=0;
-    var photosOut=s.photos.map(function(p){if(p.pending){k++;var file="images/"+key+"-"+stamp+"-"+k+".jpg";files.push({path:file,blob:p.blob});return{image:"/"+file,caption:p.caption||"",portfolio:!!p.portfolio}}return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio}});
+    var photosOut=s.photos.map(function(p){if(p.pending){k++;var file="images/"+key+"-"+stamp+"-"+k+".jpg";files.push({path:file,blob:p.blob});return{image:"/"+file,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}}return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}});
     var gpx=s.gpx||"";if(gpxNew){gpx="/tracks/"+key+"-"+stamp+".gpx";files.push({path:gpx.slice(1),text:gpxNew.text})}
     function num(v){v=parseFloat(v);return isNaN(v)?"":v}
     var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
