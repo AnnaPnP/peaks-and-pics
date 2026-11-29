@@ -3,7 +3,7 @@ text_font: Newsreader
 menu_font: Jost
 title_size: medium
 text_size: medium
-look: automatic
+look: dark
 background_color: '#3b3b3b'
 text_color: '#fafafa'
 accent_color: ''
