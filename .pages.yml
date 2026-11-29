@@ -1,0 +1,156 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: stories
+    label: Stories
+    type: collection
+    path: _stories
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title_en, trip, year, month]
+      primary: title_en
+      default: { sort: year, order: desc }
+    fields:
+      - name: title_en
+        label: Title (English)
+        type: string
+        required: true
+      - name: title_de
+        label: Title (German)
+        type: string
+        description: Optional. If empty, the English title is shown.
+      - name: title_no
+        label: Title (Norwegian)
+        type: string
+        description: Optional. If empty, the English title is shown.
+      - name: country
+        label: Country
+        type: select
+        required: true
+        options:
+          values:
+            - { value: argentina, label: "Argentina" }
+            - { value: austria, label: "Austria" }
+            - { value: canada, label: "Canada" }
+            - { value: chile, label: "Chile" }
+            - { value: croatia, label: "Croatia" }
+            - { value: czechia, label: "Czechia" }
+            - { value: denmark, label: "Denmark" }
+            - { value: england, label: "England" }
+            - { value: faroe-islands, label: "Faroe Islands" }
+            - { value: finland, label: "Finland" }
+            - { value: france, label: "France" }
+            - { value: germany, label: "Germany" }
+            - { value: greece, label: "Greece" }
+            - { value: greenland, label: "Greenland" }
+            - { value: iceland, label: "Iceland" }
+            - { value: ireland, label: "Ireland" }
+            - { value: italy, label: "Italy" }
+            - { value: japan, label: "Japan" }
+            - { value: nepal, label: "Nepal" }
+            - { value: new-zealand, label: "New Zealand" }
+            - { value: norway, label: "Norway" }
+            - { value: peru, label: "Peru" }
+            - { value: poland, label: "Poland" }
+            - { value: portugal, label: "Portugal" }
+            - { value: scotland, label: "Scotland" }
+            - { value: slovakia, label: "Slovakia" }
+            - { value: slovenia, label: "Slovenia" }
+            - { value: spain, label: "Spain" }
+            - { value: sweden, label: "Sweden" }
+            - { value: switzerland, label: "Switzerland" }
+            - { value: usa, label: "USA" }
+            - { value: wales, label: "Wales" }
+      - name: trip
+        label: Trip / region
+        type: string
+        description: Optional. Stories with the same name are grouped together, e.g. Lofoten.
+      - name: year
+        label: Year
+        type: number
+        description: Not shown on the website. Only used to put the newest stories first.
+        required: true
+      - name: month
+        label: Month
+        type: select
+        required: true
+        options:
+          values:
+            - { value: 1, label: January }
+            - { value: 2, label: February }
+            - { value: 3, label: March }
+            - { value: 4, label: April }
+            - { value: 5, label: May }
+            - { value: 6, label: June }
+            - { value: 7, label: July }
+            - { value: 8, label: August }
+            - { value: 9, label: September }
+            - { value: 10, label: October }
+            - { value: 11, label: November }
+            - { value: 12, label: December }
+      - name: distance
+        label: Distance (km)
+        type: number
+      - name: ascent
+        label: Ascent (hm)
+        type: number
+      - name: duration
+        label: Duration
+        type: string
+        description: Optional, e.g. 6 h or 2 days.
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        description: Shown three per row in this order. Tick Portfolio to also show a photo on the Portfolio page.
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+          - name: portfolio
+            label: Portfolio
+            type: boolean
+      - name: text_en
+        label: Text (English)
+        type: text
+      - name: text_de
+        label: Text (German)
+        type: text
+        description: Optional. If empty, the English text is shown.
+      - name: text_no
+        label: Text (Norwegian)
+        type: text
+        description: Optional. If empty, the English text is shown.
+      - name: gpx
+        label: GPS track (.gpx from Komoot)
+        type: file
+        description: In Komoot on a computer, open the tour, choose ⋯ and Download GPX, then upload it here.
+      - name: komoot
+        label: Komoot link
+        type: string
+        description: Optional. Shows an "Open tour on Komoot" button.
+
+  - name: about
+    label: About page
+    type: file
+    path: _data/about.yml
+    format: yaml
+    fields:
+      - name: photo
+        label: Photo
+        type: image
+      - name: text_en
+        label: Text (English)
+        type: text
+      - name: text_de
+        label: Text (German)
+        type: text
+      - name: text_no
+        label: Text (Norwegian)
+        type: text
