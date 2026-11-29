@@ -42,7 +42,10 @@ h2{font-weight:400;font-size:14px;letter-spacing:.18em;text-transform:uppercase;
 .card{background:var(--surface);border:1px solid var(--line);padding:20px clamp(14px,3vw,24px);margin-bottom:18px}
 .grid{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:0}
-label.f input,label.f select,label.f textarea{font-size:15px;letter-spacing:normal;text-transform:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:9px 10px;border-radius:0;width:100%}
+label.f input,label.f select,.fmt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;text-transform:none;letter-spacing:normal}
+.fmt button{font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--fg)}
+.fmt button:hover{border-color:var(--fg)}
+label.f textarea{font-size:15px;letter-spacing:normal;text-transform:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:9px 10px;border-radius:0;width:100%}
 label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-height:1.55;resize:vertical}
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0;text-transform:none;letter-spacing:normal}
 .tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:14px}
@@ -126,6 +129,13 @@ function errText(e){if(e&&e.status===401)return"GitHub didn't accept your key. I
 function parseFM(txt){var m=/^---\s*\n([\s\S]*?)\n---/.exec(txt||"");if(!m)return{};try{return jsyaml.load(m[1])||{}}catch(e){return{}}}
 function dumpFM(o){return"---\n"+jsyaml.dump(o,{lineWidth:-1,noRefs:true})+"---\n"}
 
+/* ---------- text formatting buttons ---------- */
+document.addEventListener("click",function(e){var b=e.target.closest("[data-fmt]");if(!b)return;e.preventDefault();var ta=$("#text");if(!ta)return;
+  var v=ta.value,a=ta.selectionStart,z=ta.selectionEnd;
+  if(b.getAttribute("data-fmt")==="b"){var sel=v.slice(a,z)||"bold text";var on=/^\*\*[\s\S]*\*\*$/.test(sel);var rep=on?sel.slice(2,-2):"**"+sel+"**";ta.value=v.slice(0,a)+rep+v.slice(z);ta.setSelectionRange(a,a+rep.length)}
+  else{var ls=v.lastIndexOf("\n",a-1)+1,le=v.indexOf("\n",z);if(le<0)le=v.length;var block=v.slice(ls,le).split("\n").map(function(l){return /^##\s/.test(l)?l.replace(/^##\s+/,""):(l.trim()?"## "+l:l)}).join("\n");ta.value=v.slice(0,ls)+block+v.slice(le);ta.setSelectionRange(ls,ls+block.length)}
+  ta.focus();ta.dispatchEvent(new Event("input",{bubbles:true}))});
+
 /* ---------- login ---------- */
 function vLogin(msg){
   $("#nav").hidden=true;
@@ -195,7 +205,7 @@ function vStory(orig){
   var trips=[];S.stories.forEach(function(x){if(x.trip&&trips.indexOf(x.trip)<0)trips.push(x.trip)});
   var cs=S.countries.slice().sort(function(a,b){return a.en.localeCompare(b.en)});
   $("#view").innerHTML='<h1>'+(orig?"Edit story":"New story")+'</h1>'+
-   '<div class="card"><div class="tabs" id="tabs"></div><div class="grid" style="grid-template-columns:1fr"><label class="f"><span id="tl">Title</span><input id="title" type="text"></label><label class="f"><span id="xl">Text</span><textarea id="text"></textarea></label></div><p class="hint">English is the main language. Empty German or Norwegian fields show the English version. Each new line becomes a new paragraph.</p></div>'+
+   '<div class="card"><div class="tabs" id="tabs"></div><div class="grid" style="grid-template-columns:1fr"><label class="f"><span id="tl">Title</span><input id="title" type="text"></label><label class="f" for="text"><span id="xl">Text</span><div class="fmt"><button type="button" data-fmt="h">Heading</button><button type="button" data-fmt="b"><b>Bold</b></button><span class="hint" style="margin:0">Select text, then click. On the website, a line starting with ## becomes a heading and **text** becomes bold.</span></div><textarea id="text"></textarea></label></div><p class="hint">English is the main language. Empty German or Norwegian fields show the English version. Each new line becomes a new paragraph.</p></div>'+
    '<div class="card"><h2>Details</h2><div class="grid">'+
      '<label class="f">Country<select id="country"><option value="">Choose…</option>'+cs.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.en)+"</option>"}).join("")+'</select></label>'+
      '<label class="f">Trip / region<input id="trip" type="text" list="trips"><datalist id="trips">'+trips.map(function(x){return'<option value="'+esc(x)+'">'}).join("")+'</datalist></label>'+
@@ -272,7 +282,7 @@ function vStory(orig){
 /* ---------- about ---------- */
 function vAbout(){
   var a=JSON.parse(JSON.stringify(S.about||{})),lang="en",photo=null;
-  $("#view").innerHTML='<h1>About page</h1><div class="card"><div class="tabs" id="tabs"></div><label class="f">Text<textarea id="text"></textarea></label></div>'+
+  $("#view").innerHTML='<h1>About page</h1><div class="card"><div class="tabs" id="tabs"></div><label class="f" for="text">Text<div class="fmt"><button type="button" data-fmt="h">Heading</button><button type="button" data-fmt="b"><b>Bold</b></button><span class="hint" style="margin:0">Select text, then click. On the website, a line starting with ## becomes a heading and **text** becomes bold.</span></div><textarea id="text"></textarea></label></div>'+
    '<div class="card"><h2>Photo</h2><div class="row"><img id="pv" alt="" style="width:120px;aspect-ratio:3/4;object-fit:cover;background:var(--line)"><label class="btn">Choose photo<input id="pf" type="file" accept="image/*" hidden></label></div></div>'+
    '<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
   function tabs(){$("#tabs").innerHTML=["en","de","no"].map(function(l){return'<button type="button" data-l="'+l+'" aria-selected="'+(l===lang)+'">'+{en:"English",de:"Deutsch",no:"Norsk"}[l]+(a["text_"+l]?"<i></i>":"")+"</button>"}).join("");$("#text").value=a["text_"+lang]||""}

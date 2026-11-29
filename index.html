@@ -116,6 +116,9 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 @media (max-width:640px){.photos{--cols:2;--gap:8px}}
 .story{max-width:var(--read);margin:56px auto 0;font-family:var(--serif);font-size:var(--story-size);line-height:1.7;font-weight:400}
 .story p{margin:0 0 1.2em}
+.story strong{font-weight:600}
+.story .sec{font-family:var(--display);font-weight:500;font-size:1.3em;line-height:1.3;letter-spacing:.03em;margin:1.8em 0 .6em}
+.story .sec:first-child{margin-top:0}
 .story p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;padding:.06em .1em 0 0;font-weight:400}
 .route{max-width:900px;margin:64px auto 0;border-top:1px solid var(--line);padding-top:24px}
 .route-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -199,7 +202,8 @@ function meta(p){var a=[];if(p.month)a.push(MONTHS[state.lang].split(" ")[p.mont
 function stories(){return state.stories.slice().sort(function(a,b){return (b.year*100+b.month)-(a.year*100+a.month)})}
 function country(id){var c=state.countries.find(function(c){return c.id===id});return c?{id:c.id,name:{en:c.en,de:c.de,no:c.no}}:{id:id,name:{en:id}}}
 function cover(p){var ph=(p.photos||[]).filter(function(x){return x&&x.image});var c=ph.find(function(x){return x.cover})||ph[0];return c?asset(c.image):""}
-function paras(s){return String(s||"").split(/\n+/).filter(function(x){return x.trim()}).map(function(x){return"<p>"+esc(x.trim())+"</p>"}).join("")}
+function rich(x){return esc(x).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}
+function paras(s){return String(s||"").split(/\n+/).filter(function(x){return x.trim()}).map(function(x){x=x.trim();var h=/^#{1,3}\s+(.*)$/.exec(x);return h?'<h3 class="sec">'+rich(h[1])+"</h3>":"<p>"+rich(x)+"</p>"}).join("")}
 
 function route(){return (location.hash||"#home").slice(1)||"home"}
 function renderNav(){
