@@ -182,9 +182,10 @@ function shrink(file){return new Promise(function(res,rej){var url=URL.createObj
     c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(url);b?res(b):rej(new Error("encode"))},"image/jpeg",.82)};
   img.onerror=function(){URL.revokeObjectURL(url);rej(new Error("This file can't be read as a photo (HEIC from iPhone isn't supported; export as JPEG)."))};img.src=url})}
 function parseGpx(text){var doc=new DOMParser().parseFromString(text,"application/xml"),n=doc.getElementsByTagName("trkpt");if(!n.length)n=doc.getElementsByTagName("rtept");var p=[];
-  for(var i=0;i<n.length;i++){var la=+n[i].getAttribute("lat"),lo=+n[i].getAttribute("lon"),e=n[i].getElementsByTagName("ele")[0];if(!isNaN(la)&&!isNaN(lo))p.push([la,lo,e?+e.textContent:null])}
+  var t0=null;for(var i=0;i<n.length;i++){var la=+n[i].getAttribute("lat"),lo=+n[i].getAttribute("lon"),e=n[i].getElementsByTagName("ele")[0],tm=n[i].getElementsByTagName("time")[0];if(!isNaN(la)&&!isNaN(lo)){p.push([la,lo,e?+e.textContent:null]);if(t0===null&&tm)t0=Date.parse(tm.textContent)||null}}
   var d=0,a=0,r=Math.PI/180;for(var j=1;j<p.length;j++){var x=p[j-1],y=p[j],s=Math.sin((y[0]-x[0])*r/2)*Math.sin((y[0]-x[0])*r/2)+Math.cos(x[0]*r)*Math.cos(y[0]*r)*Math.sin((y[1]-x[1])*r/2)*Math.sin((y[1]-x[1])*r/2);d+=12742*Math.asin(Math.sqrt(s));if(x[2]!=null&&y[2]!=null&&y[2]>x[2])a+=y[2]-x[2]}
-  return{n:p.length,km:Math.round(d*10)/10,hm:Math.round(a)}}
+  return{n:p.length,km:Math.round(d*10)/10,hm:Math.round(a),pts:p,t0:t0}}
+function toGpx(pts,name){return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Peaks and Pics" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>'+esc(name)+"</name><trkseg>"+pts.map(function(q){return'<trkpt lat="'+q[0]+'" lon="'+q[1]+'">'+(q[2]!=null&&!isNaN(q[2])?"<ele>"+q[2]+"</ele>":"")+"</trkpt>"}).join("")+"</trkseg></trk></gpx>\n"}
 
 /* ---------- story form ---------- */
 function vStory(orig){
@@ -206,8 +207,8 @@ function vStory(orig){
    '</div><p class="hint">Only the month is shown on the website. The year puts your newest stories first. Stories with the same trip name are grouped together.</p></div>'+
    '<div class="card"><h2>Photos</h2><div class="photos" id="photos"></div><label class="drop" id="drop">Click to choose photos from your computer, or drag them here. They are made smaller automatically.<input id="files" type="file" accept="image/*" multiple hidden></label><p class="hint">Shown three per row in this order. <b>Title picture</b> is the photo shown on the story card and at the top of the home page (if none is chosen, the first photo is used). Tick Portfolio to also show a photo on the Portfolio page.</p></div>'+
    '<div class="card"><h2>Route</h2><div class="grid"><label class="f">Komoot link (optional)<input id="komoot" type="url" placeholder="https://www.komoot.com/tour/…"></label></div>'+
-     '<div class="row" style="margin-top:14px"><label class="btn">Choose GPX file<input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden></label><span id="gpxinfo" class="hint"></span></div>'+
-     '<p class="hint">In Komoot on a computer: open the tour → ⋯ → Download GPX. The map and elevation profile are drawn from this file, and distance and ascent are filled in if empty.</p></div>'+
+     '<div class="row" style="margin-top:14px"><label class="btn">Choose GPX file(s)<input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden></label><span id="gpxinfo" class="hint"></span></div>'+
+     '<p class="hint">In Komoot on a computer: open the tour → ⋯ → Download GPX. The map and elevation profile are drawn from this file, and distance and ascent are filled in if empty. Tour split into several parts? Select all GPX files at once (hold Ctrl): they are joined into one route, in the order they were recorded.</p></div>'+
    '<div id="delbox"></div>'+
    '<div class="bar"><div class="row">'+(orig?'<button class="btn danger" id="del" type="button">Delete story</button>':"")+'</div><div class="row"><button class="btn" id="cancel" type="button">Back</button><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
   function tabs(){$("#tabs").innerHTML=["en","de","no"].map(function(l){var has=!!(s["title_"+l]||s["text_"+l]);return'<button type="button" data-l="'+l+'" aria-selected="'+(l===lang)+'">'+{en:"English",de:"Deutsch",no:"Norsk"}[l]+(has?"<i></i>":"")+"</button>"}).join("");
@@ -230,8 +231,16 @@ function vStory(orig){
   ["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("over")})});
   drop.addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
   function gpxInfo(){$("#gpxinfo").textContent=gpxNew?"New track ready: "+gpxNew.info:(s.gpx?"Track saved: "+String(s.gpx).split("/").pop():"No track yet")}
-  $("#gpxfile").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){var g=parseGpx(rd.result);if(g.n<2){status("This GPX file has no track points.","bad");return}
-    gpxNew={text:rd.result,info:g.n+" points, "+g.km+" km"};if(!$("#distance").value)$("#distance").value=g.km;if(!$("#ascent").value&&g.hm)$("#ascent").value=g.hm;gpxInfo()};rd.readAsText(f)};
+  $("#gpxfile").onchange=function(){var fs=Array.prototype.slice.call(this.files);this.value="";if(!fs.length)return;
+    Promise.all(fs.map(function(f){return f.text().then(function(t){var g=parseGpx(t);g.name=f.name;return g})})).then(function(gs){
+      gs=gs.filter(function(g){return g.n>=2});if(!gs.length){status("These GPX files have no track points.","bad");return}
+      var timed=gs.every(function(g){return g.t0});gs.sort(function(a,b){return timed?a.t0-b.t0:a.name.localeCompare(b.name,undefined,{numeric:true})});
+      var pts=[];gs.forEach(function(g){pts=pts.concat(g.pts)});
+      var text=gs.length===1&&fs.length===1?null:toGpx(pts,(s.title_en||"Route"));
+      var whole=parseGpx(text||toGpx(pts,"r"));
+      gpxNew={text:text||toGpx(pts,s.title_en||"Route"),info:(gs.length>1?gs.length+" parts joined, ":"")+whole.n+" points, "+whole.km+" km"};
+      if(gs.length>1||!$("#distance").value)$("#distance").value=whole.km;if((gs.length>1||!$("#ascent").value)&&whole.hm)$("#ascent").value=whole.hm;gpxInfo();status("")});
+  };
   $("#cancel").onclick=function(){status("");show("stories")};
   if(orig)$("#del").onclick=function(){$("#delbox").innerHTML='<div class="confirm"><p>Delete <b>'+esc(orig.title_en)+'</b> from your website? This can\'t be undone here.</p><div class="row"><button class="btn" id="dno" type="button">Keep it</button><button class="btn danger" id="dyes" type="button">Yes, delete</button></div></div>';
     $("#dno").onclick=function(){$("#delbox").innerHTML=""};
