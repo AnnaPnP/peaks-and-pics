@@ -10,7 +10,7 @@ distance: 6.2
 ascent: 720
 duration: ''
 komoot: ''
-gpx: ''
+gpx: /tracks/kitinden-mx2bw51e.gpx
 photos:
   - image: /images/kitinden-mx2buhth-1.jpg
     caption: ''
