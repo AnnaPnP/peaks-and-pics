@@ -1,6 +1,36 @@
 photo: /images/home-mx3rph9w.jpg
-text_en: Welcome to Peaks & Pics
-text_de: ''
-text_no: ''
-position: top-center
-text_size: large
+shade: light
+boxes:
+  - text_en: Welcome to Peaks & Pics
+    text_de: ''
+    text_no: ''
+    x: 5.8
+    'y': 15.3
+    size: 50
+    font: title
+    weight: light
+    align: left
+    caps: false
+    color: '#ffffff'
+  - text_en: The question is not what you look at, but what you see.
+    text_de: ''
+    text_no: ''
+    x: 6
+    'y': 33.6
+    size: 26
+    font: title
+    weight: light
+    align: left
+    caps: false
+    color: '#ffffff'
+  - text_en: — Henry David Thoreau —
+    text_de: ''
+    text_no: ''
+    x: 67.5
+    'y': 42
+    size: 8
+    font: title
+    weight: light
+    align: center
+    caps: false
+    color: '#3d4c62'
