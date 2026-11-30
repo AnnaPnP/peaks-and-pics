@@ -3,6 +3,7 @@ title_en: Veslesmeden
 title_de: ''
 title_no: ''
 country: norway
+type: skitour
 trip: Rondane
 year: 2026
 month: 4
@@ -11,6 +12,7 @@ ascent: 850
 duration: ''
 komoot: ''
 gpx: /tracks/veslesmeden-mx2cvjw3.gpx
+start: ''
 photos:
   - image: /images/veslesmeden-mx2d2rk6-1.jpg
     caption: ''
