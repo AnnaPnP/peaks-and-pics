@@ -22,8 +22,8 @@ photos:
     cover: false
   - image: /images/ryten-kvalvika-mx3u596l-2.jpg
     caption: ''
-    portfolio: false
-    cover: false
+    portfolio: true
+    cover: true
   - image: /images/ryten-kvalvika-mx3u596l-3.jpg
     caption: ''
     portfolio: false
@@ -38,7 +38,7 @@ photos:
     cover: false
   - image: /images/ryten-kvalvika-mx3u596l-6.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
   - image: /images/ryten-kvalvika-mx3u596l-7.jpg
     caption: ''
