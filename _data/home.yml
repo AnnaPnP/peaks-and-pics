@@ -26,8 +26,8 @@ boxes:
   - text_en: — Henry David Thoreau —
     text_de: ''
     text_no: ''
-    x: 67.5
-    'y': 42
+    x: 73.8
+    'y': 42.6
     size: 15
     font: title
     weight: light
