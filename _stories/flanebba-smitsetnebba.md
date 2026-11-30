@@ -40,7 +40,7 @@ photos:
     cover: false
   - image: /images/flanebba-smitsetnebba-7.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: true
   - image: /images/flanebba-smitsetnebba-8.jpg
     caption: ''
