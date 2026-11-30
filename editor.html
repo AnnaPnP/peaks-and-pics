@@ -266,6 +266,7 @@ function vStory(orig){
    '<div class="card"><div class="tabs" id="tabs"></div><div class="grid" style="grid-template-columns:1fr"><label class="f"><span id="tl">Title</span><input id="title" type="text"></label><label class="f" for="text"><span id="xl">Text</span><div class="fmt"><button type="button" data-fmt="h">Heading</button><button type="button" data-fmt="b"><b>Bold</b></button><span class="hint" style="margin:0">Select text, then click. On the website, a line starting with ## becomes a heading and **text** becomes bold.</span></div><textarea id="text"></textarea></label></div><p class="hint">English is the main language. Empty German or Norwegian fields show the English version. Each new line becomes a new paragraph.</p></div>'+
    '<div class="card"><h2>Details</h2><div class="grid">'+
      '<label class="f">Country<select id="country"><option value="">Choose…</option>'+cs.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.en)+"</option>"}).join("")+'</select></label>'+
+     '<label class="f">Type<select id="type"><option value="hike">Hike</option><option value="skitour">Ski tour</option><option value="bike">Bike</option><option value="other">Other</option></select></label>'+
      '<label class="f">Trip / region<input id="trip" type="text" list="trips"><datalist id="trips">'+trips.map(function(x){return'<option value="'+esc(x)+'">'}).join("")+'</datalist></label>'+
      '<label class="f">Month<select id="month">'+MONTHS.map(function(m,i){return'<option value="'+(i+1)+'">'+m+"</option>"}).join("")+'</select></label>'+
      '<label class="f">Year<input id="year" type="number" min="1950" max="2100"></label>'+
@@ -284,7 +285,7 @@ function vStory(orig){
   $("#tabs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lang=b.getAttribute("data-l");tabs()}};
   $("#title").oninput=function(){s["title_"+lang]=this.value};
   $("#text").oninput=function(){s["text_"+lang]=this.value};
-  ["country","trip","month","year","distance","ascent","duration","komoot"].forEach(function(k){$("#"+k).value=s[k]==null?"":s[k]});
+  ["country","trip","month","year","distance","ascent","duration","komoot"].forEach(function(k){$("#"+k).value=s[k]==null?"":s[k]});$("#type").value=["hike","skitour","bike","other"].indexOf(s.type)>=0?s.type:"hike";
   function photos(){$("#photos").innerHTML=s.photos.map(function(p,i){return'<div class="ph'+(p.cover?" cv":"")+'" data-i="'+i+'"><div class="t"><img alt="" src="'+esc(p.preview||siteUrl(p.image))+'">'+(p.pending?"<em>new</em>":"")+'</div><div class="c"><input type="text" data-cap placeholder="Caption (optional)" value="'+esc(p.caption)+'"><label><input type="radio" name="cover" data-cv'+(p.cover?" checked":"")+'> Title picture</label><label><input type="checkbox" data-pf'+(p.portfolio?" checked":"")+"> Portfolio</label><div class=\"acts\"><button type=\"button\" data-mv=\"-1\" aria-label=\"Move left\">←</button><button type=\"button\" data-mv=\"1\" aria-label=\"Move right\">→</button><button type=\"button\" data-rm>Remove</button></div></div></div>"}).join("")}
   $("#photos").addEventListener("input",function(e){var b=e.target.closest("[data-i]");if(!b)return;var p=s.photos[+b.getAttribute("data-i")];if(e.target.hasAttribute("data-cap"))p.caption=e.target.value;if(e.target.hasAttribute("data-pf"))p.portfolio=e.target.checked});
   $("#photos").addEventListener("change",function(e){var b=e.target.closest("[data-i]");if(!b)return;var p=s.photos[+b.getAttribute("data-i")];if(e.target.hasAttribute("data-pf"))p.portfolio=e.target.checked;if(e.target.hasAttribute("data-cv")){s.photos.forEach(function(x){x.cover=false});p.cover=true;photos()}});
@@ -323,7 +324,7 @@ function vStory(orig){
     var photosOut=s.photos.map(function(p){if(p.pending){k++;var file="images/"+key+"-"+stamp+"-"+k+".jpg";files.push({path:file,blob:p.blob});return{image:"/"+file,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}}return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}});
     var gpx=s.gpx||"";if(gpxNew){gpx="/tracks/"+key+"-"+stamp+".gpx";files.push({path:gpx.slice(1),text:gpxNew.text})}
     function num(v){v=parseFloat(v);return isNaN(v)?"":v}
-    var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
+    var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,type:$("#type").value||"hike",trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
       distance:num($("#distance").value),ascent:num($("#ascent").value),duration:$("#duration").value.trim(),komoot:/^https:\/\//.test($("#komoot").value.trim())?$("#komoot").value.trim():"",gpx:gpx,start:gpxNew?gpxNew.start:(s.start||""),photos:photosOut,
       text_en:(s.text_en||"").trim(),text_de:(s.text_de||"").trim(),text_no:(s.text_no||"").trim()};
     btn.disabled=true;btn.textContent="Saving…";status("Saving… please keep this page open.");
