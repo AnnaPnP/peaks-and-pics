@@ -3,6 +3,7 @@ title_en: Flånebba – Smitsetnebba
 title_de: ''
 title_no: ''
 country: norway
+type: hike
 trip: Trollheimen
 year: 2026
 month: 6
@@ -11,6 +12,7 @@ ascent: 1260
 duration: ''
 komoot: ''
 gpx: /tracks/flanebba-smitsetnebba.gpx
+start: ''
 photos:
   - image: /images/flanebba-smitsetnebba-1.jpg
     caption: ''
