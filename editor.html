@@ -39,6 +39,19 @@ h2{font-weight:400;font-size:14px;letter-spacing:.18em;text-transform:uppercase;
 .item .tx{flex:1;min-width:0}
 .item .tx b{font-weight:400;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .tx span{font-size:13px;color:var(--muted)}
+.hp{position:relative;aspect-ratio:16/10;background:var(--line);overflow:hidden;max-width:720px}
+.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hpe{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--muted);font-size:14px;padding:16px;text-align:center}
+.hpc{position:absolute;inset:0;display:flex;padding:22px;color:#fff;background:radial-gradient(ellipse at center,rgba(0,0,0,.08),rgba(0,0,0,.32));text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.hpc>div{max-width:80%}.hpc h3{margin:0;font-weight:400;letter-spacing:.06em;font-size:calc(26px*var(--ws,1));line-height:1.15}.hpc p{margin:.4em 0 0;font-size:calc(14px*var(--ws,1));font-weight:300}.hpc p:first-child{margin-top:0}
+.ts-small{--ws:.82}.ts-large{--ws:1.25}
+.hpc[class*="pos-top"]{align-items:flex-start}.hpc[class*="pos-middle"]{align-items:center}.hpc[class*="pos-bottom"]{align-items:flex-end}
+.hpc[class*="-left"]{justify-content:flex-start;text-align:left}.hpc[class*="-center"]{justify-content:center;text-align:center}.hpc[class*="-right"]{justify-content:flex-end;text-align:right}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px;max-height:340px;overflow:auto}
+.pick button{padding:0;border:2px solid transparent;background:none;cursor:pointer;aspect-ratio:1}.pick button:hover{border-color:var(--accent)}.pick img{width:100%;height:100%;object-fit:cover;display:block}
+.posg{display:grid;grid-template-columns:repeat(3,40px);gap:6px;padding:8px;border:1px solid var(--line);background:var(--bg)}
+.posg button{width:40px;height:28px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.posg button i{width:14px;height:3px;background:var(--muted)}.posg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent)}.posg button[aria-pressed="true"] i{background:#fff}
 .card{background:var(--surface);border:1px solid var(--line);padding:20px clamp(14px,3vw,24px);margin-bottom:18px}
 .grid{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:0}
@@ -79,7 +92,7 @@ code{background:var(--surface);border:1px solid var(--line);padding:1px 5px}
 <body>
 <div class="wrap">
 <header><div class="logo"><svg class="mark" viewBox="0 0 574.71 189.48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" vector-effect="non-scaling-stroke"><polyline points="287.36 189 571.38 101.91 476.39 101.91" vector-effect="non-scaling-stroke"/><polyline points="98.43 101.91 3.34 101.91 287.36 189" vector-effect="non-scaling-stroke"/><line x1="65.43" y1="120.95" x2="43.83" y2="133.41" vector-effect="non-scaling-stroke"/><polyline points="271.91 70.83 212.11 36.32 98.43 101.91" vector-effect="non-scaling-stroke"/><polyline points="476.39 101.91 355.62 .65 271.91 70.83" vector-effect="non-scaling-stroke"/><line x1="519.22" y1="137.81" x2="501.83" y2="123.23" vector-effect="non-scaling-stroke"/><line x1="98.43" y1="101.91" x2="65.43" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="271.91" y1="70.83" x2="212.13" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="501.83" y1="123.23" x2="476.39" y2="101.91" vector-effect="non-scaling-stroke"/></g></svg><span>Peaks and Pics <small>Editor</small></span></div><nav id="nav" hidden>
-  <button type="button" data-v="stories">Stories</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button>
+  <button type="button" data-v="stories">Stories</button><button type="button" data-v="home">Home page</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button>
   <a class="btn" href="./" target="_blank" rel="noopener" style="padding:6px 10px">View website ↗</a></nav></header>
 <div id="status"></div>
 <main id="view"><p>Loading…</p></main>
@@ -162,15 +175,15 @@ function start(){
   status("");$("#view").innerHTML="<p>Loading your stories…</p>";
   gh("/git/trees/"+BRANCH+"?recursive=1",{nocache:true}).then(function(t){
     var paths=t.tree.filter(function(x){return x.type==="blob"&&/^_stories\/[^\/]+\.md$/.test(x.path)}).map(function(x){return x.path});
-    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml")]);
+    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml")]);
   }).then(function(r){
-    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};
+    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};
     $("#nav").hidden=false;show(S.view);
   }).catch(function(e){if(e&&(e.status===401||e.status===403))vLogin("Your key no longer works. Please set up a new one.");else $("#view").innerHTML='<div class="msg bad">Couldn\'t load your website. Check your internet connection and reload this page.</div>'});
 }
 $("#nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){status("");show(b.getAttribute("data-v"))}});
 function show(v){S.view=v;Array.prototype.forEach.call(document.querySelectorAll("#nav [data-v]"),function(b){b.setAttribute("aria-current",String(b.getAttribute("data-v")===v))});
-  if(v==="about")vAbout();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
+  if(v==="about")vAbout();else if(v==="home")vHome();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
 function cname(id){var c=S.countries.find(function(c){return c.id===id});return c?c.en:id||""}
 function sorted(){return S.stories.slice().sort(function(a,b){return ((+b.year||0)*100+(+b.month||0))-((+a.year||0)*100+(+a.month||0))})}
 
@@ -294,6 +307,37 @@ function vAbout(){
     var p=photo?photo.arrayBuffer().then(function(b){var path="images/about-"+Date.now().toString(36)+".jpg";files.push({path:path,base64:b64(b)});a.photo="/"+path}):Promise.resolve();
     p.then(function(){var out={photo:a.photo||"",text_en:(a.text_en||"").trim(),text_de:(a.text_de||"").trim(),text_no:(a.text_no||"").trim()};files.push({path:"_data/about.yml",text:jsyaml.dump(out,{lineWidth:-1})});
       return commit(files,"Update About page").then(function(){S.about=out;photo=null;btn.disabled=false;status("Saved. Your website updates in about 1–2 minutes.","ok")})})
+    .catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+  tabs();
+}
+
+/* ---------- home page ---------- */
+function vHome(){
+  var a=Object.assign({photo:"",text_en:"",text_de:"",text_no:"",position:"bottom-left",text_size:"medium"},JSON.parse(JSON.stringify(S.home||{}))),lang="en",photo=null,POS=["top-left","top-center","top-right","middle-left","middle-center","middle-right","bottom-left","bottom-center","bottom-right"];
+  var pics=[];sorted().forEach(function(s){(s.photos||[]).forEach(function(p){if(p&&p.image&&pics.indexOf(p.image)<0)pics.push(p.image)})});
+  $("#view").innerHTML='<h1>Home page</h1><p class="hint" style="margin-top:-6px">The big picture at the top of your home page, left of the map. Without a picture, your newest story is shown there instead.</p>'+
+   '<div class="card"><h2>Preview</h2><div class="hp" id="hp"><img id="hpi" alt=""><div class="hpc" id="hpc"><div id="hpt"></div></div><p class="hpe" id="hpe">No picture chosen: your newest story is shown here.</p></div></div>'+
+   '<div class="card"><h2>Picture</h2><div class="row"><label class="btn">Choose from computer<input id="pf" type="file" accept="image/*" hidden></label><button class="btn" type="button" id="pickb">Pick from my stories</button><button class="btn" type="button" id="rm">Remove picture</button></div><div class="pick" id="pick" hidden>'+pics.map(function(p){return'<button type="button" data-img="'+esc(p)+'"><img loading="lazy" alt="" src="'+esc(siteUrl(p))+'"></button>'}).join("")+'</div></div>'+
+   '<div class="card"><h2>Text on the picture</h2><div class="tabs" id="tabs"></div><label class="f" for="text">Text<div class="fmt"><button type="button" data-fmt="h">Heading</button><button type="button" data-fmt="b"><b>Bold</b></button><span class="hint" style="margin:0">A line starting with ## becomes a big heading, **text** becomes bold. Leave empty for no text.</span></div><textarea id="text" style="min-height:110px"></textarea></label><p class="hint">Empty German or Norwegian fields show the English text.</p></div>'+
+   '<div class="card"><h2>Where the text sits</h2><div class="row" style="align-items:flex-start;gap:28px"><div class="posg" id="posg">'+POS.map(function(p){return'<button type="button" data-p="'+p+'" title="'+p.replace("-"," ")+'"><i></i></button>'}).join("")+'</div><label class="f" style="min-width:160px">Text size<select id="tsz"><option value="small">small</option><option value="medium">medium</option><option value="large">large</option></select></label></div></div>'+
+   '<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  function md(s){return String(s||"").split(/\n+/).filter(function(x){return x.trim()}).map(function(x){x=x.trim();var h=/^#{1,3}\s+(.*)$/.exec(x),r=function(y){return esc(y).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")};return h?"<h3>"+r(h[1])+"</h3>":"<p>"+r(x)+"</p>"}).join("")}
+  function prev(){var src=photo?URL.createObjectURL(photo):a.photo?siteUrl(a.photo):"";$("#hpi").src=src;$("#hpi").hidden=!src;$("#hpe").hidden=!!src;$("#hpc").hidden=!src;
+    $("#hpc").className="hpc pos-"+a.position+" ts-"+a.text_size;$("#hpt").innerHTML=md(a["text_"+lang]||a.text_en);
+    Array.prototype.forEach.call(document.querySelectorAll("#posg button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-p")===a.position))});$("#rm").hidden=!src}
+  function tabs(){$("#tabs").innerHTML=["en","de","no"].map(function(l){return'<button type="button" data-l="'+l+'" aria-selected="'+(l===lang)+'">'+{en:"English",de:"Deutsch",no:"Norsk"}[l]+(a["text_"+l]?"<i></i>":"")+"</button>"}).join("");$("#text").value=a["text_"+lang]||"";prev()}
+  $("#tabs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lang=b.getAttribute("data-l");tabs()}};
+  $("#text").oninput=function(){a["text_"+lang]=this.value;prev()};
+  $("#posg").onclick=function(e){var b=e.target.closest("[data-p]");if(b){a.position=b.getAttribute("data-p");prev()}};
+  $("#tsz").value=a.text_size;$("#tsz").onchange=function(){a.text_size=this.value;prev()};
+  $("#pf").onchange=function(){var f=this.files[0];this.value="";if(!f)return;status("Preparing photo…");shrink(f).then(function(b){photo=b;status("");prev()}).catch(function(e){status(esc(e.message),"bad")})};
+  $("#pickb").onclick=function(){$("#pick").hidden=!$("#pick").hidden};
+  $("#pick").onclick=function(e){var b=e.target.closest("[data-img]");if(!b)return;photo=null;a.photo=b.getAttribute("data-img");$("#pick").hidden=true;prev()};
+  $("#rm").onclick=function(){photo=null;a.photo="";prev()};
+  $("#save").onclick=function(){var btn=this,files=[];btn.disabled=true;status("Saving… please keep this page open.");
+    var p=photo?photo.arrayBuffer().then(function(b){var path="images/home-"+Date.now().toString(36)+".jpg";files.push({path:path,base64:b64(b)});a.photo="/"+path}):Promise.resolve();
+    p.then(function(){var out={photo:a.photo||"",text_en:(a.text_en||"").trim(),text_de:(a.text_de||"").trim(),text_no:(a.text_no||"").trim(),position:a.position,text_size:a.text_size};files.push({path:"_data/home.yml",text:jsyaml.dump(out,{lineWidth:-1})});
+      return commit(files,"Update home page picture").then(function(){S.home=out;photo=null;btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./" target="_blank" rel="noopener">View website ↗</a>',"ok")})})
     .catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
   tabs();
 }
