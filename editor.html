@@ -84,6 +84,33 @@ label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-h
 ol.steps{padding-left:20px}
 ol.steps li{margin-bottom:8px}
 code{background:var(--surface);border:1px solid var(--line);padding:1px 5px}
+.tgrp{border-top:1px solid var(--line);padding:16px 0 18px}
+.tgrp:first-of-type{border-top:0;padding-top:4px}
+.tgrp h3{margin:0 0 4px;font-size:15px;font-weight:500;letter-spacing:.04em}
+.tgrp .hint{margin:0 0 12px}
+label.f output{font-size:12px;letter-spacing:normal;text-transform:none;color:var(--fg);margin-left:6px}
+label.f input[type=range]{width:100%;accent-color:var(--accent);padding:0}
+.dz{position:sticky;top:0;z-index:5}
+#pvw{max-height:38vh;overflow:auto;border:1px solid var(--line)}
+#pv{--pbg:#111517;--pfg:#e4e9eb;background:var(--pbg);color:var(--pfg);padding:18px 22px 22px;font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.5}
+#pv .pv-head{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--pfg) 14%,var(--pbg))}
+#pv .logo{display:inline;font-family:var(--logo,var(--display));font-weight:400;font-size:15px;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;color:inherit}
+#pv nav.main{display:flex;gap:20px;flex-wrap:wrap}
+#pv nav.main a{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--pfg) 60%,var(--pbg))}
+#pv .langs button{background:none;border:0;font:inherit;font-size:12px;letter-spacing:.12em;color:color-mix(in srgb,var(--pfg) 60%,var(--pbg));padding:4px 6px;cursor:default}
+#pv .langs button[aria-pressed="true"]{color:var(--pfg);font-weight:500}
+#pv .post-head{text-align:center;margin:26px 0 0}
+#pv .crumbs{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--pfg) 60%,var(--pbg))}
+#pv .post-head h1{font-family:var(--display);font-weight:300;font-size:calc(34px*var(--title-scale));letter-spacing:.06em;margin:12px 0 10px;line-height:1.2}
+#pv .meta{display:flex;justify-content:center;flex-wrap:wrap;font-size:14px;letter-spacing:.06em;color:color-mix(in srgb,var(--pfg) 60%,var(--pbg))}
+#pv .meta span+span::before{content:"";display:inline-block;width:1px;height:.95em;background:currentColor;opacity:.45;margin:0 .9em;vertical-align:-.1em}
+#pv .story{max-width:620px;margin:28px auto 0;font-family:var(--serif);font-size:var(--story-size,19px);line-height:1.7;font-weight:400}
+#pv .story p{margin:0 0 1em}
+#pv .story .sec{font-family:var(--display);font-weight:500;font-size:1.3em;line-height:1.3;letter-spacing:.03em;margin:1.4em 0 .5em}
+#pv .story p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;padding:.06em .1em 0 0;font-weight:400}
+#pv .section-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:26px 0 0;border-top:1px solid color-mix(in srgb,var(--pfg) 14%,var(--pbg));padding-top:14px}
+#pv .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--pfg) 60%,var(--pbg))}
+#pv .section-h a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--pfg) 60%,var(--pbg))}
 .swatch{display:flex;gap:8px;align-items:center}
 .swatch input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);background:var(--bg)}
 .confirm{border:1px solid var(--bad);padding:14px;background:var(--surface);margin-top:10px}
@@ -103,8 +130,26 @@ code{background:var(--surface);border:1px solid var(--line);padding:1px 5px}
 "use strict";
 var OWNER="AnnaPnP",REPO="peaks-and-pics",BRANCH="main",API="https://api.github.com/repos/"+OWNER+"/"+REPO;
 var SITE=location.pathname.replace(/[^\/]*$/,"");
-var FONTS=["Jost","Montserrat","Raleway","Josefin Sans","Lato","Work Sans","Inter","Nunito Sans","Oswald","Cormorant Garamond","Playfair Display","Libre Baskerville","Lora","Merriweather","EB Garamond","Newsreader","Source Serif 4","DM Serif Display"];
-var SIZES=["small","medium","large","extra large"];
+var FONTSPEC={
+ "Jost":["sans",[300,400,500,600]],"Montserrat":["sans",[300,400,500,600]],"Raleway":["sans",[300,400,500,600]],"Josefin Sans":["sans",[300,400,500,600]],"Lato":["sans",[300,400,700]],"Work Sans":["sans",[300,400,500,600]],"Inter":["sans",[300,400,500,600]],"Nunito Sans":["sans",[300,400,500,600]],"Oswald":["sans",[300,400,500,600]],
+ "Poppins":["sans",[300,400,500,600]],"Open Sans":["sans",[300,400,500,600]],"Roboto":["sans",[300,400,500]],"Source Sans 3":["sans",[300,400,500,600]],"Karla":["sans",[300,400,500,600]],"Quicksand":["sans",[300,400,500,600]],"Barlow":["sans",[300,400,500,600]],"Manrope":["sans",[300,400,500,600]],"DM Sans":["sans",[300,400,500,600]],"Bebas Neue":["sans",[400]],
+ "Cormorant Garamond":["serif",[300,400,500,600],1],"Cormorant":["serif",[300,400,500,600],1],"Playfair Display":["serif",[400,500,600],1],"Libre Baskerville":["serif",[400,700],1],"Lora":["serif",[400,500,600],1],"Merriweather":["serif",[300,400,700],1],"EB Garamond":["serif",[400,500,600],1],"Newsreader":["serif",[300,400,500,600],1],"Source Serif 4":["serif",[300,400,500,600],1],"Crimson Pro":["serif",[300,400,500,600],1],"Spectral":["serif",[300,400,500,600],1],"Alegreya":["serif",[400,500,600],1],"PT Serif":["serif",[400,700],1],"Fraunces":["serif",[300,400,500,600],1],"DM Serif Display":["serif",[400],1]};
+function fontUrlPart(name){var f=FONTSPEC[name];if(!f)return"";var w=f[1];return"family="+name.replace(/ /g,"+")+":"+(f[2]?"ital,wght@"+w.map(function(x){return"0,"+x}).join(";")+";1,400":"wght@"+w.join(";"))}
+function fontStack(name){var f=FONTSPEC[name];return'"'+name+'",'+(f&&f[0]==="serif"?'Georgia,serif':'"Helvetica Neue",Arial,sans-serif')}
+/* detailed typography: returns CSS; P = selector prefix */
+function typoCss(st,P){P=P||"";var o="",CAP={"all capitals":"uppercase","normal letters":"none"},W={"light":300,"regular":400,"medium":500,"semi-bold":600,"bold":700};
+  function n(v){v=parseFloat(v);return isNaN(v)?null:v}
+  function rule(sel,props){var p=props.filter(Boolean).join(";");if(p)o+=sel.split(",").map(function(s){return P+s.trim()}).join(",")+"{"+p+"}\n"}
+  function grp(list,size,w,ls,caps,extra){list.forEach(function(x){rule(x[0],[size!=null&&x[1]?"font-size:"+(x[1]*size).toFixed(2)+"px":"",W[w]?"font-weight:"+W[w]:"",ls!=null&&x[2]!=null?"letter-spacing:"+(x[2]*ls).toFixed(3)+"em":"",CAP[caps]?"text-transform:"+CAP[caps]:"",extra||""])})}
+  function pc(v){v=n(v);return v==null?null:v/100}
+  grp([[".logo",15,.34]],pc(st.logo_size),st.logo_weight,pc(st.logo_spacing),st.logo_caps,FONTSPEC[st.logo_font]?"font-family:var(--logo)":"");
+  grp([["nav.main a",13,.18],[".langs button",12,.12]],pc(st.menu_size),st.menu_weight,pc(st.menu_spacing),st.menu_caps);
+  grp([[".eyebrow",12,.24],[".section-h a",13,.14],[".crumbs",12,.18],[".meta",13,.06],[".post-head .meta",14,null],[".post-nav",13,.12],["a.country .lbl div",13,.1],[".btn-line",12,.16],[".tag",10,.18],[".prof-read",13,.08],[".photos figcaption",12,.06],[".masonry figcaption",12,.12]],pc(st.label_size),st.label_weight,pc(st.label_spacing),st.label_caps);
+  grp([[".ph",null,.14],[".hero .cap h2",null,.04],[".card h3",null,.03],["a.country .lbl h3",null,.2],[".trip-h",15,.22],[".post-head h1",null,.06],[".welcome .wcap h3.sec",null,.06]],pc(st.title_scale),st.title_weight,pc(st.title_spacing),st.title_caps);
+  rule(".story",[n(st.text_px)?"font-size:"+n(st.text_px)+"px":"",W[st.text_weight]?"font-weight:"+W[st.text_weight]:"",n(st.text_line)?"line-height:"+n(st.text_line):""]);
+  rule(".story .sec",[n(st.text_heading)?"font-size:"+(n(st.text_heading)/100)+"em":""]);
+  if(st.text_dropcap==="off")rule(".story p:first-child::first-letter",["font-size:inherit","float:none","padding:0","line-height:inherit","font-weight:inherit"]);
+  return o}
 var MONTHS="January February March April May June July August September October November December".split(" ");
 var token="";try{token=localStorage.getItem("pp-token")||""}catch(e){}
 var S={stories:[],countries:[],about:{},style:{},view:"stories"};
@@ -344,24 +389,52 @@ function vHome(){
 
 /* ---------- design ---------- */
 function vDesign(){
-  var st=Object.assign({title_font:"Jost",text_font:"Newsreader",menu_font:"Jost",title_size:"medium",text_size:"medium",look:"automatic",background_color:"",text_color:"",accent_color:""},S.style||{});
-  function sel(id,label,vals,hint){return'<label class="f">'+label+'<select id="'+id+'">'+vals.map(function(v){return'<option'+(String(st[id])===v?" selected":"")+">"+esc(v)+"</option>"}).join("")+"</select>"+(hint?'<span class="hint">'+hint+"</span>":"")+"</label>"}
-  function col(id,label,def){return'<label class="f">'+label+'<span class="swatch"><input type="color" id="'+id+'_p" value="'+esc(st[id]||def)+'"><input type="text" id="'+id+'" value="'+esc(st[id])+'" placeholder="standard"></span></label>'}
+  var D={title_font:"Jost",text_font:"Newsreader",menu_font:"Jost",logo_font:"",look:"automatic",background_color:"",text_color:"",accent_color:"",
+    logo_size:100,logo_weight:"",logo_spacing:100,logo_caps:"",menu_size:100,menu_weight:"",menu_spacing:100,menu_caps:"",label_size:100,label_weight:"",label_spacing:100,label_caps:"",
+    title_scale:100,title_weight:"",title_spacing:100,title_caps:"",text_px:19,text_weight:"",text_line:1.7,text_heading:130,text_dropcap:"on"};
+  var old=S.style||{},st=Object.assign({},D,old);
+  if(old.title_scale==null&&old.title_size)st.title_scale={small:85,medium:100,large:115,"extra large":130}[old.title_size]||100;
+  if(old.text_px==null&&old.text_size)st.text_px={small:17,medium:19,large:21,"extra large":23}[old.text_size]||19;
+  var FN=Object.keys(FONTSPEC),WTS=[["","as designed"],["light","light"],["regular","regular"],["medium","medium"],["semi-bold","semi-bold"],["bold","bold"]],CAPS=[["","as designed"],["all capitals","ALL CAPITALS"],["normal letters","Normal letters"]];
+  function fsel(id,label,blank){return'<label class="f">'+label+'<select id="'+id+'">'+(blank?'<option value="">'+blank+"</option>":"")+'<optgroup label="Without serifs (clean)">'+FN.filter(function(f){return FONTSPEC[f][0]==="sans"}).map(function(v){return'<option'+(st[id]===v?" selected":"")+">"+v+"</option>"}).join("")+'</optgroup><optgroup label="With serifs (classic)">'+FN.filter(function(f){return FONTSPEC[f][0]==="serif"}).map(function(v){return'<option'+(st[id]===v?" selected":"")+">"+v+"</option>"}).join("")+"</optgroup></select></label>"}
+  function osel(id,label,opts){return'<label class="f">'+label+'<select id="'+id+'">'+opts.map(function(o){return'<option value="'+o[0]+'"'+(String(st[id])===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select></label>"}
+  function rng(id,label,min,max,step,unit){return'<label class="f">'+label+' <output id="'+id+'_o"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+esc(st[id])+'" data-unit="'+unit+'"></label>'}
+  function group(key,title,hint,font){return'<div class="tgrp"><h3>'+title+'</h3>'+(hint?'<p class="hint">'+hint+"</p>":"")+'<div class="grid">'+(font||"")+rng(key==="title"?"title_scale":key+"_size","Size",key==="logo"||key==="title"?60:70,key==="logo"?180:key==="title"?160:150,5,"%")+osel(key+"_weight","Boldness",WTS)+rng(key+"_spacing","Letter spacing",0,250,10,"%")+osel(key+"_caps","Capitals",CAPS)+"</div></div>"}
   $("#view").innerHTML='<h1>Design</h1>'+
-   '<div class="card"><h2>Fonts</h2><div class="grid">'+sel("title_font","Titles",FONTS,"Blog name, page and story titles")+sel("text_font","Story text",FONTS)+sel("menu_font","Menu and labels",FONTS)+'</div><p id="sample" style="margin:18px 0 0"></p></div>'+
-   '<div class="card"><h2>Sizes</h2><div class="grid">'+sel("title_size","Title size",SIZES)+sel("text_size","Story text size",SIZES)+'</div></div>'+
-   '<div class="card"><h2>Colors</h2><div class="grid">'+sel("look","Light or dark",["automatic","light","dark"],"Automatic follows each visitor's device")+col("background_color","Background","#f7f8f8")+col("text_color","Text","#1b2125")+col("accent_color","Accent","#3c6474")+'</div><p class="hint">Leave a color empty for the standard color. Colors apply to the light look. <button class="btn" type="button" id="reset" style="padding:4px 8px;margin-left:6px">Reset colors</button></p></div>'+
+   '<div class="card dz"><h2>Preview</h2><div id="pvw"><div id="pv"><div class="pv-head"><span class="logo">Peaks and Pics</span><nav class="main"><a>Home</a><a>Blog</a><a>Portfolio</a><a>About</a></nav><span class="langs"><button type="button" aria-pressed="true">EN</button><button type="button">DE</button><button type="button">NO</button></span></div>'+
+     '<div class="post-head"><div class="crumbs">Norway · Trollheimen</div><h1>Flånebba – Smitsetnebba</h1><div class="meta"><span>June</span><span>18.6 km</span><span>↑ 1260 hm</span></div></div>'+
+     '<div class="story"><p>This tour was done in two days, so we brought our camping equipment. From the parking place, the trail climbs steeply through a light pine forest.</p><h3 class="sec">Sunset on the ridge</h3><p>I love these long nights when the sun just does not want to set and paints the fjords in gold.</p></div>'+
+     '<div class="section-h"><span class="eyebrow">Latest stories</span><a>All countries →</a></div></div></div><p class="hint">The preview updates as you change things. Save to put it on your website.</p></div>'+
+   '<div class="card"><h2>Text</h2>'+
+     group("logo","Blog name","The name next to your logo, top left.",fsel("logo_font","Font","same as titles"))+
+     group("menu","Menu","Home, Blog, Portfolio, About and the languages.",fsel("menu_font","Font (also used for labels and small text)"))+
+     group("label","Small labels","Country names above titles, the km | hm line, “Latest stories”, captions.")+
+     group("title","Titles","Page titles, story titles, picture titles and country names.",fsel("title_font","Font"))+
+     '<div class="tgrp"><h3>Story text</h3><p class="hint">The text of your stories and the About page.</p><div class="grid">'+fsel("text_font","Font")+rng("text_px","Size",14,26,1,"px")+osel("text_weight","Boldness",WTS)+rng("text_line","Line spacing",1.3,2.2,.05,"")+rng("text_heading","Heading size (## lines)",100,200,5,"%")+osel("text_dropcap","Big first letter",[["on","yes"],["off","no"]])+"</div></div>"+
+     '<p><button class="btn" type="button" id="treset">Reset all text settings</button></p></div>'+
+   '<div class="card"><h2>Colors</h2><div class="grid">'+osel("look","Light or dark",[["automatic","automatic"],["light","light"],["dark","dark"]])+col("background_color","Background","#f7f8f8")+col("text_color","Text","#1b2125")+col("accent_color","Accent","#3c6474")+'</div><p class="hint">Leave a color empty for the standard color. <button class="btn" type="button" id="reset" style="padding:4px 8px;margin-left:6px">Reset colors</button></p></div>'+
    '<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
-  var loaded={};
-  function sample(){var f=[$("#title_font").value,$("#text_font").value];f.forEach(function(n){if(loaded[n])return;loaded[n]=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+"&display=swap";document.head.appendChild(l)});
-    $("#sample").innerHTML='<span style="font-family:\''+esc(f[0])+'\';font-size:26px;letter-spacing:.06em">Flånebba – Smitsetnebba</span><br><span style="font-family:\''+esc(f[1])+'\';font-size:17px">The sun just does not want to set and paints the fjords in gold.</span>'}
-  ["title_font","text_font"].forEach(function(id){$("#"+id).onchange=sample});
-  ["background_color","text_color","accent_color"].forEach(function(id){$("#"+id+"_p").oninput=function(){$("#"+id).value=this.value}});
-  $("#reset").onclick=function(){["background_color","text_color","accent_color"].forEach(function(id){$("#"+id).value=""})};
-  $("#save").onclick=function(){var btn=this,out={};["title_font","text_font","menu_font","title_size","text_size","look"].forEach(function(k){out[k]=$("#"+k).value});
-    ["background_color","text_color","accent_color"].forEach(function(k){var v=$("#"+k).value.trim();out[k]=/^#[0-9a-fA-F]{3,8}$/.test(v)?v:""});
-    btn.disabled=true;status("Saving…");commit([{path:"_data/style.yml",text:jsyaml.dump(out)}],"Update design").then(function(){S.style=out;btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./" target="_blank" rel="noopener">View website ↗</a>',"ok")}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
-  sample();
+  function col(id,label,def){return'<label class="f">'+label+'<span class="swatch"><input type="color" id="'+id+'_p" value="'+esc(st[id]||def)+'"><input type="text" id="'+id+'" value="'+esc(st[id])+'" placeholder="standard"></span></label>'}
+  var KEYS=Object.keys(D),loaded={};
+  function read(){var o={};KEYS.forEach(function(k){var e=$("#"+k);if(!e)return;var v=e.value;if(e.type==="range")v=+v;else if(/_color$/.test(k)){v=v.trim();v=/^#[0-9a-fA-F]{3,8}$/.test(v)?v:""}o[k]=v});return o}
+  function out(e){var o=$("#"+e.id+"_o");if(o)o.textContent=(e.getAttribute("data-unit")==="%"?e.value+" %":e.getAttribute("data-unit")==="px"?e.value+" px":(+e.value).toFixed(2))}
+  function preview(){var pv=$("#pv");if(!pv)return;var s=read(),need=[];
+    [s.menu_font,s.title_font,s.text_font,s.logo_font].forEach(function(n){if(FONTSPEC[n]&&!loaded[n]){loaded[n]=1;need.push(fontUrlPart(n))}});
+    if(need.length){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+need.join("&")+"&display=swap";document.head.appendChild(l)}
+    pv.style.setProperty("--sans",fontStack(s.menu_font));pv.style.setProperty("--display",fontStack(s.title_font));pv.style.setProperty("--serif",fontStack(s.text_font));pv.style.setProperty("--logo",FONTSPEC[s.logo_font]?fontStack(s.logo_font):"var(--display)");
+    pv.style.setProperty("--title-scale",s.title_scale/100);
+    var dark=s.look==="dark",bg=s.background_color||(dark?"#111517":"#f7f8f8"),fg=s.text_color||(dark?"#e4e9eb":"#1b2125");
+    pv.style.setProperty("--pbg",bg);pv.style.setProperty("--pfg",fg);
+    $("#pvcss").textContent=typoCss(s,"#pv ")}
+  if(!$("#pvcss")){var sc=document.createElement("style");sc.id="pvcss";document.head.appendChild(sc)}
+  Array.prototype.forEach.call(document.querySelectorAll("#view input[type=range]"),function(e){out(e);e.addEventListener("input",function(){out(e);preview()})});
+  $("#view").onchange=preview;
+  ["background_color","text_color","accent_color"].forEach(function(id){$("#"+id+"_p").oninput=function(){$("#"+id).value=this.value;preview()}});
+  $("#reset").onclick=function(){["background_color","text_color","accent_color"].forEach(function(id){$("#"+id).value=""});preview()};
+  $("#treset").onclick=function(){KEYS.forEach(function(k){if(/_color$|^look$/.test(k))return;var e=$("#"+k);if(!e)return;e.value=D[k];if(e.type==="range")out(e)});preview()};
+  $("#save").onclick=function(){var btn=this,o=read();btn.disabled=true;status("Saving…");
+    commit([{path:"_data/style.yml",text:jsyaml.dump(o)}],"Update design").then(function(){S.style=o;btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./" target="_blank" rel="noopener">View website ↗</a>',"ok")}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+  preview();
 }
 
 if(!window.jsyaml){$("#view").innerHTML='<div class="msg bad">The editor couldn\'t load. Check your internet connection and reload.</div>'}
