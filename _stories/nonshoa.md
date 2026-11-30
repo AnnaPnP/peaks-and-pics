@@ -3,6 +3,7 @@ title_en: Nonshøa
 title_de: ''
 title_no: ''
 country: norway
+type: skitour
 trip: Trollheimen
 year: 2025
 month: 3
