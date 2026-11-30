@@ -3,6 +3,7 @@ title_en: Storsola
 title_de: Storsola
 title_no: Storsola
 country: norway
+type: hike
 trip: Sylan
 year: 2025
 month: 9
@@ -11,6 +12,7 @@ ascent: 940
 duration: ''
 komoot: ''
 gpx: /images/2025-09-27_2603167755_Storsola - komoot.gpx
+start: ''
 photos:
   - image: /images/storsola-mx2ap8oo-1.jpg
     caption: ''
