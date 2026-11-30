@@ -170,6 +170,21 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:
 .top-map #world{position:absolute;inset:0;height:auto}
 @media (max-width:900px){.top{grid-template-columns:1fr}.top .hero{height:auto;aspect-ratio:16/9}.top-map{height:340px}}
 @media (max-width:640px){.top .hero{aspect-ratio:4/5}.top-map{height:300px}}
+/* own welcome picture */
+.welcome .wcap{position:absolute;inset:0;display:flex;padding:clamp(20px,3.4vw,44px);color:#fff;background:radial-gradient(ellipse at center,rgba(0,0,0,.08),rgba(0,0,0,.32));text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.welcome .wcap>div{max-width:min(560px,100%)}
+.welcome .wcap p{margin:.5em 0 0;font-size:calc(17px*var(--ws,1));line-height:1.5;font-weight:300}
+.welcome .wcap h3.sec{margin:0;font-family:var(--display);font-weight:400;letter-spacing:.06em;font-size:calc(clamp(24px,3.2vw,40px)*var(--ws,1)*var(--title-scale));line-height:1.15}
+.welcome .wcap p:first-child{margin-top:0}
+.welcome .wcap h3.sec+h3.sec{margin-top:.3em}
+.welcome .wcap strong{font-weight:500}
+.ts-small{--ws:.82}.ts-large{--ws:1.25}
+.pos-top-left,.pos-top-center,.pos-top-right{align-items:flex-start}
+.pos-middle-left,.pos-middle-center,.pos-middle-right{align-items:center}
+.pos-bottom-left,.pos-bottom-center,.pos-bottom-right{align-items:flex-end}
+[class*="-left"].wcap{justify-content:flex-start;text-align:left}
+[class*="-center"].wcap{justify-content:center;text-align:center}
+[class*="-right"].wcap{justify-content:flex-end;text-align:right}
 .pin svg{display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .pin path{fill:var(--accent);stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:transform .2s;transform-origin:12px 20px}
 .pin:hover path{transform:scale(1.25)}
@@ -258,9 +273,11 @@ function countryTiles(){
   return'<div class="countries">'+ids.map(function(id){var c=country(id),ps=stories().filter(function(p){return p.country===id}),n=ps.length;
     return'<a class="country" href="#country-'+esc(id)+'"><img loading="lazy" alt="" src="'+esc(cover(ps[0]))+'"><div class="lbl"><h3>'+esc(L(c.name))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
 function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t("noPosts"))+"</p>";var f=ps[0],c=country(f.country);
-  var hasMap=ps.some(function(p){return p.gpx||p.start});
-  var h=(hasMap?'<div class="top">':'')+'<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>"+(hasMap?'<div class="top-map"><div id="world" aria-label="'+esc(t("whereBeen"))+'"></div></div></div>':'');
-  if(ps.length>1)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="grid">'+ps.slice(1,7).map(card).join("")+"</div>";
+  var hasMap=ps.some(function(p){return p.gpx||p.start}),hm=state.home||{},own=!!hm.photo,POS=["top-left","top-center","top-right","middle-left","middle-center","middle-right","bottom-left","bottom-center","bottom-right"];
+  var hero=own?'<div class="hero welcome"><img alt="" src="'+esc(asset(hm.photo))+'"><div class="wcap pos-'+(POS.indexOf(hm.position)>=0?hm.position:"bottom-left")+' ts-'+(["small","medium","large"].indexOf(hm.text_size)>=0?hm.text_size:"medium")+'"><div>'+paras(L({en:hm.text_en,de:hm.text_de,no:hm.text_no}))+'</div></div></div>'
+    :'<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
+  var h=(hasMap?'<div class="top">':'')+hero+(hasMap?'<div class="top-map"><div id="world" aria-label="'+esc(t("whereBeen"))+'"></div></div></div>':'');
+  var s0=own?0:1;if(ps.length>s0)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="grid">'+ps.slice(s0,s0+6).map(card).join("")+"</div>";
   return h+'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()}
 function vBlog(){return'<h1 class="ph">'+esc(t("blog"))+'</h1><p class="sub">'+esc(t("blogSub"))+"</p>"+(state.stories.length?countryTiles():'<p class="empty">'+esc(t("noPosts"))+"</p>")}
 function vCountry(id){var c=country(id),ps=stories().filter(function(p){return p.country===id});if(!ps.length)return vBlog();
@@ -389,7 +406,7 @@ function applyStyle(st){
 document.documentElement.lang=state.lang==="no"?"nb":state.lang;
 document.getElementById("yr").textContent=new Date().getFullYear();
 fetch(BASE+"data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
-  state.stories=(d.stories||[]).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};applyStyle(d.style);render();
+  state.stories=(d.stories||[]).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};state.home=d.home||{};applyStyle(d.style);render();
 }).catch(function(){document.getElementById("app").innerHTML='<p class="empty">Could not load the stories.</p>'});
 })();
 
