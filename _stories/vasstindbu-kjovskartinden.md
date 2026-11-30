@@ -11,6 +11,7 @@ ascent: 1024
 duration: ''
 komoot: ''
 gpx: /tracks/vasstindbu-kjovskartinden-mx2bcj91.gpx
+start: ''
 photos:
   - image: /images/vasstindbu-kjovskartinden-mx3riflh-1.jpg
     caption: ''
@@ -47,7 +48,7 @@ photos:
   - image: /images/vasstindbu-kjovskartinden-mx3riflh-9.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
   - image: /images/vasstindbu-kjovskartinden-mx3riflh-10.jpg
     caption: ''
     portfolio: false
