@@ -170,7 +170,12 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:
 .top-map #world{position:absolute;inset:0;height:auto}
 @media (max-width:900px){.top{grid-template-columns:1fr}.top .hero{height:auto;aspect-ratio:16/9}.top-map{height:340px}}
 @media (max-width:640px){.top .hero{aspect-ratio:4/5}.top-map{height:300px}}
-/* own welcome picture */
+/* home picture with free text boxes */
+.hero.welcome,.top .hero.welcome{height:auto;max-height:none;aspect-ratio:3/2;container-type:inline-size}
+.welcome .wsh{position:absolute;inset:0}
+.wbox{position:absolute;width:max-content;max-width:92cqw;line-height:1.2;letter-spacing:.04em;text-shadow:0 1px 12px rgba(0,0,0,.45);overflow-wrap:break-word}
+.wbox strong{font-weight:700}
+/* own welcome picture (old) */
 .welcome .wcap{position:absolute;inset:0;display:flex;padding:clamp(20px,3.4vw,44px);color:#fff;background:radial-gradient(ellipse at center,rgba(0,0,0,.08),rgba(0,0,0,.32));text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .welcome .wcap>div{max-width:min(560px,100%)}
 .welcome .wcap p{margin:.5em 0 0;font-size:calc(17px*var(--ws,1));line-height:1.5;font-weight:300}
@@ -244,6 +249,14 @@ function vType(k){if(TYPES.indexOf(k)<0)return vBlog();var ps=stories().filter(f
   var g={},order=[];ps.forEach(function(p){if(!g[p.country]){g[p.country]=[];order.push(p.country)}g[p.country].push(p)});
   var h='<div class="crumbs"><a href="#blog">'+esc(t("blog"))+'</a></div><h1 class="ph">'+esc(tn(k))+'</h1><p class="sub">'+ps.length+" "+esc(ps.length===1?t("story"):t("stories"))+"</p>";
   order.forEach(function(id){h+='<h2 class="trip-h">'+esc(L(country(id).name))+'</h2><div class="grid">'+g[id].map(card).join("")+"</div>"});return h}
+/* home picture text boxes (same code in index.html and editor.html) */
+function homeBoxes(hm){hm=hm||{};if(Array.isArray(hm.boxes))return hm.boxes;if(!(hm.text_en||hm.text_de||hm.text_no))return[];
+  var p=String(hm.position||"bottom-left").split("-"),X={left:6,center:50,right:94},Y={top:12,middle:50,bottom:86};
+  return[{text_en:String(hm.text_en||"").replace(/^#+\s*/gm,""),text_de:String(hm.text_de||"").replace(/^#+\s*/gm,""),text_no:String(hm.text_no||"").replace(/^#+\s*/gm,""),x:X[p[1]]==null?6:X[p[1]],y:Y[p[0]]==null?86:Y[p[0]],align:X[p[1]]==null?"left":p[1],size:{small:26,medium:34,large:44}[hm.text_size]||34,font:"title",weight:"regular",caps:false,color:"#ffffff"}]}
+function boxHtml(b,txt,extra){var al={left:0,center:-50,right:-100}[b.align]!=null?b.align:"left",F={title:"var(--display)",text:"var(--serif)",menu:"var(--sans)"},W={light:300,regular:400,medium:500,bold:700};
+  var x=Math.max(0,Math.min(100,+b.x||0)),y=Math.max(0,Math.min(100,+b.y||0)),sz=Math.max(4,Math.min(200,+b.size||34)),col=/^#[0-9a-fA-F]{3,8}$/.test(b.color||"")?b.color:"#ffffff";
+  var lines=String(txt||"").split("\n").map(function(l){return esc(l).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}).join("<br>");
+  return'<div class="wbox"'+(extra||"")+' style="left:'+x+'%;top:'+y+'%;transform:translate('+{left:0,center:-50,right:-100}[al]+'%,-50%);text-align:'+al+';font-family:'+(F[b.font]||F.title)+';font-weight:'+(W[b.weight]||400)+';font-size:max(11px,'+(sz/8).toFixed(3)+'cqw);color:'+col+(b.caps?';text-transform:uppercase':'')+'">'+lines+"</div>"}
 function stories(){return state.stories.slice().sort(function(a,b){return (b.year*100+b.month)-(a.year*100+a.month)})}
 function country(id){var c=state.countries.find(function(c){return c.id===id});return c?{id:c.id,name:{en:c.en,de:c.de,no:c.no}}:{id:id,name:{en:id}}}
 function cover(p){var ph=(p.photos||[]).filter(function(x){return x&&x.image});var c=ph.find(function(x){return x.cover})||ph[0];return c?asset(c.image):""}
@@ -285,7 +298,7 @@ function countryTiles(){
     return'<a class="country" href="#country-'+esc(id)+'"><img loading="lazy" alt="" src="'+esc(cover(ps[0]))+'"><div class="lbl"><h3>'+esc(L(c.name))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
 function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t("noPosts"))+"</p>";var f=ps[0],c=country(f.country);
   var hasMap=ps.some(function(p){return p.gpx||p.start}),hm=state.home||{},own=!!hm.photo,POS=["top-left","top-center","top-right","middle-left","middle-center","middle-right","bottom-left","bottom-center","bottom-right"];
-  var hero=own?'<div class="hero welcome"><img alt="" src="'+esc(asset(hm.photo))+'"><div class="wcap pos-'+(POS.indexOf(hm.position)>=0?hm.position:"bottom-left")+' ts-'+(["small","medium","large"].indexOf(hm.text_size)>=0?hm.text_size:"medium")+'"><div>'+paras(L({en:hm.text_en,de:hm.text_de,no:hm.text_no}))+'</div></div></div>'
+  var hero=own?'<div class="hero welcome"><img alt="" src="'+esc(asset(hm.photo))+'"><div class="wsh" style="background:rgba(0,0,0,'+({light:.18,medium:.3,strong:.45}[hm.shade||(hm.boxes?"none":"light")]||0)+')"></div>'+homeBoxes(hm).map(function(b){var tx=L({en:b.text_en,de:b.text_de,no:b.text_no});return tx?boxHtml(b,tx):""}).join("")+'</div>'
     :'<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
   var h=(hasMap?'<div class="top">':'')+hero+(hasMap?'<div class="top-map"><div id="world" aria-label="'+esc(t("whereBeen"))+'"></div></div></div>':'');
   var s0=own?0:1;if(ps.length>s0)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="grid">'+ps.slice(s0,s0+6).map(card).join("")+"</div>";
