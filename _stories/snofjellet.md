@@ -36,7 +36,7 @@ photos:
     cover: false
   - image: /images/snofjellet-mx2ccqcw-6.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
   - image: /images/snofjellet-mx2ccqcw-7.jpg
     caption: ''
