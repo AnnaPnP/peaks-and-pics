@@ -164,6 +164,12 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:
 #world .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.05)}
 #world.dark .leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.9)}
 #world.dark{background:#2b2b2b}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.top .hero{aspect-ratio:auto;height:min(72vh,560px);max-height:none}
+.top-map{position:relative;min-width:0}
+.top-map #world{position:absolute;inset:0;height:auto}
+@media (max-width:900px){.top{grid-template-columns:1fr}.top .hero{height:auto;aspect-ratio:16/9}.top-map{height:340px}}
+@media (max-width:640px){.top .hero{aspect-ratio:4/5}.top-map{height:300px}}
 .pin svg{display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .pin path{fill:var(--accent);stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:transform .2s;transform-origin:12px 20px}
 .pin:hover path{transform:scale(1.25)}
@@ -252,9 +258,9 @@ function countryTiles(){
   return'<div class="countries">'+ids.map(function(id){var c=country(id),ps=stories().filter(function(p){return p.country===id}),n=ps.length;
     return'<a class="country" href="#country-'+esc(id)+'"><img loading="lazy" alt="" src="'+esc(cover(ps[0]))+'"><div class="lbl"><h3>'+esc(L(c.name))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
 function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t("noPosts"))+"</p>";var f=ps[0],c=country(f.country);
-  var h='<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
+  var hasMap=ps.some(function(p){return p.gpx||p.start});
+  var h=(hasMap?'<div class="top">':'')+'<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>"+(hasMap?'<div class="top-map"><div id="world" aria-label="'+esc(t("whereBeen"))+'"></div></div></div>':'');
   if(ps.length>1)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="grid">'+ps.slice(1,7).map(card).join("")+"</div>";
-  if(ps.some(function(p){return p.gpx||p.start}))h+='<div class="section-h"><span class="eyebrow">'+esc(t("whereBeen"))+'</span></div><div id="world"></div>';
   return h+'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()}
 function vBlog(){return'<h1 class="ph">'+esc(t("blog"))+'</h1><p class="sub">'+esc(t("blogSub"))+"</p>"+(state.stories.length?countryTiles():'<p class="empty">'+esc(t("noPosts"))+"</p>")}
 function vCountry(id){var c=country(id),ps=stories().filter(function(p){return p.country===id});if(!ps.length)return vBlog();
