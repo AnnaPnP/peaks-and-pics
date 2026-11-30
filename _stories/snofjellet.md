@@ -3,6 +3,7 @@ title_en: Snøfjellet
 title_de: ''
 title_no: ''
 country: norway
+type: skitour
 trip: Trollheimen
 year: 2025
 month: 11
@@ -11,6 +12,7 @@ ascent: 800
 duration: ''
 komoot: ''
 gpx: /tracks/snofjellet-mx2ccqcw.gpx
+start: ''
 photos:
   - image: /images/snofjellet-mx2ccqcw-1.jpg
     caption: ''
