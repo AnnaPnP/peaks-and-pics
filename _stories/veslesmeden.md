@@ -16,7 +16,7 @@ start: ''
 photos:
   - image: /images/veslesmeden-mx2d2rk6-1.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
   - image: /images/veslesmeden-mx2d2rk6-2.jpg
     caption: ''
