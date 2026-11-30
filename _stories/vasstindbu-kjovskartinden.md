@@ -3,6 +3,7 @@ title_en: Vasstindbu - Kjøvskartinden
 title_de: ''
 title_no: ''
 country: norway
+type: hike
 trip: Møre og Romsdal
 year: 2022
 month: 12
@@ -19,7 +20,7 @@ photos:
     cover: false
   - image: /images/vasstindbu-kjovskartinden-mx3riflh-2.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
   - image: /images/vasstindbu-kjovskartinden-mx3riflh-3.jpg
     caption: ''
