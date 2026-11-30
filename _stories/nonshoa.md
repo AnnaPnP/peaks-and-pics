@@ -18,8 +18,8 @@ start:
 photos:
   - image: /images/nonshoa-mx3sqnvv-1.jpg
     caption: ''
-    portfolio: false
-    cover: false
+    portfolio: true
+    cover: true
   - image: /images/nonshoa-mx3sqnvv-2.jpg
     caption: ''
     portfolio: false
