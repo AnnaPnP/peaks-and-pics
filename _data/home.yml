@@ -9,10 +9,11 @@ boxes:
     size: 50
     font: title
     weight: light
+    italic: false
     align: left
     caps: false
     color: '#ffffff'
-  - text_en: The question is not what you look at, but what you see.
+  - text_en: '*The question is not what you look at, but what you see.*'
     text_de: ''
     text_no: ''
     x: 6
@@ -20,6 +21,7 @@ boxes:
     size: 26
     font: title
     weight: light
+    italic: false
     align: left
     caps: false
     color: '#ffffff'
@@ -31,6 +33,7 @@ boxes:
     size: 15
     font: title
     weight: light
+    italic: false
     align: center
     caps: false
     color: '#3d4c62'
