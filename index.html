@@ -234,6 +234,16 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function asset(p){if(!p)return"";p=String(p);if(/^https:\/\//.test(p))return p;return BASE+p.replace(/^\/+/,"")}
 function fmtNum(n,d){var loc=state.lang==="en"?"en-GB":state.lang==="de"?"de-DE":"nb-NO";return Number(n).toLocaleString(loc,{maximumFractionDigits:d==null?1:d})}
 function meta(p){var a=[];if(p.month)a.push(MONTHS[state.lang].split(" ")[p.month-1]);if(p.distance)a.push(fmtNum(p.distance)+" km");if(p.ascent)a.push("↑ "+fmtNum(p.ascent,0)+" hm");if(p.duration)a.push(p.duration);return a.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")}
+var TYPES=["hike","skitour","bike","other"],TN={en:{hike:"Hiking",skitour:"Ski touring",bike:"Biking",other:"Other tours",types:"Tour types"},de:{hike:"Wandern",skitour:"Skitouren",bike:"Radtouren",other:"Andere Touren",types:"Tourenarten"},no:{hike:"Fotturer",skitour:"Toppturer på ski",bike:"Sykkelturer",other:"Andre turer",types:"Turtyper"}};
+function tn(k){return(TN[state.lang]||TN.en)[k]||TN.en[k]}
+function typeOf(p){return TYPES.indexOf(p.type)>=0?p.type:"hike"}
+function typeTiles(){var ids=TYPES.filter(function(k){return stories().some(function(p){return typeOf(p)===k})});
+  return'<div class="countries">'+ids.map(function(k){var ps=stories().filter(function(p){return typeOf(p)===k}),n=ps.length;
+    return'<a class="country" href="#type-'+k+'"><img loading="lazy" alt="" src="'+esc(cover(ps[0]))+'"><div class="lbl"><h3>'+esc(tn(k))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
+function vType(k){if(TYPES.indexOf(k)<0)return vBlog();var ps=stories().filter(function(p){return typeOf(p)===k});if(!ps.length)return vBlog();
+  var g={},order=[];ps.forEach(function(p){if(!g[p.country]){g[p.country]=[];order.push(p.country)}g[p.country].push(p)});
+  var h='<div class="crumbs"><a href="#blog">'+esc(t("blog"))+'</a></div><h1 class="ph">'+esc(tn(k))+'</h1><p class="sub">'+ps.length+" "+esc(ps.length===1?t("story"):t("stories"))+"</p>";
+  order.forEach(function(id){h+='<h2 class="trip-h">'+esc(L(country(id).name))+'</h2><div class="grid">'+g[id].map(card).join("")+"</div>"});return h}
 function stories(){return state.stories.slice().sort(function(a,b){return (b.year*100+b.month)-(a.year*100+a.month)})}
 function country(id){var c=state.countries.find(function(c){return c.id===id});return c?{id:c.id,name:{en:c.en,de:c.de,no:c.no}}:{id:id,name:{en:id}}}
 function cover(p){var ph=(p.photos||[]).filter(function(x){return x&&x.image});var c=ph.find(function(x){return x.cover})||ph[0];return c?asset(c.image):""}
@@ -242,7 +252,7 @@ function paras(s){return String(s||"").split(/\n+/).filter(function(x){return x.
 
 function route(){return (location.hash||"#home").slice(1)||"home"}
 function renderNav(){
-  var r=route(),top=/^(post|country)-/.test(r)?"blog":r;
+  var r=route(),top=/^(post|country|type)-/.test(r)?"blog":r;
   document.getElementById("nav").innerHTML=[["home","home"],["blog","blog"],["portfolio","portfolio"],["about","about"]].map(function(it){return'<a href="#'+it[0]+'"'+(top===it[0]?' aria-current="page"':"")+">"+esc(t(it[1]))+"</a>"}).join("")+
    '<span class="langs" role="group" aria-label="Language">'+LANGS.map(function(l){return'<button type="button" data-lang="'+l+'" aria-pressed="'+(l===state.lang)+'">'+l.toUpperCase()+"</button>"}).join("")+"</span>";
 }
@@ -256,6 +266,7 @@ function render(){
   var r=route(),app=document.getElementById("app"),html,post=null;
   if(r==="blog")html=vBlog();else if(r==="portfolio")html=vPortfolio();else if(r==="about")html=vAbout();
   else if(r.indexOf("country-")===0)html=vCountry(r.slice(8));
+  else if(r.indexOf("type-")===0)html=vType(r.slice(5));
   else if(r.indexOf("post-")===0){post=state.stories.find(function(p){return p.id===r.slice(5)});html=vPost(post)}
   else html=vHome();
   app.innerHTML=html;
@@ -278,8 +289,8 @@ function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t(
     :'<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
   var h=(hasMap?'<div class="top">':'')+hero+(hasMap?'<div class="top-map"><div id="world" aria-label="'+esc(t("whereBeen"))+'"></div></div></div>':'');
   var s0=own?0:1;if(ps.length>s0)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="grid">'+ps.slice(s0,s0+6).map(card).join("")+"</div>";
-  return h+'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()}
-function vBlog(){return'<h1 class="ph">'+esc(t("blog"))+'</h1><p class="sub">'+esc(t("blogSub"))+"</p>"+(state.stories.length?countryTiles():'<p class="empty">'+esc(t("noPosts"))+"</p>")}
+  return h+'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()+'<div class="section-h"><span class="eyebrow">'+esc(tn("types"))+"</span></div>"+typeTiles()}
+function vBlog(){return'<h1 class="ph">'+esc(t("blog"))+'</h1><p class="sub">'+esc(t("blogSub"))+"</p>"+(state.stories.length?'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()+'<div class="section-h"><span class="eyebrow">'+esc(tn("types"))+"</span></div>"+typeTiles():'<p class="empty">'+esc(t("noPosts"))+"</p>")}
 function vCountry(id){var c=country(id),ps=stories().filter(function(p){return p.country===id});if(!ps.length)return vBlog();
   var g={},order=[];ps.forEach(function(p){var k=p.trip||"";if(!g[k]){g[k]=[];order.push(k)}g[k].push(p)});order.sort(function(a,b){return a===""?1:b===""?-1:0});
   var h='<div class="crumbs"><a href="#blog">'+esc(t("blog"))+'</a></div><h1 class="ph">'+esc(L(c.name))+'</h1><p class="sub">'+ps.length+" "+esc(ps.length===1?t("story"):t("stories"))+"</p>";
