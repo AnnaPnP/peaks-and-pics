@@ -35,6 +35,9 @@ h2{font-weight:400;font-size:14px;letter-spacing:.18em;text-transform:uppercase;
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lhead{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--muted);margin:26px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.list>.lhead:first-child{margin-top:12px}
+.lhead span{margin-left:10px;letter-spacing:.05em;opacity:.7}
 .item img{width:72px;height:54px;object-fit:cover;background:var(--line);flex:none}
 .item .tx{flex:1;min-width:0}
 .item .tx b{font-weight:400;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -279,8 +282,10 @@ function sorted(){return S.stories.slice().sort(function(a,b){return ((+b.year||
 function vStories(){
   var h='<div class="row" style="justify-content:space-between"><h1>Stories</h1><button class="btn primary" id="new" type="button">+ New story</button></div><div class="list">';
   if(!S.stories.length)h+='<p class="hint" style="padding:16px 0">No stories yet. Click “New story” to write your first one.</p>';
-  sorted().forEach(function(s,i){var all=(s.photos||[]).filter(function(p){return p&&p.image}),ph=all.find(function(p){return p.cover})||all[0];
-    h+='<div class="item"><img alt="" src="'+esc(ph?siteUrl(ph.image):"")+'"><div class="tx"><b>'+esc(s.title_en||"Untitled")+"</b><span>"+pubLabel(s)+esc([cname(s.country),s.trip,s.month?MONTHS[s.month-1]+" "+(s.year||""):""].filter(Boolean).join(" · "))+'</span></div><button class="btn" type="button" data-edit="'+esc(s.__path)+'">Edit</button></div>'});
+  var cmp=function(a,b){return String(a).localeCompare(String(b),undefined,{sensitivity:"base"})},groups={};
+  S.stories.forEach(function(s){var c=cname(s.country)||"No country";(groups[c]=groups[c]||[]).push(s)});
+  Object.keys(groups).sort(cmp).forEach(function(c){h+='<h2 class="lhead">'+esc(c)+'<span>'+groups[c].length+'</span></h2>';groups[c].sort(function(a,b){return cmp(a.title_en||"",b.title_en||"")}).forEach(function(s,i){var all=(s.photos||[]).filter(function(p){return p&&p.image}),ph=all.find(function(p){return p.cover})||all[0];
+    h+='<div class="item"><img alt="" src="'+esc(ph?siteUrl(ph.image):"")+'"><div class="tx"><b>'+esc(s.title_en||"Untitled")+"</b><span>"+pubLabel(s)+esc([cname(s.country),s.trip,s.month?MONTHS[s.month-1]+" "+(s.year||""):""].filter(Boolean).join(" · "))+'</span></div><button class="btn" type="button" data-edit="'+esc(s.__path)+'">Edit</button></div>'})});
   $("#view").innerHTML=h+'</div><p class="hint" style="margin-top:18px"><button class="btn" id="logout" type="button" style="padding:6px 10px">Log out of the editor</button></p>';
   $("#new").onclick=function(){vStory(null)};
   $("#logout").onclick=logout;
