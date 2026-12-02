@@ -173,9 +173,9 @@ footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:
 
 /* world map */
 #world{height:min(60vh,460px);background:var(--line);border:1px solid var(--line)}
-#world .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.05)}
-#world.dark .leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.9)}
-#world.dark{background:#2b2b2b}
+#world .leaflet-tile-pane,#map .leaflet-tile-pane{filter:grayscale(1) contrast(.9) brightness(1.05)}
+#world.dark .leaflet-tile-pane,#map.dark .leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.9)}
+#world.dark,#map.dark{background:#2b2b2b}
 .top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 .top .hero{aspect-ratio:auto;height:min(72vh,560px);max-height:none}
 .top-map{position:relative;min-width:0}
@@ -396,7 +396,8 @@ function loadTrack(p){
 function drawRoute(tr){
   var n=tr.length,ll=tr.map(function(x){return[x[0],x[1]]}),acc=cssVar("--accent");
   map=window.L.map("map",{scrollWheelZoom:false,zoomControl:true});
-  window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}).addTo(map);
+  var mel=document.getElementById("map"),mdark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";mel.classList.toggle("dark",!!mdark);
+  window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   window.L.polyline(ll,{color:"#ffffff",weight:8,opacity:.9}).addTo(map);
   var line=window.L.polyline(ll,{color:"#c2410c",weight:4,opacity:.95}).addTo(map);
   map.fitBounds(line.getBounds(),{padding:[28,28]});
