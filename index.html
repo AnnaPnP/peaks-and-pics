@@ -141,9 +141,12 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 .masonry figure:hover figcaption,.masonry figure:focus-visible figcaption{opacity:1}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;max-width:1040px;margin:24px auto 0}
+.about{display:flow-root;max-width:1040px;margin:24px auto 0}
+.about .frame{float:left;width:min(42%,420px);margin:0 52px 28px 0}
 .about .story{margin:0;max-width:none}
-@media (max-width:760px){.about{grid-template-columns:1fr;gap:28px}}
+.about .story .sec{display:flow-root;padding-bottom:.45em;border-bottom:1px solid var(--line);margin:1.9em 0 .8em}
+.about .story .sec:first-child{margin-top:0}
+@media (max-width:760px){.about .frame{float:none;width:100%;margin:0 0 28px}}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:30;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 48px) max(56px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 48px) max(56px,env(safe-area-inset-left,0px))}
@@ -322,7 +325,7 @@ function vPortfolio(){var it=[];stories().forEach(function(p){(p.photos||[]).for
   var h='<h1 class="ph">'+esc(t("portfolio"))+'</h1><p class="sub">'+esc(t("portfolioSub"))+"</p>";
   return h+(it.length?'<div class="masonry" data-gallery="portfolio">'+it.map(function(x,i){var cap=x.im.caption||L(x.p.title);return'<figure data-lb="'+i+'" tabindex="0"><img loading="lazy" alt="'+esc(cap)+'" src="'+esc(asset(x.im.image))+'"><figcaption>'+esc(cap)+"</figcaption></figure>"}).join("")+"</div>":"")}
 function vAbout(){var a=state.about||{};
-  return'<h1 class="ph">'+esc(t("about"))+'</h1><div class="about"><div class="frame">'+(a.photo?'<img class="img" style="aspect-ratio:3/4" alt="" src="'+esc(asset(a.photo))+'">':"")+'</div><div class="story">'+paras(L({en:a.text_en,de:a.text_de,no:a.text_no}))+"</div></div>"}
+  return'<h1 class="ph">'+esc(t("about"))+'</h1><div class="about">'+(a.photo?'<div class="frame"><img class="img" style="aspect-ratio:3/4" alt="" src="'+esc(asset(a.photo))+'"></div>':"")+'<div class="story">'+paras(L({en:a.text_en,de:a.text_de,no:a.text_no}))+"</div></div>"}
 
 function markOrientation(){Array.prototype.forEach.call(document.querySelectorAll(".photos figure img"),function(img){function f(){if(img.naturalHeight>img.naturalWidth)img.parentNode.className="p"}if(img.complete&&img.naturalWidth)f();else img.addEventListener("load",f)})}
 
