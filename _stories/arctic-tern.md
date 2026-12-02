@@ -12,6 +12,7 @@ ascent: ''
 duration: ''
 komoot: ''
 gpx: ''
+location: ''
 start: ''
 photos:
   - image: /images/arctic-tern-mx6j5u3b-1.jpg
