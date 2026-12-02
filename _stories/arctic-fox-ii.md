@@ -12,12 +12,8 @@ ascent: ''
 duration: ''
 komoot: ''
 gpx: ''
-location:
-  - 78.06759
-  - 14.20736
-start:
-  - 78.06759
-  - 14.20736
+location: ''
+start: ''
 photos:
   - image: /images/arctic-fox-ii-mx6krijg-1.jpg
     caption: ''
