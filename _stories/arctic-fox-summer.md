@@ -14,12 +14,12 @@ komoot: ''
 gpx: ''
 start: ''
 photos:
-  - image: /images/arctic-fox-summer-mx6kd1gw-1.jpg
+  - image: /images/arctic-fox-summer-mx6kfs74-1.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: l
-  - image: /images/arctic-fox-summer-mx6kd1gw-2.jpg
+  - image: /images/arctic-fox-summer-mx6kd1gw-1.jpg
     caption: ''
     portfolio: false
     cover: false
