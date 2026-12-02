@@ -134,12 +134,34 @@ label.f input[type=range]{width:100%;accent-color:var(--accent);padding:0}
 .swatch{display:flex;gap:8px;align-items:center}
 .swatch input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);background:var(--bg)}
 .confirm{border:1px solid var(--bad);padding:14px;background:var(--surface);margin-top:10px}
+.badge{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);padding:1px 6px;margin-right:8px}
+.badge.done{border-color:var(--line);color:var(--muted)}
+.pubopts{display:flex;flex-direction:column;gap:10px}
+.pubopts label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pubopts input[type=datetime-local]{font-size:14px;border:1px solid var(--line);background:var(--bg);padding:6px 8px}
+.notes{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;align-items:start}
+.nlist{display:flex;flex-direction:column;gap:6px}
+.nitem{text-align:left;border:1px solid var(--line);background:var(--surface);padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--fg)}
+.nitem b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nitem span{font-size:12px;color:var(--muted)}
+.nitem.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.nedit{background:var(--surface);border:1px solid var(--line);padding:20px clamp(14px,3vw,24px);min-width:0}
+.ntext{min-height:180px!important}
+.nedit #ntitle{font-size:17px;letter-spacing:normal;text-transform:none;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.todos{display:flex;flex-direction:column;gap:6px}
+.todo{display:flex;gap:8px;align-items:center}
+.todo input[type=text]{flex:1;min-width:0;border:1px solid transparent;background:transparent;padding:6px 8px;font-size:15px}
+.todo input[type=text]:focus{border-color:var(--line);background:var(--bg)}
+.todo.done input[type=text]{text-decoration:line-through;color:var(--muted)}
+.todo button{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 6px}
+.tnew{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);padding:9px 10px;font-size:15px}
+@media (max-width:700px){.notes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="logo"><svg class="mark" viewBox="0 0 574.71 189.48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" vector-effect="non-scaling-stroke"><polyline points="287.36 189 571.38 101.91 476.39 101.91" vector-effect="non-scaling-stroke"/><polyline points="98.43 101.91 3.34 101.91 287.36 189" vector-effect="non-scaling-stroke"/><line x1="65.43" y1="120.95" x2="43.83" y2="133.41" vector-effect="non-scaling-stroke"/><polyline points="271.91 70.83 212.11 36.32 98.43 101.91" vector-effect="non-scaling-stroke"/><polyline points="476.39 101.91 355.62 .65 271.91 70.83" vector-effect="non-scaling-stroke"/><line x1="519.22" y1="137.81" x2="501.83" y2="123.23" vector-effect="non-scaling-stroke"/><line x1="98.43" y1="101.91" x2="65.43" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="271.91" y1="70.83" x2="212.13" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="501.83" y1="123.23" x2="476.39" y2="101.91" vector-effect="non-scaling-stroke"/></g></svg><span>Peaks and Pics <small>Editor</small></span></div><nav id="nav" hidden>
-  <button type="button" data-v="stories">Stories</button><button type="button" data-v="home">Home page</button><button type="button" data-v="countries">Countries</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button>
+  <button type="button" data-v="stories">Stories</button><button type="button" data-v="home">Home page</button><button type="button" data-v="countries">Countries</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button><button type="button" data-v="notes">Notes</button>
   <a class="btn" href="./" target="_blank" rel="noopener" style="padding:6px 10px">View website ↗</a></nav></header>
 <div id="status"></div>
 <main id="view"><p>Loading…</p></main>
@@ -249,7 +271,7 @@ function start(){
 }
 $("#nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){status("");show(b.getAttribute("data-v"))}});
 function show(v){S.view=v;Array.prototype.forEach.call(document.querySelectorAll("#nav [data-v]"),function(b){b.setAttribute("aria-current",String(b.getAttribute("data-v")===v))});
-  if(v==="about")vAbout();else if(v==="countries")vCountries();else if(v==="home")vHome();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
+  if(v==="notes")vNotes();else if(v==="about")vAbout();else if(v==="countries")vCountries();else if(v==="home")vHome();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
 function cname(id){var c=S.countries.find(function(c){return c.id===id});return c?c.en:id||""}
 function sorted(){return S.stories.slice().sort(function(a,b){return ((+b.year||0)*100+(+b.month||0))-((+a.year||0)*100+(+a.month||0))})}
 
@@ -258,7 +280,7 @@ function vStories(){
   var h='<div class="row" style="justify-content:space-between"><h1>Stories</h1><button class="btn primary" id="new" type="button">+ New story</button></div><div class="list">';
   if(!S.stories.length)h+='<p class="hint" style="padding:16px 0">No stories yet. Click “New story” to write your first one.</p>';
   sorted().forEach(function(s,i){var all=(s.photos||[]).filter(function(p){return p&&p.image}),ph=all.find(function(p){return p.cover})||all[0];
-    h+='<div class="item"><img alt="" src="'+esc(ph?siteUrl(ph.image):"")+'"><div class="tx"><b>'+esc(s.title_en||"Untitled")+"</b><span>"+esc([cname(s.country),s.trip,s.month?MONTHS[s.month-1]+" "+(s.year||""):""].filter(Boolean).join(" · "))+'</span></div><button class="btn" type="button" data-edit="'+esc(s.__path)+'">Edit</button></div>'});
+    h+='<div class="item"><img alt="" src="'+esc(ph?siteUrl(ph.image):"")+'"><div class="tx"><b>'+esc(s.title_en||"Untitled")+"</b><span>"+pubLabel(s)+esc([cname(s.country),s.trip,s.month?MONTHS[s.month-1]+" "+(s.year||""):""].filter(Boolean).join(" · "))+'</span></div><button class="btn" type="button" data-edit="'+esc(s.__path)+'">Edit</button></div>'});
   $("#view").innerHTML=h+'</div><p class="hint" style="margin-top:18px"><button class="btn" id="logout" type="button" style="padding:6px 10px">Log out of the editor</button></p>';
   $("#new").onclick=function(){vStory(null)};
   $("#logout").onclick=logout;
@@ -300,8 +322,12 @@ function vStory(orig){
    '<div class="card"><h2>Route</h2><div class="grid"><label class="f">Komoot link (optional)<input id="komoot" type="url" placeholder="https://www.komoot.com/tour/…"></label></div>'+
      '<div class="row" style="margin-top:14px"><label class="btn">Choose GPX file(s)<input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden></label><span id="gpxinfo" class="hint"></span></div>'+
      '<p class="hint">In Komoot on a computer: open the tour → ⋯ → Download GPX. The map and elevation profile are drawn from this file, and distance and ascent are filled in if empty. Tour split into several parts? Select all GPX files at once (hold Ctrl): they are joined into one route, in the order they were recorded.</p></div>'+
+   '<div class="card"><h2>Publishing</h2><div class="pubopts"><label><input type="radio" name="pub" value="now"> Publish now</label><label><input type="radio" name="pub" value="draft"> Save as draft <span class="hint">(not on the website yet)</span></label><label><input type="radio" name="pub" value="scheduled"> Publish automatically on <input id="pubat" type="datetime-local"></label></div><p class="hint" id="pubhint"></p></div>'+
    '<div id="delbox"></div>'+
    '<div class="bar"><div class="row">'+(orig?'<button class="btn danger" id="del" type="button">Delete story</button>':"")+'</div><div class="row"><button class="btn" id="cancel" type="button">Back</button><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  var pub=s.status==="draft"?"draft":(s.status==="scheduled"&&pubWhen(s)&&pubWhen(s)>Date.now()?"scheduled":"now");
+  function pubUI(){var v=(document.querySelector('input[name=pub]:checked')||{}).value||"now";$("#save").textContent=v==="draft"?"Save draft":v==="scheduled"?"Save & schedule":"Save & publish";
+    $("#pubhint").textContent=v==="draft"?"Drafts are only visible here in the editor. Note: your website's files on GitHub are public, so someone looking there directly could find a draft.":v==="scheduled"?"The story appears on your website by itself at this time (your computer's time zone). Until then it is hidden.":""}
   function tabs(){$("#tabs").innerHTML=["en","de","no"].map(function(l){var has=!!(s["title_"+l]||s["text_"+l]);return'<button type="button" data-l="'+l+'" aria-selected="'+(l===lang)+'">'+{en:"English",de:"Deutsch",no:"Norsk"}[l]+(has?"<i></i>":"")+"</button>"}).join("");
     $("#tl").textContent="Title"+(lang==="en"?" (required)":"");$("#xl").textContent="Text";$("#title").value=s["title_"+lang]||"";$("#text").value=s["text_"+lang]||"";$("#title").placeholder=lang==="en"?"":(s.title_en||"")}
   $("#tabs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lang=b.getAttribute("data-l");tabs()}};
@@ -351,18 +377,93 @@ function vStory(orig){
     var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,type:$("#type").value||"hike",trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
       distance:num($("#distance").value),ascent:num($("#ascent").value),duration:$("#duration").value.trim(),komoot:/^https:\/\//.test($("#komoot").value.trim())?$("#komoot").value.trim():"",gpx:gpx,start:gpxNew?gpxNew.start:(s.start||""),photos:photosOut,
       text_en:(s.text_en||"").trim(),text_de:(s.text_de||"").trim(),text_no:(s.text_no||"").trim()};
-    btn.disabled=true;btn.textContent="Saving…";status("Saving… please keep this page open.");
+    var pv=(document.querySelector('input[name=pub]:checked')||{}).value||"now";
+    if(pv==="draft")fm.status="draft";else if(pv==="scheduled"){var at=Date.parse($("#pubat").value);if(isNaN(at)){status("Please choose a date and time for publishing.","bad");$("#pubat").focus();return}fm.status="scheduled";fm.publish_at=new Date(at).toISOString()}
+    var label=btn.textContent;btn.disabled=true;btn.textContent="Saving…";status("Saving… please keep this page open.");
     Promise.all(files.map(function(f){return f.blob?f.blob.arrayBuffer().then(function(b){return{path:f.path,base64:b64(b)}}):f})).then(function(all){
       all.push({path:path,text:dumpFM(fm)});
       return commit(all,(orig?"Update":"Add")+" story: "+s.title_en,function(i,n){if(n>1)status("Saving… uploading file "+Math.min(i,n)+" of "+n+". Please keep this page open.")});
     }).then(function(){fm.__path=path;if(orig)S.stories[S.stories.indexOf(orig)]=fm;else S.stories.push(fm);
-      status('Saved. Your website updates in about 1–2 minutes. <a href="./#post-'+esc(key)+'" target="_blank" rel="noopener">Open this story ↗</a>',"ok");show("stories")})
-    .catch(function(e){btn.disabled=false;btn.textContent="Save & publish";status(errText(e),"bad")});
+      status(pv==="draft"?"Draft saved. It is not on your website.":pv==="scheduled"?"Saved. The story will appear on your website on "+new Date(fm.publish_at).toLocaleString(undefined,{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+".":'Saved. Your website updates in about 1–2 minutes. <a href="./#post-'+esc(key)+'" target="_blank" rel="noopener">Open this story ↗</a>',"ok");show("stories")})
+    .catch(function(e){btn.disabled=false;btn.textContent=label;status(errText(e),"bad")});
   };
   tabs();photos();gpxInfo();
+  Array.prototype.forEach.call(document.querySelectorAll("input[name=pub]"),function(r){r.checked=r.value===pub;r.onchange=pubUI});
+  $("#pubat").value=pubWhen(s)?localDT(pubWhen(s)):localDT(Date.now()+86400000-((Date.now()%3600000)));
+  $("#pubat").onfocus=function(){var r=document.querySelector('input[name=pub][value=scheduled]');r.checked=true;pubUI()};pubUI();
 }
 
 /* ---------- about ---------- */
+
+/* ---------- publishing state of a story ---------- */
+function pubWhen(s){var w=Date.parse(String(s.publish_at||"").replace(" ","T").replace(/ ?([+-]\d\d)(\d\d)$/,"$1:$2"));return isNaN(w)?null:w}
+function pubLabel(s){if(s.status==="draft")return'<em class="badge">Draft</em>';var w=pubWhen(s);if(s.status==="scheduled"&&w){var d=new Date(w);return'<em class="badge'+(w>Date.now()?"":" done")+'">'+(w>Date.now()?"Scheduled ":"Published ")+d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})+"</em>"}return""}
+function localDT(ms){var d=new Date(ms),p=function(n){return(n<10?"0":"")+n};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())}
+
+/* ---------- private notes (encrypted with a password before they are saved) ---------- */
+var NOTES_PATH="_notes/notes.enc.json",notesPass="";try{notesPass=localStorage.getItem("pp-notes-pass")||""}catch(e){}
+function ub64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function notesKey(pass,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})}
+function encNotes(obj,pass){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  return notesKey(pass,salt).then(function(k){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)))}).then(function(ct){return JSON.stringify({v:1,salt:b64(salt.buffer),iv:b64(iv.buffer),data:b64(ct)})+"\n"})}
+function decNotes(txt,pass){var o=JSON.parse(txt);return notesKey(pass,ub64(o.salt)).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.iv)},k,ub64(o.data))}).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})}
+function vNotes(){
+  $("#view").innerHTML="<p>Loading your notes…</p>";
+  readFile(NOTES_PATH).then(function(txt){S.notesFile=txt||"";if(!txt)return notesSetup();if(!notesPass)return notesUnlock();decNotes(txt,notesPass).then(notesOpen,function(){notesPass="";notesUnlock("The saved password didn't work. Please type it again.")})})
+  .catch(function(){$("#view").innerHTML='<div class="msg bad">Couldn\'t load your notes. Check your internet connection and try again.</div>'});
+}
+function notesIntro(){return'<h1>Notes</h1><p class="hint" style="margin:-8px 0 18px">Private notes and to-do lists, only for you. They never appear on your website and are locked with your own password before they are saved, so nobody else can read them.</p>'}
+function remember(p){notesPass=p;try{if($("#nremember")&&!$("#nremember").checked)localStorage.removeItem("pp-notes-pass");else localStorage.setItem("pp-notes-pass",p)}catch(e){}}
+function notesSetup(){
+  $("#view").innerHTML=notesIntro()+'<div class="card"><h2>Choose a notes password</h2><p>You only need to type it again on a new computer or browser. <b>Write it down somewhere safe:</b> if it is lost, the notes can\'t be opened anymore.</p><div class="grid"><label class="f">Password<input id="np1" type="password" autocomplete="new-password"></label><label class="f">Repeat password<input id="np2" type="password" autocomplete="new-password"></label></div><label class="hint" style="display:flex;gap:6px;align-items:center;margin-top:12px"><input id="nremember" type="checkbox" checked> Remember on this computer</label><div class="row" style="margin-top:14px"><button class="btn primary" id="nset" type="button">Start my notes</button></div></div>';
+  $("#nset").onclick=function(){var a=$("#np1").value,b=$("#np2").value;if(a.length<6){status("Please use at least 6 characters.","bad");return}if(a!==b){status("The two passwords are different.","bad");return}status("");remember(a);notesOpen({notes:[]},true)};
+}
+function notesUnlock(msg){
+  $("#view").innerHTML=notesIntro()+(msg?'<div class="msg bad">'+esc(msg)+"</div>":"")+'<div class="card"><h2>Unlock your notes</h2><div class="grid"><label class="f">Notes password<input id="np1" type="password" autocomplete="current-password"></label></div><label class="hint" style="display:flex;gap:6px;align-items:center;margin-top:12px"><input id="nremember" type="checkbox" checked> Remember on this computer</label><div class="row" style="margin-top:14px"><button class="btn primary" id="nopen" type="button">Open notes</button></div></div>';
+  function go(){var p=$("#np1").value;if(!p)return;$("#nopen").disabled=true;decNotes(S.notesFile,p).then(function(d){remember(p);notesOpen(d)},function(){$("#nopen").disabled=false;status("That password is not right.","bad")})}
+  $("#nopen").onclick=go;$("#np1").addEventListener("keydown",function(e){if(e.key==="Enter")go()});setTimeout(function(){$("#np1").focus()},30);
+}
+function notesOpen(data,fresh){
+  status("");var N=(data&&data.notes)||[],cur=N.length?0:-1,dirty=!!fresh;
+  function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+  function draw(){
+    var n=N[cur];
+    $("#view").innerHTML=notesIntro()+'<div class="notes"><div class="nlist"><button class="btn primary" type="button" id="nadd">+ New note</button>'+
+      N.map(function(x,i){var open=(x.todos||[]).filter(function(t){return!t.done}).length;return'<button type="button" class="nitem'+(i===cur?" on":"")+'" data-n="'+i+'"><b>'+esc(x.title||"Untitled")+"</b><span>"+(x.todos&&x.todos.length?open+" open · ":"")+esc(new Date(x.updated||Date.now()).toLocaleDateString())+"</span></button>"}).join("")+
+      '</div><div class="nedit">'+(n?
+        '<label class="f">Title<input id="ntitle" type="text" value="'+esc(n.title||"")+'"></label>'+
+        '<label class="f" style="margin-top:14px">Note<textarea id="ntext" class="ntext">'+esc(n.text||"")+'</textarea></label>'+
+        '<h2 style="margin:20px 0 8px">To-do list</h2><div class="todos">'+(n.todos||[]).map(function(t,i){return'<div class="todo'+(t.done?" done":"")+'" data-t="'+i+'"><input type="checkbox" data-tc'+(t.done?" checked":"")+' aria-label="Done"><input type="text" data-tt value="'+esc(t.t)+'"><button type="button" data-tx aria-label="Remove">×</button></div>'}).join("")+'</div>'+
+        '<div class="row" style="margin-top:8px"><input id="tnew" type="text" placeholder="Add a to-do and press Enter" class="tnew"><button class="btn" type="button" id="tadd">Add</button></div>'+
+        '<div id="ndel" style="margin-top:22px"><button class="btn danger" type="button" id="ndelb">Delete this note</button></div>'
+      :'<p class="hint">No notes yet. Click “New note” to start.</p>')+'</div></div>'+
+      '<div class="bar"><span class="hint" id="nstate">'+(dirty?"Unsaved changes":"All changes saved")+'</span><div class="row"><button class="btn" type="button" id="nlock">Lock notes</button><button class="btn primary" id="nsave" type="button">Save notes</button></div></div>';
+    wire();
+  }
+  function touch(){dirty=true;var x=N[cur];if(x){x.updated=Date.now();var sp=document.querySelector('[data-n="'+cur+'"] span'),open=(x.todos||[]).filter(function(t){return!t.done}).length;if(sp)sp.textContent=(x.todos&&x.todos.length?open+" open · ":"")+new Date(x.updated).toLocaleDateString()}var s=$("#nstate");if(s)s.textContent="Unsaved changes"}
+  function wire(){
+    $("#nadd").onclick=function(){N.unshift({id:uid(),title:"",text:"",todos:[],updated:Date.now()});cur=0;dirty=true;draw();$("#ntitle").focus()};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-n]"),function(b){b.onclick=function(){cur=+b.getAttribute("data-n");draw()}});
+    var n=N[cur];
+    if(n){
+      $("#ntitle").oninput=function(){n.title=this.value;touch();var it=document.querySelector('[data-n="'+cur+'"] b');if(it)it.textContent=this.value||"Untitled"};
+      $("#ntext").oninput=function(){n.text=this.value;touch()};
+      function addTodo(){var v=$("#tnew").value.trim();if(!v)return;n.todos=n.todos||[];n.todos.push({t:v,done:false});touch();draw();$("#tnew").focus()}
+      $("#tadd").onclick=addTodo;$("#tnew").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addTodo()}});
+      $(".todos").addEventListener("input",function(e){var r=e.target.closest("[data-t]");if(r&&e.target.hasAttribute("data-tt")){n.todos[+r.getAttribute("data-t")].t=e.target.value;touch()}});
+      $(".todos").addEventListener("change",function(e){var r=e.target.closest("[data-t]");if(r&&e.target.hasAttribute("data-tc")){n.todos[+r.getAttribute("data-t")].done=e.target.checked;r.classList.toggle("done",e.target.checked);touch()}});
+      $(".todos").addEventListener("click",function(e){var r=e.target.closest("[data-t]");if(r&&e.target.hasAttribute("data-tx")){n.todos.splice(+r.getAttribute("data-t"),1);touch();draw()}});
+      $("#ndelb").onclick=function(){$("#ndel").innerHTML='<div class="confirm"><p>Delete the note <b>'+esc(n.title||"Untitled")+'</b>? This happens when you click Save notes.</p><div class="row"><button class="btn" id="dno" type="button">Keep it</button><button class="btn danger" id="dyes" type="button">Yes, delete</button></div></div>';
+        $("#dno").onclick=draw;$("#dyes").onclick=function(){N.splice(cur,1);cur=N.length?0:-1;dirty=true;draw()}};
+    }
+    $("#nsave").onclick=function(){var btn=this;btn.disabled=true;status("Saving notes…");
+      encNotes({notes:N},notesPass).then(function(txt){return commit([{path:NOTES_PATH,text:txt}],"Update private notes (encrypted)").then(function(){S.notesFile=txt})})
+      .then(function(){dirty=false;btn.disabled=false;status("Notes saved.","ok");var s=$("#nstate");if(s)s.textContent="All changes saved"}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+    $("#nlock").onclick=function(){if(dirty&&!S.lockConfirm){S.lockConfirm=1;status("You have unsaved changes. Click Save notes first, or click Lock notes again to lock without saving.","bad");return}S.lockConfirm=0;notesPass="";try{localStorage.removeItem("pp-notes-pass")}catch(e){}status("");notesUnlock()};
+  }
+  draw();
+}
+
 /* ---------- countries: choose the picture for each country tile ---------- */
 function vCountries(){
   var choice=JSON.parse(JSON.stringify(S.cphotos||{})),ids=[];
