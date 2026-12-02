@@ -1,5 +1,5 @@
 ---
-title_en: Arctic Fox (summer)
+title_en: Arctic Fox I
 title_de: ''
 title_no: ''
 country: norway
@@ -12,6 +12,7 @@ ascent: ''
 duration: ''
 komoot: ''
 gpx: ''
+location: ''
 start: ''
 photos:
   - image: /images/arctic-fox-summer-mx6kfs74-1.jpg
