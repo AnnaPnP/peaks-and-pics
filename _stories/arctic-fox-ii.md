@@ -31,13 +31,13 @@ photos:
     orient: p
   - image: /images/arctic-fox-ii-mx6krijg-3.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
     orient: p
   - image: /images/arctic-fox-ii-mx6krijg-4.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
     orient: l
   - image: /images/arctic-fox-ii-mx6krijg-5.jpg
     caption: ''
