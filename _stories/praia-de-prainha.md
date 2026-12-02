@@ -12,6 +12,7 @@ ascent: 10
 duration: ''
 komoot: ''
 gpx: /tracks/praia-de-prainha-mx6i9rmu.gpx
+location: ''
 start:
   - 37.08756
   - -8.16963
@@ -28,7 +29,7 @@ photos:
     orient: l
   - image: /images/praia-de-prainha-mx6i9rmu-3.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
     orient: l
   - image: /images/praia-de-prainha-mx6i9rmu-8.jpg
@@ -48,7 +49,7 @@ photos:
     orient: l
   - image: /images/praia-de-prainha-mx6i9rmu-4.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
     orient: p
   - image: /images/praia-de-prainha-mx6i9rmu-5.jpg
