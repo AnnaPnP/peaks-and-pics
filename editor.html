@@ -272,7 +272,7 @@ function toGpx(pts,name){return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx ver
 /* ---------- story form ---------- */
 function vStory(orig){
   var s=orig?JSON.parse(JSON.stringify(orig)):{year:new Date().getFullYear(),month:new Date().getMonth()+1,photos:[]};
-  s.photos=(s.photos||[]).filter(function(p){return p&&p.image}).map(function(p){return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}});
+  s.photos=(s.photos||[]).filter(function(p){return p&&p.image}).map(function(p){return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover,orient:p.orient||""}});
   var lang="en",newPhotos=[],gpxNew=null,busy=0;
   var trips=[];S.stories.forEach(function(x){if(x.trip&&trips.indexOf(x.trip)<0)trips.push(x.trip)});
   var cs=S.countries.slice().sort(function(a,b){return a.en.localeCompare(b.en)});
@@ -288,7 +288,7 @@ function vStory(orig){
      '<label class="f">Ascent (hm)<input id="ascent" type="number" step="1" min="0"></label>'+
      '<label class="f">Duration<input id="duration" type="text" placeholder="e.g. 6 h or 2 days"></label>'+
    '</div><p class="hint">Only the month is shown on the website. The year puts your newest stories first. Stories with the same trip name are grouped together.</p></div>'+
-   '<div class="card"><h2>Photos</h2><div class="photos" id="photos"></div><label class="drop" id="drop">Click to choose photos from your computer, or drag them here. They are made smaller automatically.<input id="files" type="file" accept="image/*" multiple hidden></label><p class="hint">Shown three per row in this order. <b>Title picture</b> is the photo shown on the story card and at the top of the home page (if none is chosen, the first photo is used). Tick Portfolio to also show a photo on the Portfolio page.</p></div>'+
+   '<div class="card"><h2>Photos</h2><div class="photos" id="photos"></div><label class="drop" id="drop">Click to choose photos from your computer, or drag them here. They are made smaller automatically.<input id="files" type="file" accept="image/*" multiple hidden></label><p class="hint">Landscape photos are shown 3 per row and portrait photos 4 per row, in this order. Keep portrait photos next to each other so they fill a row. <b>Title picture</b> is the photo shown on the story card and at the top of the home page (if none is chosen, the first photo is used). Tick Portfolio to also show a photo on the Portfolio page.</p></div>'+
    '<div class="card"><h2>Route</h2><div class="grid"><label class="f">Komoot link (optional)<input id="komoot" type="url" placeholder="https://www.komoot.com/tour/…"></label></div>'+
      '<div class="row" style="margin-top:14px"><label class="btn">Choose GPX file(s)<input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden></label><span id="gpxinfo" class="hint"></span></div>'+
      '<p class="hint">In Komoot on a computer: open the tour → ⋯ → Download GPX. The map and elevation profile are drawn from this file, and distance and ascent are filled in if empty. Tour split into several parts? Select all GPX files at once (hold Ctrl): they are joined into one route, in the order they were recorded.</p></div>'+
@@ -336,7 +336,8 @@ function vStory(orig){
     var path=orig?orig.__path:null,base=slug(s.title_en);
     if(!path){var name=base,n=2;while(S.stories.some(function(x){return x.__path==="_stories/"+name+".md"}))name=base+"-"+n++;path="_stories/"+name+".md"}
     var key=path.replace(/^_stories\//,"").replace(/\.md$/,""),stamp=Date.now().toString(36),files=[],k=0;
-    var photosOut=s.photos.map(function(p){if(p.pending){k++;var file="images/"+key+"-"+stamp+"-"+k+".jpg";files.push({path:file,blob:p.blob});return{image:"/"+file,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}}return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover}});
+    var thumbs=document.querySelectorAll("#photos .ph .t img");function O(p,i){if(p.orient)return p.orient;var im=thumbs[i];return im&&im.naturalWidth?(im.naturalHeight>im.naturalWidth?"p":"l"):""}
+    var photosOut=s.photos.map(function(p,i){if(p.pending){k++;var file="images/"+key+"-"+stamp+"-"+k+".jpg";files.push({path:file,blob:p.blob});return{image:"/"+file,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover,orient:O(p,i)}}return{image:p.image,caption:p.caption||"",portfolio:!!p.portfolio,cover:!!p.cover,orient:O(p,i)}});
     var gpx=s.gpx||"";if(gpxNew){gpx="/tracks/"+key+"-"+stamp+".gpx";files.push({path:gpx.slice(1),text:gpxNew.text})}
     function num(v){v=parseFloat(v);return isNaN(v)?"":v}
     var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,type:$("#type").value||"hike",trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
