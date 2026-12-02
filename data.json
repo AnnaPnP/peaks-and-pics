@@ -1,7 +1,7 @@
 ---
 layout: null
 ---
-{"stories":[{% for s in site.stories %}{% unless forloop.first %},{% endunless %}{"id":{{ s.slug | jsonify }},"title":{"en":{{ s.title_en | jsonify }},"de":{{ s.title_de | jsonify }},"no":{{ s.title_no | jsonify }}},"country":{{ s.country | jsonify }},"trip":{{ s.trip | jsonify }},"type":{{ s.type | jsonify }},"year":{{ s.year | jsonify }},"month":{{ s.month | jsonify }},"distance":{{ s.distance | jsonify }},"ascent":{{ s.ascent | jsonify }},"duration":{{ s.duration | jsonify }},"photos":{{ s.photos | jsonify }},"text":{"en":{{ s.text_en | jsonify }},"de":{{ s.text_de | jsonify }},"no":{{ s.text_no | jsonify }}},"gpx":{{ s.gpx | jsonify }},"komoot":{{ s.komoot | jsonify }},"start":{{ s.start | jsonify }}}{% endfor %}],
+{"stories":[{% for s in site.stories %}{% unless forloop.first %},{% endunless %}{"id":{{ s.slug | jsonify }},"title":{"en":{{ s.title_en | jsonify }},"de":{{ s.title_de | jsonify }},"no":{{ s.title_no | jsonify }}},"country":{{ s.country | jsonify }},"trip":{{ s.trip | jsonify }},"type":{{ s.type | jsonify }},"year":{{ s.year | jsonify }},"month":{{ s.month | jsonify }},"distance":{{ s.distance | jsonify }},"ascent":{{ s.ascent | jsonify }},"duration":{{ s.duration | jsonify }},"photos":{{ s.photos | jsonify }},"text":{"en":{{ s.text_en | jsonify }},"de":{{ s.text_de | jsonify }},"no":{{ s.text_no | jsonify }}},"gpx":{{ s.gpx | jsonify }},"komoot":{{ s.komoot | jsonify }},"start":{{ s.start | jsonify }},"status":{{ s.status | jsonify }},"publish_at":{{ s.publish_at | jsonify }}}{% endfor %}],
 "countries":{{ site.data.countries | jsonify }},
 "about":{{ site.data.about | jsonify }},
 "home":{{ site.data.home | jsonify }},
