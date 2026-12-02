@@ -18,38 +18,47 @@ photos:
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/flanebba-smitsetnebba-2.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/flanebba-smitsetnebba-3.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/flanebba-smitsetnebba-4.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/flanebba-smitsetnebba-5.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/flanebba-smitsetnebba-6.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/flanebba-smitsetnebba-7.jpg
     caption: ''
     portfolio: true
     cover: true
+    orient: l
   - image: /images/flanebba-smitsetnebba-8.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/flanebba-smitsetnebba-9.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
 text_en: |-
   This tour was done in 2 days, so we brought our camping equipment with us. From the Flånebba parking place, the trail reaches its average steepness of about 20 – 30% directly after 300m. It goes up through a light pine forest, which allows you to turn around and have a sneak peek into Innerdalen and Viromkjerringa. After not even 2km, the treeline is reached, and from that point on, there is a good view towards East and North.
   The last part to the top of Flånebba is very fun, as it can include some scrambling depending on the route chosen. From there, the 360-degree view towards Sunndalsøra, Romsdalen, and Tustna that I was hoping for was hidden in the clouds. However, they created nice light and mood for pictures. The original plan was to continue Smitsetnebba and camp there, but as we saw from Flånebba, there were no flat vegetated areas. Therefore, we camped on a beautiful flat ridge right below Flånebba. It offered a great view to the west into Viddalen, which was a perfect location to watch the sunset. I love these long nights when you have a 2-hour golden hour; the sun just does not want to set and paints the fjords in gold. When the sun came just below the little layer of clouds, it created insanely pretty lighting in the valley. As a sunset spot, it couldn't have been better.
