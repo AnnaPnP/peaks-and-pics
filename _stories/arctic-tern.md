@@ -19,12 +19,12 @@ photos:
     portfolio: false
     cover: false
     orient: l
-  - image: /images/arctic-tern-mx6j5u3b-2.jpg
+  - image: /images/arctic-tern-mx6j5u3b-3.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: l
-  - image: /images/arctic-tern-mx6j5u3b-3.jpg
+  - image: /images/arctic-tern-mx6j5u3b-2.jpg
     caption: ''
     portfolio: false
     cover: false
