@@ -20,38 +20,47 @@ photos:
     caption: ''
     portfolio: true
     cover: true
+    orient: l
   - image: /images/nonshoa-mx3sqnvv-2.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/nonshoa-mx3sqnvv-3.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/nonshoa-mx3sqnvv-4.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/nonshoa-mx3sqnvv-5.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/nonshoa-mx3sqnvv-6.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/nonshoa-mx6fvg5g-1.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/nonshoa-mx3sqnvv-8.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
   - image: /images/nonshoa-mx3sqnvv-9.jpg
     caption: ''
     portfolio: false
     cover: false
+    orient: l
 text_en: |-
   Nonshøa is a relatively easy tour, completely avoiding avalanche terrain. Perfect for a sunny but stormy day with wind gusts up to 25m/s (90km/h). To be honest, I love that! 
   Starting from Storlidalen (Oppdal), the route goes south through open birch woodland, before narrowing into a wide river valley. At that point, there was a beautiful view into Innerdalen, with Tovatnet and Innerdalstårnet in the distance. 
