@@ -400,7 +400,7 @@ function locOf(p){var l=p.location;if(Array.isArray(l)&&l.length>=2&&!isNaN(+l[0
 function drawSpot(ll){
   if(!window.L)return;var mel=document.getElementById("map");if(!mel)return;var mdark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";mel.classList.toggle("dark",!!mdark);
   map=window.L.map(mel,{scrollWheelZoom:false,zoomControl:true}).setView(ll,11);
-  window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}).addTo(map);
   map.on("click",function(){map.scrollWheelZoom.enable()});
   window.L.marker(ll,{icon:window.L.divIcon({className:"pin spotpin",html:'<svg viewBox="0 0 24 22" width="30" height="27"><path d="M12 2 L22 20 H2 Z"/></svg>',iconSize:[30,27],iconAnchor:[15,25]}),interactive:false}).addTo(map);
 }
@@ -408,7 +408,7 @@ function drawRoute(tr){
   var n=tr.length,ll=tr.map(function(x){return[x[0],x[1]]}),acc=cssVar("--accent");
   map=window.L.map("map",{scrollWheelZoom:false,zoomControl:true});
   var mel=document.getElementById("map"),mdark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";mel.classList.toggle("dark",!!mdark);
-  window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}).addTo(map);
   window.L.polyline(ll,{color:"#ffffff",weight:8,opacity:.9}).addTo(map);
   var line=window.L.polyline(ll,{color:"#c2410c",weight:4,opacity:.95}).addTo(map);
   map.fitBounds(line.getBounds(),{padding:[28,28]});
