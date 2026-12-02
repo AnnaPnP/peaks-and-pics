@@ -494,20 +494,26 @@ function vCountries(){
 }
 
 function vAbout(){
-  var a=JSON.parse(JSON.stringify(S.about||{})),lang="en",photo=null;
+  var a=JSON.parse(JSON.stringify(S.about||{})),lang="en",photo=null,photo2=null;
   $("#view").innerHTML='<h1>About page</h1><div class="card"><div class="tabs" id="tabs"></div><label class="f" for="text">Text<div class="fmt"><button type="button" data-fmt="h">Heading</button><button type="button" data-fmt="b"><b>Bold</b></button><button type="button" data-fmt="i"><i>Italic</i></button><span class="hint" style="margin:0">Select text, then click. On the website, a line starting with ## becomes a heading, **text** becomes bold and *text* becomes italic.</span></div><textarea id="text"></textarea></label></div>'+
-   '<div class="card"><h2>Photo</h2><div class="row"><img id="pv" alt="" style="width:120px;aspect-ratio:3/4;object-fit:cover;background:var(--line)"><label class="btn">Choose photo<input id="pf" type="file" accept="image/*" hidden></label><button class="btn" type="button" id="mir">⇋ Mirror photo</button></div></div>'+
+   '<div class="card"><h2>Photo</h2><div class="row"><img id="pv" alt="" style="width:120px;aspect-ratio:3/4;object-fit:cover;background:var(--line)"><label class="btn">Choose photo<input id="pf" type="file" accept="image/*" hidden></label><button class="btn" type="button" id="mir">⇋ Mirror photo</button></div><p class="hint">Shown next to the first two sections of the text.</p></div>'+
+   '<div class="card"><h2>Second photo</h2><div class="row"><img id="pv2" alt="" style="width:120px;aspect-ratio:3/4;object-fit:cover;background:var(--line)"><label class="btn">Choose photo<input id="pf2" type="file" accept="image/*" hidden></label><button class="btn" type="button" id="mir2">⇋ Mirror photo</button><button class="btn" type="button" id="rm2">Remove</button></div><p class="hint">Optional. Shown on the right, next to the rest of the text (from the third heading on). A portrait photo works best.</p></div>'+
    '<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
   function tabs(){$("#tabs").innerHTML=["en","de","no"].map(function(l){return'<button type="button" data-l="'+l+'" aria-selected="'+(l===lang)+'">'+{en:"English",de:"Deutsch",no:"Norsk"}[l]+(a["text_"+l]?"<i></i>":"")+"</button>"}).join("");$("#text").value=a["text_"+lang]||""}
   $("#tabs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lang=b.getAttribute("data-l");tabs()}};
   $("#text").oninput=function(){a["text_"+lang]=this.value};
   $("#pv").src=a.photo?siteUrl(a.photo):"";
+  function pv2(){$("#pv2").src=photo2?URL.createObjectURL(photo2):a.photo2?siteUrl(a.photo2):"";$("#pv2").style.visibility=(photo2||a.photo2)?"visible":"hidden"}pv2();
+  $("#pf2").onchange=function(){var f=this.files[0];this.value="";if(!f)return;shrink(f).then(function(b){photo2=b;pv2()}).catch(function(e){status(esc(e.message),"bad")})};
+  $("#mir2").onclick=function(){var src=photo2?URL.createObjectURL(photo2):a.photo2?siteUrl(a.photo2):"";if(!src)return;status("Mirroring photo…");$("#save").disabled=true;mirrorBlob(src).then(function(b){photo2=b;pv2();status("")}).catch(function(e){status(esc(e.message),"bad")}).then(function(){$("#save").disabled=false})};
+  $("#rm2").onclick=function(){photo2=null;a.photo2="";pv2()};
   $("#pf").onchange=function(){var f=this.files[0];this.value="";if(!f)return;shrink(f).then(function(b){photo=b;$("#pv").src=URL.createObjectURL(b)}).catch(function(e){status(esc(e.message),"bad")})};
   $("#mir").onclick=function(){var src=photo?URL.createObjectURL(photo):a.photo?siteUrl(a.photo):"";if(!src)return;status("Mirroring photo…");$("#save").disabled=true;mirrorBlob(src).then(function(b){photo=b;$("#pv").src=URL.createObjectURL(b);status("")}).catch(function(e){status(esc(e.message),"bad")}).then(function(){$("#save").disabled=false})};
   $("#save").onclick=function(){var btn=this,files=[];btn.disabled=true;status("Saving…");
     var p=photo?photo.arrayBuffer().then(function(b){var path="images/about-"+Date.now().toString(36)+".jpg";files.push({path:path,base64:b64(b)});a.photo="/"+path}):Promise.resolve();
-    p.then(function(){var out={photo:a.photo||"",text_en:(a.text_en||"").trim(),text_de:(a.text_de||"").trim(),text_no:(a.text_no||"").trim()};files.push({path:"_data/about.yml",text:jsyaml.dump(out,{lineWidth:-1})});
-      return commit(files,"Update About page").then(function(){S.about=out;photo=null;btn.disabled=false;status("Saved. Your website updates in about 1–2 minutes.","ok")})})
+    if(photo2)p=p.then(function(){return photo2.arrayBuffer()}).then(function(b){var path="images/about2-"+Date.now().toString(36)+".jpg";files.push({path:path,base64:b64(b)});a.photo2="/"+path});
+    p.then(function(){var out={photo:a.photo||"",photo2:a.photo2||"",text_en:(a.text_en||"").trim(),text_de:(a.text_de||"").trim(),text_no:(a.text_no||"").trim()};files.push({path:"_data/about.yml",text:jsyaml.dump(out,{lineWidth:-1})});
+      return commit(files,"Update About page").then(function(){S.about=out;photo=null;photo2=null;btn.disabled=false;status("Saved. Your website updates in about 1–2 minutes.","ok")})})
     .catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
   tabs();
 }
