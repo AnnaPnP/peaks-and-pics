@@ -410,8 +410,7 @@ function drawRoute(tr){
   map=window.L.map("map",{scrollWheelZoom:false,zoomControl:true});
   var mel=document.getElementById("map"),mdark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";mel.classList.toggle("dark",!!mdark);
   window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}).addTo(map);
-  window.L.polyline(ll,{color:"#ffffff",weight:8,opacity:.9}).addTo(map);
-  var line=window.L.polyline(ll,{color:"#c2410c",weight:4,opacity:.95}).addTo(map);
+  var line=window.L.polyline(ll,{color:mdark?"#8ab4d6":"#2f5f86",weight:3.5,opacity:.95,lineJoin:"round",lineCap:"round"}).addTo(map);
   map.fitBounds(line.getBounds(),{padding:[28,28]});
   map.on("click",function(){map.scrollWheelZoom.enable()});
   window.L.circleMarker(ll[0],{radius:7,color:"#1b2125",weight:2,fillColor:"#fff",fillOpacity:1}).addTo(map);
