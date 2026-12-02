@@ -40,7 +40,7 @@ photos:
     caption: ''
     portfolio: false
     cover: false
-  - image: /images/nonshoa-mx3sqnvv-7.jpg
+  - image: /images/nonshoa-mx6fvg5g-1.jpg
     caption: ''
     portfolio: false
     cover: false
