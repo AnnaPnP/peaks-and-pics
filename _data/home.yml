@@ -21,7 +21,7 @@ boxes:
     size: 26
     font: title
     weight: light
-    italic: false
+    italic: true
     align: left
     caps: false
     color: '#ffffff'
