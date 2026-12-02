@@ -347,7 +347,7 @@ function startOf(p){
     if(!m)return null;var ll=/lat="[-\d.]+"[^>]*?lon=/.test(m[0])?[+m[1],+m[2]]:[+m[2],+m[1]];startCache[p.gpx]=ll;return ll}).catch(function(){return null})}
 function drawWorld(){
   if(!window.L)return;var el=document.getElementById("world"),dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";
-  world=window.L.map(el,{scrollWheelZoom:false,worldCopyJump:true,minZoom:2,zoomSnap:.5}).setView([55,10],3);
+  world=window.L.map(el,{scrollWheelZoom:false,worldCopyJump:true,minZoom:0,zoomSnap:.1});var WB=[[-56,-168],[76,188]];world.fitBounds(WB);world.on("resize",function(){world.fitBounds(WB)});
   el.classList.toggle("dark",!!dark);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(world);
   world.on("click",function(){world.scrollWheelZoom.enable()});
@@ -357,7 +357,6 @@ function drawWorld(){
     var icon=window.L.divIcon({className:"pin",html:'<svg viewBox="0 0 24 22" width="24" height="22"><path d="M12 2 L22 20 H2 Z"/></svg>',iconSize:[24,22],iconAnchor:[12,20],popupAnchor:[0,-18]});
     var pts=[];list.forEach(function(x){var p=x.p,c=country(p.country);pts.push(x.ll);
       window.L.marker(x.ll,{icon:icon,title:L(p.title),riseOnHover:true}).addTo(world).bindPopup('<a class="pop" href="#post-'+esc(p.id)+'">'+(cover(p)?'<img alt="" src="'+esc(cover(p))+'">':"")+'<span class="eyebrow">'+esc(L(c.name))+(p.trip?" · "+esc(p.trip):"")+"</span><b>"+esc(L(p.title))+"</b><em>"+esc(t("readStory"))+" →</em></a>",{maxWidth:240,minWidth:200})});
-    if(pts.length===1)world.setView(pts[0],6);else world.fitBounds(pts,{padding:[50,50],maxZoom:7});
   });
 }
 
