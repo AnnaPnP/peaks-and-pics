@@ -23,7 +23,7 @@ photos:
     orient: l
   - image: /images/praia-de-prainha-mx6i9rmu-2.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
     orient: l
   - image: /images/praia-de-prainha-mx6i9rmu-3.jpg
