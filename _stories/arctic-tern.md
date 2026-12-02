@@ -22,8 +22,8 @@ photos:
     orient: l
   - image: /images/arctic-tern-mx6j5u3b-3.jpg
     caption: ''
-    portfolio: false
-    cover: false
+    portfolio: true
+    cover: true
     orient: l
   - image: /images/arctic-tern-mx6j5u3b-2.jpg
     caption: ''
@@ -32,7 +32,7 @@ photos:
     orient: l
   - image: /images/arctic-tern-mx6j5u3b-4.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
     orient: p
   - image: /images/arctic-tern-mx6j5u3b-5.jpg
