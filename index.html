@@ -472,7 +472,7 @@ function applyStyle(st){
 document.documentElement.lang=state.lang==="no"?"nb":state.lang;
 document.getElementById("yr").textContent=new Date().getFullYear();
 fetch(BASE+"data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
-  state.stories=(d.stories||[]).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};state.home=d.home||{};state.countryPhotos=d.countryPhotos||{};applyStyle(d.style);render();
+  state.stories=(d.stories||[]).filter(function(s){if(s.status==="draft")return false;if(s.status==="scheduled"&&s.publish_at){var w=Date.parse(String(s.publish_at).replace(" ","T").replace(/ ?([+-]\d\d)(\d\d)$/,"$1:$2"));if(!isNaN(w)&&w>Date.now())return false}return true}).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};state.home=d.home||{};state.countryPhotos=d.countryPhotos||{};applyStyle(d.style);render();
 }).catch(function(){document.getElementById("app").innerHTML='<p class="empty">Could not load the stories.</p>'});
 })();
 
