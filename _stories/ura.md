@@ -31,7 +31,7 @@ photos:
   - image: /images/ura-mx6g3x6h-4.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
   - image: /images/ura-mx6g3x6h-5.jpg
     caption: ''
     portfolio: false
