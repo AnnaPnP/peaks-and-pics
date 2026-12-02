@@ -81,6 +81,14 @@ label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-h
 .ph{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;min-width:0}
 .ph .t{aspect-ratio:1;overflow:hidden;background:var(--line);position:relative}
 .ph .t img{width:100%;height:100%;object-fit:cover}
+.ctop{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.cprev{width:120px;aspect-ratio:4/3;object-fit:cover;background:var(--line);flex:none}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.cgrid button{padding:0;border:2px solid transparent;background:var(--line);cursor:pointer;aspect-ratio:1;overflow:hidden;color:var(--fg);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cgrid button img{width:100%;height:100%;object-fit:cover;display:block}
+.cgrid button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.cgrid .cauto{background:var(--bg);border:1px dashed var(--muted)}
+.cgrid .cauto.on{border:2px solid var(--accent)}
 .ph .t em{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:11px;padding:2px 6px}
 .ph .c{padding:6px;display:flex;flex-direction:column;gap:6px;font-size:12px}
 .ph input[type=text]{font-size:12px;border:1px solid var(--line);background:var(--surface);padding:4px 6px;width:100%}
@@ -131,7 +139,7 @@ label.f input[type=range]{width:100%;accent-color:var(--accent);padding:0}
 <body>
 <div class="wrap">
 <header><div class="logo"><svg class="mark" viewBox="0 0 574.71 189.48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" vector-effect="non-scaling-stroke"><polyline points="287.36 189 571.38 101.91 476.39 101.91" vector-effect="non-scaling-stroke"/><polyline points="98.43 101.91 3.34 101.91 287.36 189" vector-effect="non-scaling-stroke"/><line x1="65.43" y1="120.95" x2="43.83" y2="133.41" vector-effect="non-scaling-stroke"/><polyline points="271.91 70.83 212.11 36.32 98.43 101.91" vector-effect="non-scaling-stroke"/><polyline points="476.39 101.91 355.62 .65 271.91 70.83" vector-effect="non-scaling-stroke"/><line x1="519.22" y1="137.81" x2="501.83" y2="123.23" vector-effect="non-scaling-stroke"/><line x1="98.43" y1="101.91" x2="65.43" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="271.91" y1="70.83" x2="212.13" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="501.83" y1="123.23" x2="476.39" y2="101.91" vector-effect="non-scaling-stroke"/></g></svg><span>Peaks and Pics <small>Editor</small></span></div><nav id="nav" hidden>
-  <button type="button" data-v="stories">Stories</button><button type="button" data-v="home">Home page</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button>
+  <button type="button" data-v="stories">Stories</button><button type="button" data-v="home">Home page</button><button type="button" data-v="countries">Countries</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button>
   <a class="btn" href="./" target="_blank" rel="noopener" style="padding:6px 10px">View website ↗</a></nav></header>
 <div id="status"></div>
 <main id="view"><p>Loading…</p></main>
@@ -233,15 +241,15 @@ function start(){
   status("");$("#view").innerHTML="<p>Loading your stories…</p>";
   gh("/git/trees/"+BRANCH+"?recursive=1",{nocache:true}).then(function(t){
     var paths=t.tree.filter(function(x){return x.type==="blob"&&/^_stories\/[^\/]+\.md$/.test(x.path)}).map(function(x){return x.path});
-    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml")]);
+    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml"),readFile("_data/country_photos.yml")]);
   }).then(function(r){
-    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};
+    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};S.cphotos=jsyaml.load(r[5]||"{}")||{};
     $("#nav").hidden=false;show(S.view);
   }).catch(function(e){if(e&&(e.status===401||e.status===403))vLogin("Your key no longer works. Please set up a new one.");else $("#view").innerHTML='<div class="msg bad">Couldn\'t load your website. Check your internet connection and reload this page.</div>'});
 }
 $("#nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){status("");show(b.getAttribute("data-v"))}});
 function show(v){S.view=v;Array.prototype.forEach.call(document.querySelectorAll("#nav [data-v]"),function(b){b.setAttribute("aria-current",String(b.getAttribute("data-v")===v))});
-  if(v==="about")vAbout();else if(v==="home")vHome();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
+  if(v==="about")vAbout();else if(v==="countries")vCountries();else if(v==="home")vHome();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
 function cname(id){var c=S.countries.find(function(c){return c.id===id});return c?c.en:id||""}
 function sorted(){return S.stories.slice().sort(function(a,b){return ((+b.year||0)*100+(+b.month||0))-((+a.year||0)*100+(+a.month||0))})}
 
@@ -355,6 +363,28 @@ function vStory(orig){
 }
 
 /* ---------- about ---------- */
+/* ---------- countries: choose the picture for each country tile ---------- */
+function vCountries(){
+  var choice=JSON.parse(JSON.stringify(S.cphotos||{})),ids=[];
+  sorted().forEach(function(s){if(s.country&&ids.indexOf(s.country)<0)ids.push(s.country)});
+  ids.sort(function(a,b){return cname(a).localeCompare(cname(b))});
+  function photosOf(id){var out=[];sorted().filter(function(s){return s.country===id}).forEach(function(s){(s.photos||[]).forEach(function(p){if(p&&p.image&&out.indexOf(p.image)<0)out.push(p.image)})});return out}
+  function autoPic(id){var s=sorted().filter(function(x){return x.country===id})[0];if(!s)return"";var ph=(s.photos||[]).filter(function(p){return p&&p.image});var c=ph.find(function(p){return p.cover})||ph[0];return c?c.image:""}
+  var h='<h1>Countries</h1><p class="hint" style="margin:-8px 0 18px">Choose the picture shown on each country tile (on the home and blog pages). Click a photo to choose it. “Automatic” uses the title picture of the newest story from that country.</p>';
+  if(!ids.length)h+='<p class="hint">No stories yet.</p>';
+  ids.forEach(function(id){var list=photosOf(id),cur=choice[id]&&list.indexOf(choice[id])>=0?choice[id]:"";
+    h+='<div class="card" data-c="'+esc(id)+'"><div class="ctop"><img class="cprev" alt="" src="'+esc(siteUrl(cur||autoPic(id)))+'"><div><h2 style="margin:0 0 4px">'+esc(cname(id))+'</h2><span class="hint cstate">'+(cur?"Your choice":"Automatic")+'</span></div></div>'+
+      '<div class="cgrid"><button type="button" class="cauto'+(cur?"":" on")+'" data-pick="">Automatic</button>'+list.map(function(src){return'<button type="button" class="cpic'+(src===cur?" on":"")+'" data-pick="'+esc(src)+'" aria-label="Choose this photo"><img loading="lazy" alt="" src="'+esc(siteUrl(src))+'"></button>'}).join("")+"</div></div>"});
+  h+='<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  $("#view").innerHTML=h;
+  $("#view").addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;var card=b.closest("[data-c]"),id=card.getAttribute("data-c"),src=b.getAttribute("data-pick");
+    if(src)choice[id]=src;else delete choice[id];
+    Array.prototype.forEach.call(card.querySelectorAll("[data-pick]"),function(x){x.classList.toggle("on",x===b)});
+    card.querySelector(".cprev").src=siteUrl(src||autoPic(id));card.querySelector(".cstate").textContent=src?"Your choice":"Automatic"});
+  $("#save").onclick=function(){var btn=this,out={};Object.keys(choice).forEach(function(k){if(choice[k])out[k]=choice[k]});btn.disabled=true;status("Saving…");
+    commit([{path:"_data/country_photos.yml",text:Object.keys(out).length?jsyaml.dump(out,{lineWidth:-1}):"{}\n"}],"Update country pictures").then(function(){S.cphotos=out;btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./#blog" target="_blank" rel="noopener">View blog ↗</a>',"ok")}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+}
+
 function vAbout(){
   var a=JSON.parse(JSON.stringify(S.about||{})),lang="en",photo=null;
   $("#view").innerHTML='<h1>About page</h1><div class="card"><div class="tabs" id="tabs"></div><label class="f" for="text">Text<div class="fmt"><button type="button" data-fmt="h">Heading</button><button type="button" data-fmt="b"><b>Bold</b></button><button type="button" data-fmt="i"><i>Italic</i></button><span class="hint" style="margin:0">Select text, then click. On the website, a line starting with ## becomes a heading, **text** becomes bold and *text* becomes italic.</span></div><textarea id="text"></textarea></label></div>'+
