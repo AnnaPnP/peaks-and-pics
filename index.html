@@ -75,7 +75,7 @@ a.card:hover .frame img{transform:scale(1.025)}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}main a.card{gap:7px}main a.card h3{font-size:calc(15px*var(--title-scale));line-height:1.3}main a.card .meta{font-size:11px;letter-spacing:.02em;margin-top:-2px}main a.card .eyebrow{font-size:10px;letter-spacing:.12em}main a.card .meta span+span::before{margin:0 .5em}}
 a.card{display:flex;flex-direction:column;gap:12px;min-width:0}
 a.card .frame{aspect-ratio:3/2}
 .card h3{font-family:var(--display);font-size:calc(19px*var(--title-scale));letter-spacing:.03em;font-weight:400}
@@ -88,7 +88,7 @@ a.card .frame{aspect-ratio:3/2}
 /* countries */
 .countries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 @media (max-width:900px){.countries{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
-@media (max-width:560px){.countries{grid-template-columns:1fr}}
+@media (max-width:560px){.countries{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}main a.country{aspect-ratio:1}main a.country .lbl{padding:28px 12px 12px}main a.country .lbl h3{font-size:calc(15px*var(--title-scale));letter-spacing:.12em}main a.country .lbl div{font-size:11px;letter-spacing:.06em}}
 a.country{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--line)}
 a.country img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
 a.country:hover img{transform:scale(1.03)}
@@ -116,7 +116,7 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 .photos figure:hover img{transform:scale(1.03)}
 .photos figcaption{position:absolute;inset:auto 0 0 0;padding:24px 10px 8px;color:#fff;font-size:12px;letter-spacing:.06em;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .3s}
 .photos figure:hover figcaption,.photos figure:focus-visible figcaption{opacity:1}
-@media (max-width:640px){.photos{--gap:8px}.prow{flex-wrap:wrap}.photos figure,.photos figure.p{flex-basis:calc((100% - var(--gap))/2)}}
+@media (max-width:640px){.photos{--gap:8px}.prow{flex-wrap:wrap}.photos figure,.photos figure.p{flex-basis:calc((100% - var(--gap))/2)}.prow>figure.l:only-child{flex-basis:100%}}
 .story{max-width:var(--read);margin:56px auto 0;font-family:var(--serif);font-size:var(--story-size);line-height:1.7;font-weight:400}
 .story p{margin:0 0 1.2em}
 .story strong{font-weight:600}
@@ -344,7 +344,8 @@ function vAbout(){var a=state.about||{},txt=String(L({en:a.text_en,de:a.text_de,
 function markOrientation(){var box=document.querySelector('.photos[data-gallery="post"]');if(!box)return;
   function group(){if(box.classList.contains("grouped")||box.querySelector("figure.u"))return;var figs=Array.prototype.slice.call(box.children),runs=[],cur=null,rows=[];
     figs.forEach(function(f){var o=f.classList.contains("p")?"p":"l";if(!cur||cur.o!==o){cur={o:o,items:[]};runs.push(cur)}cur.items.push(f)});
-    runs.forEach(function(r){var n=r.items.length,k=Math.ceil(n/(r.o==="p"?4:3)),at=0;for(var j=0;j<k;j++){var c=Math.ceil((n-at)/(k-j));rows.push({o:r.o,items:r.items.slice(at,at+c)});at+=c}});
+    var phone=window.matchMedia&&matchMedia("(max-width:640px)").matches,LIM={l:phone?2:3,p:phone?2:4};
+    runs.forEach(function(r){var n=r.items.length,k=Math.ceil(n/LIM[r.o]),at=0;for(var j=0;j<k;j++){var c=Math.ceil((n-at)/(k-j));rows.push({o:r.o,items:r.items.slice(at,at+c)});at+=c}});
     box.classList.add("grouped");rows.forEach(function(r){var d=document.createElement("div");d.className="prow";r.items.forEach(function(f){d.appendChild(f)});box.appendChild(d)})}
   Array.prototype.forEach.call(box.querySelectorAll("figure.u img"),function(img){function f(){img.parentNode.className=img.naturalWidth&&img.naturalHeight>img.naturalWidth?"p":"l";group()}if(img.complete)f();else{img.addEventListener("load",f);img.addEventListener("error",f)}});
   group()}
