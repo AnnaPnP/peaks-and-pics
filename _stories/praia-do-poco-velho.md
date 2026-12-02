@@ -12,6 +12,7 @@ ascent: 50
 duration: ''
 komoot: ''
 gpx: /tracks/praia-do-poco-velho-mx6gvjr9.gpx
+location: ''
 start:
   - 37.08756
   - -8.16963
@@ -38,7 +39,7 @@ photos:
     orient: p
   - image: /images/praia-do-poco-velho-mx6gvjr9-5.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: true
     orient: l
   - image: /images/praia-do-poco-velho-mx6gvjr9-6.jpg
