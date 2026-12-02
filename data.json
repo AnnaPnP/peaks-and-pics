@@ -5,4 +5,5 @@ layout: null
 "countries":{{ site.data.countries | jsonify }},
 "about":{{ site.data.about | jsonify }},
 "home":{{ site.data.home | jsonify }},
-"style":{{ site.data.style | jsonify }}}
+"style":{{ site.data.style | jsonify }},
+"countryPhotos":{{ site.data.country_photos | jsonify }}}
