@@ -637,6 +637,9 @@ function vDesign(){
   preview();
 }
 
+(function(){var me=null,shown=false;function get(){return fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():null}).catch(function(){return null})}
+  function check(){if(shown||me===null)return;get().then(function(t){if(!t||t===me||shown)return;shown=true;var b=document.createElement("div");b.id="newver";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;max-width:min(560px,calc(100% - 32px));background:#1d4ed8;color:#fff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);font:15px/1.45 system-ui,sans-serif;display:flex;gap:14px;align-items:center;flex-wrap:wrap";b.innerHTML='<span style="flex:1;min-width:200px">A new version of the editor is ready. Save what you are working on, then reload.</span><button type="button" style="background:#fff;color:#1d4ed8;border:0;border-radius:6px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer">Reload now</button>';b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)})}
+  get().then(function(t){me=t});setInterval(check,180000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("focus",check)})();
 if(!window.jsyaml){$("#view").innerHTML='<div class="msg bad">The editor couldn\'t load. Check your internet connection and reload.</div>'}
 else if(token)start();else vLogin();
 })();
