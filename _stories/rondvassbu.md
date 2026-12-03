@@ -20,7 +20,7 @@ photos:
   - image: /images/rondvassbu-mx81b9xn-1.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
     orient: l
   - image: /images/rondvassbu-mx81b9xn-2.jpg
     caption: ''
@@ -84,7 +84,7 @@ photos:
     orient: l
   - image: /images/rondvassbu-mx81b9xn-14.jpg
     caption: ''
-    portfolio: false
+    portfolio: true
     cover: false
     orient: l
   - image: /images/rondvassbu-mx81b9xn-15.jpg
