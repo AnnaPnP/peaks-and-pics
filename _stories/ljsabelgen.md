@@ -30,7 +30,7 @@ photos:
   - image: /images/ljsabelgen-mx80ucxf-3.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
     orient: l
   - image: /images/ljsabelgen-mx80ucxf-4.jpg
     caption: ''
