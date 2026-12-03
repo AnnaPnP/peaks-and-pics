@@ -119,6 +119,8 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 @media (max-width:640px){.photos{--gap:8px}.prow{flex-wrap:wrap}.photos figure,.photos figure.p{flex-basis:calc((100% - var(--gap))/2)}.prow>figure.l:only-child{flex-basis:100%}}
 .story{max-width:var(--read);margin:56px auto 0;font-family:var(--serif);font-size:var(--story-size);line-height:1.7;font-weight:400}
 .story p{margin:0 0 1.2em}
+.story a.slink{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.story a.slink:hover{opacity:.7}
 .story strong{font-weight:600}
 .story .sec{font-family:var(--display);font-weight:500;font-size:1.3em;line-height:1.3;letter-spacing:.03em;margin:1.8em 0 .6em}
 .story .sec:first-child{margin-top:0}
@@ -137,11 +139,13 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 .post-nav a:hover{color:var(--fg)}
 
 /* portfolio */
-.masonry{columns:3 300px;column-gap:14px}
-.masonry figure{margin:0 0 14px;break-inside:avoid;cursor:zoom-in;position:relative}
-.masonry img{width:100%;display:block}
-.masonry figcaption{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.5));opacity:0;transition:opacity .3s}
-.masonry figure:hover figcaption,.masonry figure:focus-visible figcaption{opacity:1}
+.jgrid{display:flex;flex-wrap:wrap;gap:12px;--rh:220px}
+.jgrid::after{content:"";flex-grow:999999}
+.jgrid figure{margin:0;flex:var(--r) 1 calc(var(--r) * var(--rh));cursor:zoom-in;position:relative;overflow:hidden}
+.jgrid img{width:100%;display:block;aspect-ratio:var(--r);object-fit:cover}
+@media (max-width:640px){.jgrid{--rh:110px;gap:6px}}
+.jgrid figcaption{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.5));opacity:0;transition:opacity .3s}
+.jgrid figure:hover figcaption,.jgrid figure:focus-visible figcaption{opacity:1}
 
 /* about */
 .ph.ph-left{text-align:left;max-width:1040px;margin-left:auto;margin-right:auto}
@@ -240,9 +244,9 @@ a.pop em{font-style:normal;font-size:12px;letter-spacing:.08em;color:#3c6474}
 "use strict";
 var LANGS=["en","de","no"];
 var T={
- en:{location:"Location",whereBeen:"Where I've been",readStory:"Read the story",home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"Mountain trips, country by country.",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
- de:{location:"Ort",whereBeen:"Wo ich unterwegs war",readStory:"Zur Geschichte",home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Bergtouren, Land für Land.",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
- no:{location:"Sted",whereBeen:"Hvor jeg har vært",readStory:"Les historien",home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"Fjellturer, land for land.",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
+ en:{location:"Location",whereBeen:"Where I've been",readStory:"Read the story",home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"A collection of places and photographs",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
+ de:{location:"Ort",whereBeen:"Wo ich unterwegs war",readStory:"Zur Geschichte",home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Eine Sammlung von Orten und Fotografien",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
+ no:{location:"Sted",whereBeen:"Hvor jeg har vært",readStory:"Les historien",home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"En samling av steder og fotografier",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
 };
 var MONTHS={en:"January February March April May June July August September October November December",de:"Januar Februar März April Mai Juni Juli August September Oktober November Dezember",no:"Januar Februar Mars April Mai Juni Juli August September Oktober November Desember"};
 var BASE=location.pathname.replace(/[^\/]*$/,"");
@@ -276,7 +280,7 @@ function boxHtml(b,txt,extra){var al={left:0,center:-50,right:-100}[b.align]!=nu
 function stories(){return state.stories.slice().sort(function(a,b){return (b.year*100+b.month)-(a.year*100+a.month)})}
 function country(id){var c=state.countries.find(function(c){return c.id===id});return c?{id:c.id,name:{en:c.en,de:c.de,no:c.no}}:{id:id,name:{en:id}}}
 function cover(p){var ph=(p.photos||[]).filter(function(x){return x&&x.image});var c=ph.find(function(x){return x.cover})||ph[0];return c?asset(c.image):""}
-function rich(x){return esc(x).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+?)\*/g,"<em>$1</em>")}
+function rich(x){return esc(x).replace(/\[([^\]\n]+)\]\(#post-([A-Za-z0-9_-]+)\)/g,'<a class="slink" href="#post-$2">$1</a>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+?)\*/g,"<em>$1</em>")}
 function paras(s){return String(s||"").split(/\n+/).filter(function(x){return x.trim()}).map(function(x){x=x.trim();var h=/^#{1,3}\s+(.*)$/.exec(x);return h?'<h3 class="sec">'+rich(h[1])+"</h3>":"<p>"+rich(x)+"</p>"}).join("")}
 
 function route(){return (location.hash||"#home").slice(1)||"home"}
@@ -335,12 +339,13 @@ function vPost(p){if(!p)return vBlog();var all=stories(),ix=all.indexOf(p),c=cou
   var nx=all[ix+1],pv=all[ix-1];
   return h+'<div class="post-nav"><span>'+(pv?'<a href="#post-'+esc(pv.id)+'">← '+esc(L(pv.title))+"</a>":"")+"</span><span>"+(nx?'<a href="#post-'+esc(nx.id)+'">'+esc(L(nx.title))+" →</a>":"")+"</span></div>"}
 function vPortfolio(){var it=[];stories().forEach(function(p){(p.photos||[]).forEach(function(im){if(im&&im.image&&im.portfolio)it.push({im:im,p:p})})});
+  var ord=Array.isArray(state.portfolioOrder)?state.portfolioOrder:[];it.forEach(function(x,i){x.k=ord.indexOf(x.im.image);if(x.k<0)x.k=1e6;x.i=i});it.sort(function(a,b){return a.k-b.k||a.i-b.i});
   var h='<h1 class="ph">'+esc(t("portfolio"))+'</h1><p class="sub">'+esc(t("portfolioSub"))+"</p>";
-  return h+(it.length?'<div class="masonry" data-gallery="portfolio">'+it.map(function(x,i){var cap=x.im.caption||L(x.p.title);return'<figure data-lb="'+i+'" tabindex="0"><img loading="lazy" alt="'+esc(cap)+'" src="'+esc(asset(x.im.image))+'"><figcaption>'+esc(cap)+"</figcaption></figure>"}).join("")+"</div>":"")}
+  return h+(it.length?'<div class="jgrid" data-gallery="portfolio">'+it.map(function(x,i){var cap=x.im.caption||L(x.p.title);return'<figure data-lb="'+i+'" tabindex="0" style="--r:'+(x.im.orient==="p"?0.6667:1.5)+'"><img loading="lazy" onload="if(this.naturalWidth)this.parentNode.style.setProperty(\'--r\',(this.naturalWidth/this.naturalHeight).toFixed(4))" alt="'+esc(cap)+'" src="'+esc(asset(x.im.image))+'"><figcaption>'+esc(cap)+"</figcaption></figure>"}).join("")+"</div>":"")}
 function vAbout(){var a=state.about||{},txt=String(L({en:a.text_en,de:a.text_de,no:a.text_no})||""),lines=txt.split("\n"),n=0,cut=lines.length;
   for(var i=0;i<lines.length;i++){if(/^#{1,3}\s/.test(lines[i].trim())&&++n===3){cut=i;break}}
   var top=lines.slice(0,cut).join("\n"),rest=lines.slice(cut).join("\n");
-  var h='<h1 class="ph ph-left">'+esc(t("about"))+'</h1><div class="about">';
+  var h='<h1 class="ph">'+esc(t("about"))+'</h1><div class="about">';
   if(a.photo)h+='<div class="about-top"><div class="frame"><img class="img" alt="" src="'+esc(asset(a.photo))+'"></div><div class="story">'+paras(top)+"</div></div>"+(rest.trim()?(a.photo2?'<div class="about-top about-flip"><div class="story">'+paras(rest)+'</div><div class="frame"><img class="img" alt="" loading="lazy" src="'+esc(asset(a.photo2))+'"></div></div>':'<div class="story about-rest">'+paras(rest)+"</div>"):"");
   else h+='<div class="story">'+paras(txt)+"</div>";
   return h+"</div>"}
@@ -485,7 +490,7 @@ function applyStyle(st){
 document.documentElement.lang=state.lang==="no"?"nb":state.lang;
 document.getElementById("yr").textContent=new Date().getFullYear();
 fetch(BASE+"data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
-  state.stories=(d.stories||[]).filter(function(s){if(s.status==="draft")return false;if(s.status==="scheduled"&&s.publish_at){var w=Date.parse(String(s.publish_at).replace(" ","T").replace(/ ?([+-]\d\d)(\d\d)$/,"$1:$2"));if(!isNaN(w)&&w>Date.now())return false}return true}).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};state.home=d.home||{};state.countryPhotos=d.countryPhotos||{};applyStyle(d.style);render();
+  state.stories=(d.stories||[]).filter(function(s){if(s.status==="draft")return false;if(s.status==="scheduled"&&s.publish_at){var w=Date.parse(String(s.publish_at).replace(" ","T").replace(/ ?([+-]\d\d)(\d\d)$/,"$1:$2"));if(!isNaN(w)&&w>Date.now())return false}return true}).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};state.home=d.home||{};state.countryPhotos=d.countryPhotos||{};state.portfolioOrder=d.portfolioOrder||[];applyStyle(d.style);render();
 }).catch(function(){document.getElementById("app").innerHTML='<p class="empty">Could not load the stories.</p>'});
 })();
 
