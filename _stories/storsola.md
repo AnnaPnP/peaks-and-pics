@@ -60,6 +60,21 @@ photos:
     portfolio: false
     cover: false
     orient: l
+  - image: /images/storsola-mx80eljx-1.jpg
+    caption: ''
+    portfolio: false
+    cover: false
+    orient: l
+  - image: /images/storsola-mx80eljx-2.jpg
+    caption: ''
+    portfolio: false
+    cover: false
+    orient: l
+  - image: /images/storsola-mx80eljx-3.jpg
+    caption: ''
+    portfolio: false
+    cover: false
+    orient: l
 text_en: |-
   Between green-yellow and yellow-brown leaves, the days of golden autumn are often few. And when the wind picks up as well, it is usually over very quickly. But when these few days fall on a sunny weekend, there is hardly any alternative to going for a hike. That was the case on a day in Sylan. 
   The road from Stuggudalen to Nedalshytta led through a golden birch forest and invited many photo stops along the way. From Nedalshytta, the hike started and led about 5 km through flat shrubland eastwards to the Swedish border, marked here by a fence with a stair crossing. Golden autumn colors, low-standing sun, and the first snow on the peaks accompanied the entire tour. Just before the border crossing, the trail turns 90 degrees north and climbs up toward Storsola. 
