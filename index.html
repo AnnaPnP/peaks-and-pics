@@ -258,7 +258,7 @@ function L(o){if(!o)return"";if(typeof o==="string")return o;return o[state.lang
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function asset(p){if(!p)return"";p=String(p);if(/^https:\/\//.test(p))return p;return BASE+p.replace(/^\/+/,"")}
 function fmtNum(n,d){var loc=state.lang==="en"?"en-GB":state.lang==="de"?"de-DE":"nb-NO";return Number(n).toLocaleString(loc,{maximumFractionDigits:d==null?1:d})}
-function meta(p){var a=[];if(p.month)a.push(MONTHS[state.lang].split(" ")[p.month-1]);if(p.distance)a.push(fmtNum(p.distance)+" km");if(p.ascent)a.push("↑ "+fmtNum(p.ascent,0)+" hm");if(p.duration)a.push(p.duration);return a.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")}
+function meta(p){var a=[];if(p.month){var MN=MONTHS[state.lang].split(" "),m2=+p.month2||0;a.push(MN[p.month-1]+(m2>=1&&m2<=12&&m2!==p.month?" & "+MN[m2-1]:""))}if(p.distance)a.push(fmtNum(p.distance)+" km");if(p.ascent)a.push("↑ "+fmtNum(p.ascent,0)+" hm");if(p.duration)a.push(p.duration);return a.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")}
 var TYPES=["hike","skitour","bike","wildlife","other"],TN={en:{hike:"Hiking",skitour:"Ski touring",bike:"Biking",wildlife:"Wildlife",other:"Other tours",types:"Tour types"},de:{hike:"Wandern",skitour:"Skitouren",bike:"Radtouren",wildlife:"Tierwelt",other:"Andere Touren",types:"Tourenarten"},no:{hike:"Fotturer",skitour:"Toppturer på ski",bike:"Sykkelturer",wildlife:"Dyreliv",other:"Andre turer",types:"Turtyper"}};
 function tn(k){return(TN[state.lang]||TN.en)[k]||TN.en[k]}
 function typeOf(p){return TYPES.indexOf(p.type)>=0?p.type:"hike"}
