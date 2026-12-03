@@ -333,6 +333,7 @@ function vStory(orig){
      '<label class="f">Trip / region<input id="trip" type="text" list="trips"><datalist id="trips">'+trips.map(function(x){return'<option value="'+esc(x)+'">'}).join("")+'</datalist></label>'+
      '<label class="f">Month<select id="month">'+MONTHS.map(function(m,i){return'<option value="'+(i+1)+'">'+m+"</option>"}).join("")+'</select></label>'+
      '<label class="f">Year<input id="year" type="number" min="1950" max="2100"></label>'+
+     '<label class="f">Second month (optional, if you did the tour twice)<select id="month2"><option value="">—</option>'+MONTHS.map(function(m,i){return'<option value="'+(i+1)+'">'+m+"</option>"}).join("")+'</select></label>'+
      '<label class="f">Distance (km)<input id="distance" type="number" step="0.1" min="0"></label>'+
      '<label class="f">Ascent (hm)<input id="ascent" type="number" step="1" min="0"></label>'+
      '<label class="f">Duration<input id="duration" type="text" placeholder="e.g. 6 h or 2 days"></label>'+
@@ -352,7 +353,7 @@ function vStory(orig){
   $("#tabs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lang=b.getAttribute("data-l");tabs()}};
   $("#title").oninput=function(){s["title_"+lang]=this.value};
   $("#text").oninput=function(){s["text_"+lang]=this.value};
-  ["country","trip","month","year","distance","ascent","duration","komoot"].forEach(function(k){$("#"+k).value=s[k]==null?"":s[k]});$("#loc").value=Array.isArray(s.location)?s.location.join(", "):"";$("#type").value=["hike","skitour","bike","wildlife","other"].indexOf(s.type)>=0?s.type:"hike";
+  ["country","trip","month","year","distance","ascent","duration","komoot"].forEach(function(k){$("#"+k).value=s[k]==null?"":s[k]});$("#loc").value=Array.isArray(s.location)?s.location.join(", "):"";$("#month2").value=s.month2?String(s.month2):"";$("#type").value=["hike","skitour","bike","wildlife","other"].indexOf(s.type)>=0?s.type:"hike";
   function photos(){$("#photos").innerHTML=s.photos.map(function(p,i){return'<div class="ph'+(p.cover?" cv":"")+'" data-i="'+i+'"><div class="t"><img alt="" src="'+esc(p.preview||siteUrl(p.image))+'">'+(p.pending?"<em>"+(p.mirrored?"mirrored":"new")+"</em>":"")+'</div><div class="c"><input type="text" data-cap placeholder="Caption (optional)" value="'+esc(p.caption)+'"><label><input type="radio" name="cover" data-cv'+(p.cover?" checked":"")+'> Title picture</label><label><input type="checkbox" data-pf'+(p.portfolio?" checked":"")+"> Portfolio</label><div class=\"acts\"><button type=\"button\" data-mv=\"-1\" aria-label=\"Move left\">←</button><button type=\"button\" data-mv=\"1\" aria-label=\"Move right\">→</button><button type=\"button\" data-mir title=\"Flip left to right\">⇋ Mirror</button><button type=\"button\" data-rm>Remove</button></div></div></div>"}).join("")}
   $("#photos").addEventListener("input",function(e){var b=e.target.closest("[data-i]");if(!b)return;var p=s.photos[+b.getAttribute("data-i")];if(e.target.hasAttribute("data-cap"))p.caption=e.target.value;if(e.target.hasAttribute("data-pf"))p.portfolio=e.target.checked});
   $("#photos").addEventListener("change",function(e){var b=e.target.closest("[data-i]");if(!b)return;var p=s.photos[+b.getAttribute("data-i")];if(e.target.hasAttribute("data-pf"))p.portfolio=e.target.checked;if(e.target.hasAttribute("data-cv")){s.photos.forEach(function(x){x.cover=false});p.cover=true;photos()}});
@@ -398,6 +399,7 @@ function vStory(orig){
     var fm={title_en:s.title_en,title_de:(s.title_de||"").trim(),title_no:(s.title_no||"").trim(),country:country,type:$("#type").value||"hike",trip:$("#trip").value.trim(),year:parseInt($("#year").value,10)||new Date().getFullYear(),month:parseInt($("#month").value,10)||1,
       distance:num($("#distance").value),ascent:num($("#ascent").value),duration:$("#duration").value.trim(),komoot:/^https:\/\//.test($("#komoot").value.trim())?$("#komoot").value.trim():"",gpx:gpx,location:locIn,start:gpxNew?gpxNew.start:(gpx?(s.start||""):(locIn||"")),photos:photosOut,
       text_en:(s.text_en||"").trim(),text_de:(s.text_de||"").trim(),text_no:(s.text_no||"").trim()};
+    var m2=parseInt($("#month2").value,10);if(m2&&m2!==fm.month)fm.month2=m2;
     var pv=(document.querySelector('input[name=pub]:checked')||{}).value||"now";
     if(pv==="draft")fm.status="draft";else if(pv==="scheduled"){var at=Date.parse($("#pubat").value);if(isNaN(at)){status("Please choose a date and time for publishing.","bad");$("#pubat").focus();return}fm.status="scheduled";fm.publish_at=new Date(at).toISOString()}
     var label=btn.textContent;btn.disabled=true;btn.textContent="Saving…";status("Saving… please keep this page open.");
