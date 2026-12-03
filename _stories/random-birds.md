@@ -15,16 +15,16 @@ gpx: ''
 location: ''
 start: ''
 photos:
-  - image: /images/random-birds-mx81wv4m-1.jpg
-    caption: ''
-    portfolio: false
-    cover: true
-    orient: p
   - image: /images/random-birds-mx81wv4m-2.jpg
     caption: ''
     portfolio: true
     cover: false
     orient: l
+  - image: /images/random-birds-mx81wv4m-1.jpg
+    caption: ''
+    portfolio: false
+    cover: true
+    orient: p
   - image: /images/random-birds-mx81wv4m-3.jpg
     caption: ''
     portfolio: false
