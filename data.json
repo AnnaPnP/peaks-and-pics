@@ -6,4 +6,4 @@ layout: null
 "about":{{ site.data.about | jsonify }},
 "home":{{ site.data.home | jsonify }},
 "style":{{ site.data.style | jsonify }},
-"countryPhotos":{{ site.data.country_photos | jsonify }}}
+"countryPhotos":{{ site.data.country_photos | jsonify }},"portfolioOrder":{{ site.data.portfolio.order | jsonify }}}
