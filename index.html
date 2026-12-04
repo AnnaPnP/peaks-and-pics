@@ -380,7 +380,7 @@ function startOf(p){
     if(!m)return null;var ll=/lat="[-\d.]+"[^>]*?lon=/.test(m[0])?[+m[1],+m[2]]:[+m[2],+m[1]];startCache[p.gpx]=ll;return ll}).catch(function(){return null})}
 function drawWorld(){
   if(!window.L)return;var el=document.getElementById("world"),dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";
-  world=window.L.map(el,{scrollWheelZoom:false,worldCopyJump:true,minZoom:0,zoomSnap:.1});var WB=[[-56,-168],[76,188]];world.fitBounds(WB);world.on("resize",function(){world.fitBounds(WB)});
+  world=window.L.map(el,{scrollWheelZoom:true,worldCopyJump:true,minZoom:0,zoomSnap:.1});var WB=[[-56,-168],[76,188]];world.fitBounds(WB);world.on("resize",function(){world.fitBounds(WB)});
   el.classList.toggle("dark",!!dark);
   window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(world);
   world.on("click",function(){world.scrollWheelZoom.enable()});
@@ -405,14 +405,14 @@ function loadTrack(p){
 function locOf(p){var l=p.location;if(Array.isArray(l)&&l.length>=2&&!isNaN(+l[0])&&!isNaN(+l[1]))return[+l[0],+l[1]];return null}
 function drawSpot(ll){
   if(!window.L)return;var mel=document.getElementById("map");if(!mel)return;var mdark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";mel.classList.toggle("dark",!!mdark);
-  map=window.L.map(mel,{scrollWheelZoom:false,zoomControl:true}).setView(ll,11);
+  map=window.L.map(mel,{scrollWheelZoom:true,zoomControl:true}).setView(ll,11);
   window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}).addTo(map);
   map.on("click",function(){map.scrollWheelZoom.enable()});
   window.L.marker(ll,{icon:window.L.divIcon({className:"pin spotpin",html:'<svg viewBox="0 0 24 22" width="30" height="27"><path d="M12 2 L22 20 H2 Z"/></svg>',iconSize:[30,27],iconAnchor:[15,25]}),interactive:false}).addTo(map);
 }
 function drawRoute(tr){
   var n=tr.length,ll=tr.map(function(x){return[x[0],x[1]]}),acc=cssVar("--accent");
-  map=window.L.map("map",{scrollWheelZoom:false,zoomControl:true});
+  map=window.L.map("map",{scrollWheelZoom:true,zoomControl:true});
   var mel=document.getElementById("map"),mdark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";mel.classList.toggle("dark",!!mdark);
   window.L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}).addTo(map);
   var line=window.L.polyline(ll,{color:mdark?"#8ab4d6":"#2f5f86",weight:3.5,opacity:.95,lineJoin:"round",lineCap:"round"}).addTo(map);
