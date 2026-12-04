@@ -313,11 +313,21 @@ function vStories(){
 }
 
 /* ---------- photos ---------- */
+/* photo protection: max 1800 px, watermark "© Peaks & Pics", copyright in the file */
+var RAW=typeof WeakMap!=="undefined"?new WeakMap():null,U2B={};(function(){var o=URL.createObjectURL.bind(URL);URL.createObjectURL=function(b){var u=o(b);if(b instanceof Blob)U2B[u]=b;return u}})();
+function wmark(c){var x=c.getContext("2d"),fs=Math.max(12,Math.round(Math.min(c.width,c.height)*0.024));x.save();x.font="300 "+fs+'px "Jost","Helvetica Neue",Arial,sans-serif';try{x.letterSpacing=Math.round(fs*0.12)+"px"}catch(e){}x.textAlign="right";x.textBaseline="alphabetic";x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=Math.round(fs*0.35);x.fillStyle="rgba(255,255,255,.6)";x.fillText("© Peaks & Pics",c.width-fs,c.height-fs);x.restore()}
+function addExif(blob){return blob.arrayBuffer().then(function(buf){var u=new Uint8Array(buf);if(u[0]!==0xFF||u[1]!==0xD8)return blob;var s1="Anna - Peaks & Pics\0",s2="Copyright Peaks & Pics. All rights reserved.\0",n=38+s1.length+s2.length,t=new Uint8Array(n),d=new DataView(t.buffer);
+  t[0]=0x49;t[1]=0x49;d.setUint16(2,42,true);d.setUint32(4,8,true);d.setUint16(8,2,true);
+  d.setUint16(10,0x013B,true);d.setUint16(12,2,true);d.setUint32(14,s1.length,true);d.setUint32(18,38,true);
+  d.setUint16(22,0x8298,true);d.setUint16(24,2,true);d.setUint32(26,s2.length,true);d.setUint32(30,38+s1.length,true);d.setUint32(34,0,true);
+  for(var i=0;i<s1.length;i++)t[38+i]=s1.charCodeAt(i);for(i=0;i<s2.length;i++)t[38+s1.length+i]=s2.charCodeAt(i);
+  var L=2+6+n,h=new Uint8Array([0xFF,0xE1,L>>8,L&255,0x45,0x78,0x69,0x66,0,0]);return new Blob([u.subarray(0,2),h,t,u.subarray(2)],{type:"image/jpeg"})})}
+function finish(c){return new Promise(function(res,rej){c.toBlob(function(raw){if(!raw)return rej(new Error("encode"));wmark(c);c.toBlob(function(b){if(!b)return rej(new Error("encode"));addExif(b).then(function(out){if(RAW)RAW.set(out,raw);res(out)},function(){res(b)})},"image/jpeg",.8)},"image/jpeg",.92)})}
 function shrink(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file),img=new Image();
-  img.onload=function(){var max=2400,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
-    c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(url);b?res(b):rej(new Error("encode"))},"image/jpeg",.82)};
+  img.onload=function(){var max=1800,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);finish(c).then(res,rej)};
   img.onerror=function(){URL.revokeObjectURL(url);rej(new Error("This file can't be read as a photo (HEIC from iPhone isn't supported; export as JPEG)."))};img.src=url})}
-function mirrorBlob(src){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;var x=c.getContext("2d");x.translate(c.width,0);x.scale(-1,1);x.drawImage(img,0,0);c.toBlob(function(b){b?res(b):rej(new Error("encode"))},"image/jpeg",.9)};img.onerror=function(){rej(new Error("This photo couldn't be loaded. Check your internet connection and try again."))};img.src=src})}
+function mirrorBlob(src){return new Promise(function(res,rej){var known=U2B[src],raw=known&&RAW?RAW.get(known):null,img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;var x=c.getContext("2d");x.translate(c.width,0);x.scale(-1,1);x.drawImage(img,0,0);if(raw){x.setTransform(1,0,0,1,0,0);finish(c).then(res,rej)}else c.toBlob(function(b){b?res(b):rej(new Error("encode"))},"image/jpeg",.9)};img.onerror=function(){rej(new Error("This photo couldn't be loaded. Check your internet connection and try again."))};img.src=raw?URL.createObjectURL(raw):src})}
 function parseGpx(text){var doc=new DOMParser().parseFromString(text,"application/xml"),n=doc.getElementsByTagName("trkpt");if(!n.length)n=doc.getElementsByTagName("rtept");var p=[];
   var t0=null;for(var i=0;i<n.length;i++){var la=+n[i].getAttribute("lat"),lo=+n[i].getAttribute("lon"),e=n[i].getElementsByTagName("ele")[0],tm=n[i].getElementsByTagName("time")[0];if(!isNaN(la)&&!isNaN(lo)){p.push([la,lo,e?+e.textContent:null]);if(t0===null&&tm)t0=Date.parse(tm.textContent)||null}}
   var d=0,a=0,r=Math.PI/180;for(var j=1;j<p.length;j++){var x=p[j-1],y=p[j],s=Math.sin((y[0]-x[0])*r/2)*Math.sin((y[0]-x[0])*r/2)+Math.cos(x[0]*r)*Math.cos(y[0]*r)*Math.sin((y[1]-x[1])*r/2)*Math.sin((y[1]-x[1])*r/2);d+=12742*Math.asin(Math.sqrt(s));if(x[2]!=null&&y[2]!=null&&y[2]>x[2])a+=y[2]-x[2]}
