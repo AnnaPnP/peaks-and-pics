@@ -197,6 +197,20 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 
 footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 footer.site .cr{margin-top:10px;text-transform:none;letter-spacing:.03em;font-size:12px}
+footer.site .cr a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+footer.site .cr a:hover{color:var(--fg)}
+.sub{max-width:460px;margin:0 auto 30px;text-transform:none;letter-spacing:.02em;font-size:14px}
+.sub label{display:block;margin-bottom:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg)}
+.sub-row{display:flex;gap:8px}
+.sub-row input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;border-radius:0}
+.sub-row button{padding:10px 18px;border:1px solid var(--fg);background:transparent;color:var(--fg);font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.sub-row button:hover{background:var(--fg);color:var(--bg)}
+.sub-note{margin:8px 0 0;font-size:12px}
+.sub-note a{text-decoration:underline;text-underline-offset:.2em}
+.privacy h2{font-size:1em;font-weight:500;margin:1.6em 0 .4em}
+.privacy a,.contact a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.contact{margin-top:48px;text-align:center;font-size:15px}
+#world,#map{z-index:0}
 
 .empty{text-align:center;color:var(--muted);padding:60px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -261,7 +275,7 @@ a.pop em{font-style:normal;font-size:12px;letter-spacing:.08em;color:#3c6474}
   <nav class="main" id="nav"></nav>
 </div></header>
 <main class="wrap" id="app"><p class="empty">Loading…</p></main>
-<footer class="site"><div class="wrap">Peaks and Pics · <span id="yr"></span><div class="cr" id="cr"></div></div></footer>
+<footer class="site"><div class="wrap"><div id="sub"></div>Peaks and Pics · <span id="yr"></span><div class="cr" id="cr"></div><div class="cr"><a href="#privacy" id="privl">Privacy</a></div></div></footer>
 <div id="layer"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -269,9 +283,9 @@ a.pop em{font-style:normal;font-size:12px;letter-spacing:.08em;color:#3c6474}
 "use strict";
 var LANGS=["en","de","no"];
 var T={
- en:{copy:"© {y} Anna – all photos are my own. Please don’t use them without asking.",location:"Location",whereBeen:"Where I've been",readStory:"Read the story",home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"A collection of places and photographs",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
- de:{copy:"© {y} Anna – alle Fotos sind meine eigenen. Bitte nicht ohne Erlaubnis verwenden.",location:"Ort",whereBeen:"Wo ich unterwegs war",readStory:"Zur Geschichte",home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Eine Sammlung von Orten und Fotografien",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
- no:{copy:"© {y} Anna – alle bildene er mine egne. Ikke bruk dem uten å spørre.",location:"Sted",whereBeen:"Hvor jeg har vært",readStory:"Les historien",home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"En samling av steder og fotografier",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
+ en:{privacy:"Privacy",subTitle:"Get an email when there is a new story",subPh:"Your email address",subBtn:"Sign up",subNote:"You will get an email to confirm. Unsubscribe any time.",contact:"Contact",copy:"© {y} Anna – all photos are my own. Please don’t use them without asking.",location:"Location",whereBeen:"Where I've been",readStory:"Read the story",home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"A collection of places and photographs",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
+ de:{privacy:"Datenschutz",subTitle:"E-Mail bei neuen Geschichten",subPh:"Deine E-Mail-Adresse",subBtn:"Eintragen",subNote:"Du bekommst eine E-Mail zur Bestätigung. Abmelden jederzeit möglich.",contact:"Kontakt",copy:"© {y} Anna – alle Fotos sind meine eigenen. Bitte nicht ohne Erlaubnis verwenden.",location:"Ort",whereBeen:"Wo ich unterwegs war",readStory:"Zur Geschichte",home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Eine Sammlung von Orten und Fotografien",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
+ no:{privacy:"Personvern",subTitle:"Få e-post når det kommer en ny historie",subPh:"Din e-postadresse",subBtn:"Meld deg på",subNote:"Du får en e-post for å bekrefte. Du kan melde deg av når som helst.",contact:"Kontakt",copy:"© {y} Anna – alle bildene er mine egne. Ikke bruk dem uten å spørre.",location:"Sted",whereBeen:"Hvor jeg har vært",readStory:"Les historien",home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"En samling av steder og fotografier",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
 };
 var MONTHS={en:"January February March April May June July August September October November December",de:"Januar Februar März April Mai Juni Juli August September Oktober November Dezember",no:"Januar Februar Mars April Mai Juni Juli August September Oktober November Desember"};
 var BASE=location.pathname.replace(/[^\/]*$/,"");
@@ -289,7 +303,7 @@ function tn(k){return(TN[state.lang]||TN.en)[k]||TN.en[k]}
 function typeOf(p){return TYPES.indexOf(p.type)>=0?p.type:"hike"}
 function typeTiles(){var ids=TYPES.filter(function(k){return stories().some(function(p){return typeOf(p)===k})});
   return'<div class="countries">'+ids.map(function(k){var ps=stories().filter(function(p){return typeOf(p)===k}),n=ps.length;
-    return'<a class="country" href="#type-'+k+'"><img loading="lazy" alt="" src="'+esc(cover(ps[0]))+'"><div class="lbl"><h3>'+esc(tn(k))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
+    return'<a class="country" href="#type-'+k+'">'+timg(cover(ps[0]),'loading="lazy" alt=""')+'<div class="lbl"><h3>'+esc(tn(k))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
 function vType(k){if(TYPES.indexOf(k)<0)return vBlog();var ps=stories().filter(function(p){return typeOf(p)===k});if(!ps.length)return vBlog();
   var g={},order=[];ps.forEach(function(p){if(!g[p.country]){g[p.country]=[];order.push(p.country)}g[p.country].push(p)});
   var h='<div class="crumbs"><a href="#blog">'+esc(t("blog"))+'</a></div><h1 class="ph">'+esc(tn(k))+'</h1><p class="sub">'+ps.length+" "+esc(ps.length===1?t("story"):t("stories"))+"</p>";
@@ -322,7 +336,7 @@ function render(){
   if(world){world.remove();world=null}
   renderNav();
   var r=route(),app=document.getElementById("app"),html,post=null;
-  if(r==="blog")html=vBlog();else if(r==="portfolio")html=vPortfolio();else if(r==="about")html=vAbout();
+  if(r==="blog")html=vBlog();else if(r==="portfolio")html=vPortfolio();else if(r==="about")html=vAbout();else if(r==="privacy")html=vPrivacy();
   else if(r.indexOf("country-")===0)html=vCountry(r.slice(8));
   else if(r.indexOf("type-")===0)html=vType(r.slice(5));
   else if(r.indexOf("post-")===0){post=state.stories.find(function(p){return p.id===r.slice(5)});html=vPost(post)}
@@ -332,15 +346,16 @@ function render(){
   if(post&&post.gpx)loadTrack(post);else if(post&&locOf(post))drawSpot(locOf(post));
   if(document.getElementById("world"))drawWorld();
   document.title=post?L(post.title)+" — Peaks and Pics":"Peaks and Pics";
+  footerExtras();gcCount();
 }
 window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
 
 function card(p){var c=country(p.country);
-  return'<a class="card" href="#post-'+esc(p.id)+'"><div class="frame"><img class="img" loading="lazy" alt="" src="'+esc(cover(p))+'"></div><div class="eyebrow">'+esc(L(c.name))+(p.trip?" · "+esc(p.trip):"")+"</div><h3>"+esc(L(p.title))+'</h3><div class="meta">'+meta(p)+"</div></a>"}
+  return'<a class="card" href="#post-'+esc(p.id)+'"><div class="frame">'+timg(cover(p),'class="img" loading="lazy" alt=""')+'</div><div class="eyebrow">'+esc(L(c.name))+(p.trip?" · "+esc(p.trip):"")+"</div><h3>"+esc(L(p.title))+'</h3><div class="meta">'+meta(p)+"</div></a>"}
 function countryTiles(){
   var ids=[];stories().forEach(function(p){if(ids.indexOf(p.country)<0)ids.push(p.country)});
   return'<div class="countries">'+ids.map(function(id){var c=country(id),ps=stories().filter(function(p){return p.country===id}),n=ps.length;
-    var cp=state.countryPhotos&&state.countryPhotos[id];return'<a class="country" href="#country-'+esc(id)+'"><img loading="lazy" alt="" src="'+esc(typeof cp==="string"&&cp?asset(cp):cover(ps[0]))+'"><div class="lbl"><h3>'+esc(L(c.name))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
+    var cp=state.countryPhotos&&state.countryPhotos[id];return'<a class="country" href="#country-'+esc(id)+'">'+timg(typeof cp==="string"&&cp?asset(cp):cover(ps[0]),'loading="lazy" alt=""')+'<div class="lbl"><h3>'+esc(L(c.name))+"</h3><div>"+n+" "+esc(n===1?t("story"):t("stories"))+"</div></div></a>"}).join("")+"</div>"}
 function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t("noPosts"))+"</p>";var f=ps[0],c=country(f.country);
   var hasMap=ps.some(function(p){return p.gpx||p.start}),hm=state.home||{},own=!!hm.photo,POS=["top-left","top-center","top-right","middle-left","middle-center","middle-right","bottom-left","bottom-center","bottom-right"];
   var hero=own?'<div class="hero welcome"><img alt="" src="'+esc(asset(hm.photo))+'"><div class="wsh" style="background:rgba(0,0,0,'+({light:.18,medium:.3,strong:.45}[hm.shade||(hm.boxes?"none":"light")]||0)+')"></div>'+homeBoxes(hm).map(function(b){var tx=L({en:b.text_en,de:b.text_de,no:b.text_no});return tx?boxHtml(b,tx):""}).join("")+'</div>'
@@ -360,7 +375,7 @@ document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.matches&&d
 function vPost(p){if(!p)return vBlog();var all=stories(),ix=all.indexOf(p),c=country(p.country);
   var h='<div class="crumbs"><a href="#blog">'+esc(t("blog"))+'</a><span>/</span><a href="#country-'+esc(c.id)+'">'+esc(L(c.name))+"</a>"+(p.trip?"<span>/</span><span>"+esc(p.trip)+"</span>":"")+"</div>";
   h+='<div class="post-head"><h1>'+esc(L(p.title))+'</h1><div class="meta">'+meta(p)+"</div></div>";
-  h+='<div class="photos-box"><div class="photos" data-gallery="post">'+(p.photos||[]).filter(function(x){return x&&x.image}).map(function(im,i){var o=im.orient==="p"||im.orient==="l"?im.orient:"u";return'<figure class="'+o+'" data-lb="'+i+'" tabindex="0"><img loading="'+(o==="u"?"eager":"lazy")+'" alt="'+esc(im.caption||"")+'" src="'+esc(asset(im.image))+'">'+(im.caption?"<figcaption>"+esc(im.caption)+"</figcaption>":"")+"</figure>"}).join("")+"</div></div>";
+  h+='<div class="photos-box"><div class="photos" data-gallery="post">'+(p.photos||[]).filter(function(x){return x&&x.image}).map(function(im,i){var o=im.orient==="p"||im.orient==="l"?im.orient:"u";return'<figure class="'+o+'" data-lb="'+i+'" tabindex="0">'+timg(asset(im.image),'loading="'+(o==="u"?"eager":"lazy")+'" alt="'+esc(im.caption||"")+'"')+(im.caption?"<figcaption>"+esc(im.caption)+"</figcaption>":"")+"</figure>"}).join("")+"</div></div>";
   var txt=L(p.text);if(txt)h+='<div class="story">'+paras(txt)+"</div>";
   var kom=/^https:\/\//.test(p.komoot||"")?p.komoot:"";
   var spot=!p.gpx&&locOf(p);
@@ -370,13 +385,14 @@ function vPost(p){if(!p)return vBlog();var all=stories(),ix=all.indexOf(p),c=cou
 function vPortfolio(){var it=[];stories().forEach(function(p){(p.photos||[]).forEach(function(im){if(im&&im.image&&im.portfolio)it.push({im:im,p:p})})});
   var ord=Array.isArray(state.portfolioOrder)?state.portfolioOrder:[];it.forEach(function(x,i){x.k=ord.indexOf(x.im.image);if(x.k<0)x.k=1e6;x.i=i});it.sort(function(a,b){return a.k-b.k||a.i-b.i});
   var h='<h1 class="ph">'+esc(t("portfolio"))+'</h1><p class="sub">'+esc(t("portfolioSub"))+"</p>";
-  return h+(it.length?'<div class="jgrid" data-gallery="portfolio">'+it.map(function(x,i){var cap=x.im.caption||L(x.p.title);return'<figure data-lb="'+i+'" tabindex="0" style="--r:'+(x.im.orient==="p"?0.6667:1.5)+'"><img loading="lazy" onload="if(this.naturalWidth)this.parentNode.style.setProperty(\'--r\',(this.naturalWidth/this.naturalHeight).toFixed(4))" alt="'+esc(cap)+'" src="'+esc(asset(x.im.image))+'"><figcaption>'+esc(cap)+"</figcaption></figure>"}).join("")+"</div>":"")}
+  return h+(it.length?'<div class="jgrid" data-gallery="portfolio">'+it.map(function(x,i){var cap=x.im.caption||L(x.p.title);return'<figure data-lb="'+i+'" tabindex="0" style="--r:'+(x.im.orient==="p"?0.6667:1.5)+'">'+timg(asset(x.im.image),'loading="lazy" onload="if(this.naturalWidth)this.parentNode.style.setProperty(\'--r\',(this.naturalWidth/this.naturalHeight).toFixed(4))" alt="'+esc(cap)+'"')+'<figcaption>'+esc(cap)+"</figcaption></figure>"}).join("")+"</div>":"")}
 function vAbout(){var a=state.about||{},txt=String(L({en:a.text_en,de:a.text_de,no:a.text_no})||""),lines=txt.split("\n"),n=0,cut=lines.length;
   for(var i=0;i<lines.length;i++){if(/^#{1,3}\s/.test(lines[i].trim())&&++n===3){cut=i;break}}
   var top=lines.slice(0,cut).join("\n"),rest=lines.slice(cut).join("\n");
   var h='<h1 class="ph">'+esc(t("about"))+'</h1><div class="about">';
   if(a.photo)h+='<div class="about-top"><div class="frame"><img class="img" alt="" src="'+esc(asset(a.photo))+'"></div><div class="story">'+paras(top)+"</div></div>"+(rest.trim()?(a.photo2?'<div class="about-top about-flip"><div class="story">'+paras(rest)+'</div><div class="frame"><img class="img" alt="" loading="lazy" src="'+esc(asset(a.photo2))+'"></div></div>':'<div class="story about-rest">'+paras(rest)+"</div>"):"");
   else h+='<div class="story">'+paras(txt)+"</div>";
+  var em=okMail((state.settings||{}).email);if(em)h+='<p class="contact">'+esc(t("contact"))+': <a href="mailto:'+esc(em)+'">'+esc(em)+"</a></p>";
   return h+"</div>"}
 
 function markOrientation(){var box=document.querySelector('.photos[data-gallery="post"]');if(!box)return;
@@ -391,6 +407,38 @@ function markOrientation(){var box=document.querySelector('.photos[data-gallery=
 /* protect photos: no right-click menu or dragging on pictures */
 document.addEventListener("contextmenu",function(e){if(e.target&&e.target.closest&&e.target.closest("img"))e.preventDefault()});
 document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()});
+/* small preview photos (images/thumbs/), falling back to the full photo */
+function th(u){return /\/images\/[^\/]+\.jpe?g$/i.test(u)?u.replace(/\/images\/([^\/]+)$/,"/images/thumbs/$1"):u}
+function timg(u,attrs){var s=th(u);return"<img "+attrs+' src="'+esc(s)+'"'+(s!==u?' data-full="'+esc(u)+'" onerror="window.pfb(this)"':"")+">"}
+window.pfb=function(i){var f=i.getAttribute("data-full");if(f&&i.getAttribute("src")!==f){i.removeAttribute("onerror");i.setAttribute("src",f)}};
+function okMail(m){m=String(m||"").trim();return /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(m)?m:""}
+function okCode(c){c=String(c||"").trim();return /^[A-Za-z0-9_-]{2,60}$/.test(c)?c:""}
+/* visitor statistics (GoatCounter, only when a code is set in the editor) */
+var gcLast=null,gcLoaded=false;function gcCount(){var c=okCode((state.settings||{}).goatcounter);if(!c)return;var p="/"+route();if(p===gcLast)return;
+  function go(){if(window.goatcounter&&window.goatcounter.count){gcLast=p;window.goatcounter.count({path:p,title:document.title})}}
+  if(!gcLoaded){gcLoaded=true;var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://"+c.toLowerCase()+".goatcounter.com/count");s.setAttribute("data-goatcounter-settings",'{"no_onload":true}');s.onload=go;document.head.appendChild(s)}else go()}
+function footerExtras(){var st=state.settings||{},bd=okCode(st.buttondown),el=document.getElementById("sub"),pl=document.getElementById("privl");
+  if(pl)pl.textContent=t("privacy");
+  if(!el)return;if(!bd){el.innerHTML="";return}
+  if(el.getAttribute("data-l")===state.lang+bd)return;el.setAttribute("data-l",state.lang+bd);
+  el.innerHTML='<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/'+esc(bd)+'" method="post" target="_blank"><label for="subm">'+esc(t("subTitle"))+'</label><div class="sub-row"><input id="subm" type="email" name="email" required autocomplete="email" placeholder="'+esc(t("subPh"))+'"><input type="hidden" name="embed" value="1"><button type="submit">'+esc(t("subBtn"))+'</button></div><p class="sub-note">'+esc(t("subNote"))+' <a href="#privacy">'+esc(t("privacy"))+"</a></p></form>"}
+
+function vPrivacy(){var st=state.settings||{},em=okMail(st.email),de=state.lang==="de",gc=okCode(st.goatcounter),bd=okCode(st.buttondown);
+  var who=em?(de?"Anna, erreichbar unter ":"Anna, reachable at ")+'<a href="mailto:'+esc(em)+'">'+esc(em)+"</a>.":(de?"Anna (Kontakt siehe Seite „Über mich“).":"Anna (see the About page for contact).");
+  var S=de?[
+    ["Wer ist verantwortlich?",who],
+    ["Hosting","Diese Website wird von GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und abzusichern. Mehr dazu: <a href=\"https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung von GitHub</a>."],
+    ["Schriften und Programmbibliotheken","Die Schriften werden von Google Fonts (Google) geladen, die Kartenbibliothek Leaflet von cdnjs (Cloudflare). Dabei wird deine IP-Adresse an diese Anbieter übermittelt."],
+    ["Karten","Die Weltkarte nutzt Kartenkacheln von OpenStreetMap (OpenStreetMap Foundation, Großbritannien), die Tourenkarten Kacheln von OpenTopoMap (Deutschland). Beim Anzeigen einer Karte wird deine IP-Adresse an den jeweiligen Anbieter übermittelt."]]:[
+    ["Who is responsible?",who],
+    ["Hosting","This website is hosted on GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technical data such as your IP address to deliver and protect the site. More: <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">GitHub privacy statement</a>."],
+    ["Fonts and code libraries","The fonts are loaded from Google Fonts (Google) and the map library Leaflet from cdnjs (Cloudflare). Your IP address is sent to these providers when they load."],
+    ["Maps","The world map uses map tiles from OpenStreetMap (OpenStreetMap Foundation, UK) and the route maps use tiles from OpenTopoMap (Germany). Your IP address is sent to the provider when a map is shown."]];
+  if(gc)S.push(de?["Besucherstatistik","Für eine einfache Besucherstatistik wird GoatCounter verwendet. GoatCounter setzt keine Cookies und speichert keine Daten, mit denen du persönlich erkannt werden kannst. Mehr: <a href=\"https://www.goatcounter.com/help/privacy\" target=\"_blank\" rel=\"noopener\">GoatCounter Datenschutz</a>."]:["Visitor statistics","GoatCounter is used for simple visitor statistics. It sets no cookies and stores nothing that identifies you personally. More: <a href=\"https://www.goatcounter.com/help/privacy\" target=\"_blank\" rel=\"noopener\">GoatCounter privacy</a>."]);
+  if(bd)S.push(de?["E-Mail bei neuen Geschichten","Wenn du dich einträgst, wird deine E-Mail-Adresse bei Buttondown (USA) gespeichert und nur genutzt, um dich über neue Geschichten zu informieren. Du bestätigst die Anmeldung per E-Mail und kannst dich jederzeit über den Link in jeder E-Mail abmelden. Mehr: <a href=\"https://buttondown.com/legal/privacy\" target=\"_blank\" rel=\"noopener\">Buttondown Datenschutz</a>."]:["Email when there is a new story","If you sign up, your email address is stored by Buttondown (USA) and used only to tell you about new stories. You confirm the sign-up by email and can unsubscribe at any time with the link in every email. More: <a href=\"https://buttondown.com/legal/privacy\" target=\"_blank\" rel=\"noopener\">Buttondown privacy</a>."]);
+  S.push(de?["Cookies","Diese Website setzt keine Cookies. Nur deine Sprachwahl wird in deinem Browser gespeichert."]:["Cookies","This website sets no cookies. Only your language choice is remembered in your own browser."]);
+  S.push(de?["Deine Rechte","Du kannst Auskunft über deine Daten verlangen sowie Berichtigung oder Löschung. Du hast außerdem das Recht, dich bei einer Datenschutzbehörde zu beschweren."]:["Your rights","You can ask what data about you is stored, and ask for it to be corrected or deleted. You also have the right to complain to a data protection authority."]);
+  return'<h1 class="ph">'+esc(t("privacy"))+'</h1><div class="story privacy">'+S.map(function(x){return"<h2>"+esc(x[0])+"</h2><p>"+x[1]+"</p>"}).join("")+"</div>"}
 /* latest stories rail */
 function railInit(){Array.prototype.forEach.call(document.querySelectorAll(".rail"),function(r){var tr=r.querySelector(".rail-track"),pv=r.querySelector(".prev"),nx=r.querySelector(".next");
   function upd(){var max=tr.scrollWidth-tr.clientWidth;pv.classList.toggle("off",tr.scrollLeft<=4);nx.classList.toggle("off",tr.scrollLeft>=max-4)}
@@ -410,7 +458,7 @@ document.addEventListener("click",function(e){var el=e.target;
   if(lb&&el.tagName==="IMG"&&el.parentNode.classList.contains("lb")&&lb.list.length>1){var rc=el.getBoundingClientRect();lb.i=(e.clientX-rc.left<rc.width/2)?(lb.i-1+lb.list.length)%lb.list.length:(lb.i+1)%lb.list.length;drawLb();return}
   if(el.closest(".lb")){if(el.closest("[data-lbn]"))lb.i=(lb.i+1)%lb.list.length;else if(el.closest("[data-lbp]"))lb.i=(lb.i-1+lb.list.length)%lb.list.length;else if(el.closest("[data-lbx]")||el.classList.contains("lb"))lb=null;else return;drawLb();return}
   var fig=el.closest("figure[data-lb]");if(!fig)return;var gal=fig.closest("[data-gallery]"),figs=gal.querySelectorAll("figure[data-lb]");
-  lb={list:Array.prototype.map.call(figs,function(f){return f.querySelector("img").src}),i:Array.prototype.indexOf.call(figs,fig)};drawLb()});
+  lb={list:Array.prototype.map.call(figs,function(f){var im=f.querySelector("img");return im.getAttribute("data-full")||im.src}),i:Array.prototype.indexOf.call(figs,fig)};drawLb()});
 
 /* world map on the home page */
 function startOf(p){
@@ -531,7 +579,7 @@ function applyStyle(st){
 document.documentElement.lang=state.lang==="no"?"nb":state.lang;
 document.getElementById("yr").textContent=new Date().getFullYear();
 fetch(BASE+"data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
-  state.stories=(d.stories||[]).filter(function(s){if(s.status==="draft")return false;if(s.status==="scheduled"&&s.publish_at){var w=Date.parse(String(s.publish_at).replace(" ","T").replace(/ ?([+-]\d\d)(\d\d)$/,"$1:$2"));if(!isNaN(w)&&w>Date.now())return false}return true}).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};state.home=d.home||{};state.countryPhotos=d.countryPhotos||{};state.portfolioOrder=d.portfolioOrder||[];state.tripPhotos=d.tripPhotos||{};state.openAreas=state.openAreas||{};applyStyle(d.style);render();
+  state.stories=(d.stories||[]).filter(function(s){if(s.status==="draft")return false;if(s.status==="scheduled"&&s.publish_at){var w=Date.parse(String(s.publish_at).replace(" ","T").replace(/ ?([+-]\d\d)(\d\d)$/,"$1:$2"));if(!isNaN(w)&&w>Date.now())return false}return true}).map(function(s){s.year=+s.year||0;s.month=+s.month||0;return s});state.countries=d.countries||[];state.about=d.about||{};state.home=d.home||{};state.countryPhotos=d.countryPhotos||{};state.portfolioOrder=d.portfolioOrder||[];state.tripPhotos=d.tripPhotos||{};state.settings=d.settings||{};state.openAreas=state.openAreas||{};applyStyle(d.style);render();
 }).catch(function(){document.getElementById("app").innerHTML='<p class="empty">Could not load the stories.</p>'});
 })();
 
