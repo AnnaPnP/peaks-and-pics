@@ -12,6 +12,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0}
 img{max-width:100%}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
@@ -195,6 +196,7 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 @media (max-width:560px){.lb{padding-left:8px;padding-right:8px}.lb .pv,.lb .nx{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);transform:none}}
 
 footer.site{border-top:1px solid var(--line);padding-block:28px 36px;text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+footer.site .cr{margin-top:10px;text-transform:none;letter-spacing:.03em;font-size:12px}
 
 .empty{text-align:center;color:var(--muted);padding:60px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -259,7 +261,7 @@ a.pop em{font-style:normal;font-size:12px;letter-spacing:.08em;color:#3c6474}
   <nav class="main" id="nav"></nav>
 </div></header>
 <main class="wrap" id="app"><p class="empty">Loading…</p></main>
-<footer class="site"><div class="wrap">Peaks and Pics · <span id="yr"></span></div></footer>
+<footer class="site"><div class="wrap">Peaks and Pics · <span id="yr"></span><div class="cr" id="cr"></div></div></footer>
 <div id="layer"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -267,9 +269,9 @@ a.pop em{font-style:normal;font-size:12px;letter-spacing:.08em;color:#3c6474}
 "use strict";
 var LANGS=["en","de","no"];
 var T={
- en:{location:"Location",whereBeen:"Where I've been",readStory:"Read the story",home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"A collection of places and photographs",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
- de:{location:"Ort",whereBeen:"Wo ich unterwegs war",readStory:"Zur Geschichte",home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Eine Sammlung von Orten und Fotografien",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
- no:{location:"Sted",whereBeen:"Hvor jeg har vært",readStory:"Les historien",home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"En samling av steder og fotografier",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
+ en:{copy:"© {y} Anna – all photos are my own. Please don’t use them without asking.",location:"Location",whereBeen:"Where I've been",readStory:"Read the story",home:"Home",blog:"Blog",portfolio:"Portfolio",about:"About",latest:"Latest stories",allPosts:"All countries",countries:"Countries",story:"story",stories:"stories",other:"Other trips",route:"Route",openKomoot:"Open tour on Komoot",blogSub:"A collection of places and photographs",portfolioSub:"A selection of favourite photographs.",noPosts:"No stories yet.",km:"km",up:"hm",mapHint:"Scroll inside the map after clicking it. Move along the profile to follow the route."},
+ de:{copy:"© {y} Anna – alle Fotos sind meine eigenen. Bitte nicht ohne Erlaubnis verwenden.",location:"Ort",whereBeen:"Wo ich unterwegs war",readStory:"Zur Geschichte",home:"Start",blog:"Blog",portfolio:"Portfolio",about:"Über mich",latest:"Neueste Geschichten",allPosts:"Alle Länder",countries:"Länder",story:"Geschichte",stories:"Geschichten",other:"Weitere Touren",route:"Route",openKomoot:"Tour auf Komoot öffnen",blogSub:"Eine Sammlung von Orten und Fotografien",portfolioSub:"Eine Auswahl meiner Lieblingsfotos.",noPosts:"Noch keine Geschichten.",mapHint:"Nach einem Klick in die Karte kannst du zoomen. Fahr über das Profil, um der Route zu folgen."},
+ no:{copy:"© {y} Anna – alle bildene er mine egne. Ikke bruk dem uten å spørre.",location:"Sted",whereBeen:"Hvor jeg har vært",readStory:"Les historien",home:"Hjem",blog:"Blogg",portfolio:"Portefølje",about:"Om meg",latest:"Siste historier",allPosts:"Alle land",countries:"Land",story:"historie",stories:"historier",other:"Andre turer",route:"Rute",openKomoot:"Åpne turen på Komoot",blogSub:"En samling av steder og fotografier",portfolioSub:"Et utvalg favorittbilder.",noPosts:"Ingen historier ennå.",mapHint:"Klikk i kartet for å zoome. Beveg deg langs profilen for å følge ruten."}
 };
 var MONTHS={en:"January February March April May June July August September October November December",de:"Januar Februar März April Mai Juni Juli August September Oktober November Dezember",no:"Januar Februar Mars April Mai Juni Juli August September Oktober November Desember"};
 var BASE=location.pathname.replace(/[^\/]*$/,"");
@@ -326,7 +328,7 @@ function render(){
   else if(r.indexOf("post-")===0){post=state.stories.find(function(p){return p.id===r.slice(5)});html=vPost(post)}
   else html=vHome();
   app.innerHTML=html;
-  markOrientation();railInit();
+  markOrientation();railInit();var crE=document.getElementById("cr");if(crE)crE.textContent=t("copy").replace("{y}",new Date().getFullYear());
   if(post&&post.gpx)loadTrack(post);else if(post&&locOf(post))drawSpot(locOf(post));
   if(document.getElementById("world"))drawWorld();
   document.title=post?L(post.title)+" — Peaks and Pics":"Peaks and Pics";
@@ -386,6 +388,9 @@ function markOrientation(){var box=document.querySelector('.photos[data-gallery=
   Array.prototype.forEach.call(box.querySelectorAll("figure.u img"),function(img){function f(){img.parentNode.className=img.naturalWidth&&img.naturalHeight>img.naturalWidth?"p":"l";group()}if(img.complete)f();else{img.addEventListener("load",f);img.addEventListener("error",f)}});
   group()}
 
+/* protect photos: no right-click menu or dragging on pictures */
+document.addEventListener("contextmenu",function(e){if(e.target&&e.target.closest&&e.target.closest("img"))e.preventDefault()});
+document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()});
 /* latest stories rail */
 function railInit(){Array.prototype.forEach.call(document.querySelectorAll(".rail"),function(r){var tr=r.querySelector(".rail-track"),pv=r.querySelector(".prev"),nx=r.querySelector(".next");
   function upd(){var max=tr.scrollWidth-tr.clientWidth;pv.classList.toggle("off",tr.scrollLeft<=4);nx.classList.toggle("off",tr.scrollLeft>=max-4)}
