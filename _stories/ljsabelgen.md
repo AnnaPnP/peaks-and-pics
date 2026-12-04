@@ -4,7 +4,7 @@ title_de: ''
 title_no: ''
 country: norway
 type: skitour
-trip: Rondanee
+trip: Rondane
 year: 2026
 month: 4
 distance: 13.4
