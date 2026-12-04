@@ -92,6 +92,12 @@ label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-h
 .cgrid button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .cgrid .cauto{background:var(--bg);border:1px dashed var(--muted)}
 .cgrid .cauto.on{border:2px solid var(--accent)}
+.area-row{padding:12px 0;border-top:1px solid var(--line)}
+.arow-h{margin-bottom:6px}
+.abox{position:relative;overflow:hidden;background:var(--line);touch-action:none}
+.abox.big{aspect-ratio:6/1;cursor:grab}.abox.big:active{cursor:grabbing}
+.abox.ph{aspect-ratio:3.5/1;width:150px;pointer-events:none}
+.abox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none;pointer-events:none}
 .jgrid{display:flex;flex-wrap:wrap;gap:8px;--rh:150px}
 .jgrid::after{content:"";flex-grow:999999}
 .jitem{flex:var(--r) 1 calc(var(--r) * var(--rh));position:relative;cursor:grab;background:var(--line);border:2px solid transparent}
@@ -280,9 +286,9 @@ function start(){
   status("");$("#view").innerHTML="<p>Loading your stories…</p>";
   gh("/git/trees/"+BRANCH+"?recursive=1",{nocache:true}).then(function(t){
     var paths=t.tree.filter(function(x){return x.type==="blob"&&/^_stories\/[^\/]+\.md$/.test(x.path)}).map(function(x){return x.path});
-    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml"),readFile("_data/country_photos.yml"),readFile("_data/portfolio.yml")]);
+    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml"),readFile("_data/country_photos.yml"),readFile("_data/portfolio.yml"),readFile("_data/trip_photos.yml")]);
   }).then(function(r){
-    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};S.cphotos=jsyaml.load(r[5]||"{}")||{};var po=jsyaml.load(r[6]||"{}")||{};S.porder=Array.isArray(po.order)?po.order:[];
+    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};S.cphotos=jsyaml.load(r[5]||"{}")||{};var po=jsyaml.load(r[6]||"{}")||{};S.porder=Array.isArray(po.order)?po.order:[];S.tphotos=jsyaml.load(r[7]||"{}")||{};
     $("#nav").hidden=false;show(S.view);
   }).catch(function(e){if(e&&(e.status===401||e.status===403))vLogin("Your key no longer works. Please set up a new one.");else $("#view").innerHTML='<div class="msg bad">Couldn\'t load your website. Check your internet connection and reload this page.</div>'});
 }
@@ -488,8 +494,11 @@ function notesOpen(data,fresh){
 }
 
 /* ---------- countries: choose the picture for each country tile ---------- */
+function tripPic(id,k){var s=sorted().filter(function(x){return x.country===id&&(x.trip||"")===k})[0];if(!s)return"";var ph=(s.photos||[]).filter(function(p){return p&&p.image});var c=ph.find(function(p){return p.cover})||ph[0];return c?c.image:""}
+function areasHtml(id){var ks=[];sorted().forEach(function(s){if(s.country===id){var k=s.trip||"";if(ks.indexOf(k)<0)ks.push(k)}});ks.sort(function(a,b){return a===""?1:b===""?-1:0});
+  return'<div class="areas"><h3 style="margin:22px 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500">Areas</h3><p class="hint" style="margin:0 0 10px">The long picture for each area on the country page. Upload a picture, then drag it to choose which part is shown and use Zoom to make it bigger. The small box shows how it looks on a phone.</p>'+ks.map(function(k){return'<div class="area-row" data-c="'+esc(id)+'" data-k="'+esc(k)+'"><div class="arow-h"><b>'+esc(k||"Other trips")+'</b> <span class="hint astate"></span></div><div class="abox big"><img alt="" draggable="false"></div><div class="row" style="margin-top:8px;align-items:center;gap:10px;flex-wrap:wrap"><label class="btn">Upload picture<input data-afile type="file" accept="image/*" hidden></label><button class="btn" type="button" data-aauto>Automatic</button><label class="hint" style="display:flex;align-items:center;gap:6px;margin:0">Zoom <input data-azoom type="range" min="1" max="3" step="0.05" value="1"></label><div class="abox ph"><img alt="" draggable="false"></div></div></div>'}).join("")+"</div>"}
 function vCountries(){
-  var choice=JSON.parse(JSON.stringify(S.cphotos||{})),ids=[];
+  var choice=JSON.parse(JSON.stringify(S.cphotos||{})),ids=[],tp=JSON.parse(JSON.stringify(S.tphotos||{})),ablob={};
   sorted().forEach(function(s){if(s.country&&ids.indexOf(s.country)<0)ids.push(s.country)});
   ids.sort(function(a,b){return cname(a).localeCompare(cname(b))});
   function photosOf(id){var out=[];sorted().filter(function(s){return s.country===id}).forEach(function(s){(s.photos||[]).forEach(function(p){if(p&&p.image&&out.indexOf(p.image)<0)out.push(p.image)})});return out}
@@ -498,7 +507,7 @@ function vCountries(){
   if(!ids.length)h+='<p class="hint">No stories yet.</p>';
   ids.forEach(function(id){var list=photosOf(id),cur=choice[id]&&list.indexOf(choice[id])>=0?choice[id]:"";
     h+='<div class="card" data-c="'+esc(id)+'"><div class="ctop"><img class="cprev" alt="" src="'+esc(siteUrl(cur||autoPic(id)))+'"><div><h2 style="margin:0 0 4px">'+esc(cname(id))+'</h2><span class="hint cstate">'+(cur?"Your choice":"Automatic")+'</span></div></div>'+
-      '<div class="cgrid"><button type="button" class="cauto'+(cur?"":" on")+'" data-pick="">Automatic</button>'+list.map(function(src){return'<button type="button" class="cpic'+(src===cur?" on":"")+'" data-pick="'+esc(src)+'" aria-label="Choose this photo"><img loading="lazy" alt="" src="'+esc(siteUrl(src))+'"></button>'}).join("")+"</div></div>"});
+      '<div class="cgrid"><button type="button" class="cauto'+(cur?"":" on")+'" data-pick="">Automatic</button>'+list.map(function(src){return'<button type="button" class="cpic'+(src===cur?" on":"")+'" data-pick="'+esc(src)+'" aria-label="Choose this photo"><img loading="lazy" alt="" src="'+esc(siteUrl(src))+'"></button>'}).join("")+"</div>"+areasHtml(id)+"</div>"});
   h+='<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
   $("#view").innerHTML=h;
   $("#view").addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;var card=b.closest("[data-c]"),id=card.getAttribute("data-c"),src=b.getAttribute("data-pick");
@@ -506,7 +515,25 @@ function vCountries(){
     Array.prototype.forEach.call(card.querySelectorAll("[data-pick]"),function(x){x.classList.toggle("on",x===b)});
     card.querySelector(".cprev").src=siteUrl(src||autoPic(id));card.querySelector(".cstate").textContent=src?"Your choice":"Automatic"});
   $("#save").onclick=function(){var btn=this,out={};Object.keys(choice).forEach(function(k){if(choice[k])out[k]=choice[k]});btn.disabled=true;status("Saving…");
-    commit([{path:"_data/country_photos.yml",text:Object.keys(out).length?jsyaml.dump(out,{lineWidth:-1}):"{}\n"}],"Update country pictures").then(function(){S.cphotos=out;btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./#blog" target="_blank" rel="noopener">View blog ↗</a>',"ok")}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+    var files=[],keys=Object.keys(ablob),p=Promise.resolve();
+    keys.forEach(function(key){var c=key.split("|")[0],k=key.slice(c.length+1);p=p.then(function(){return ablob[key].blob.arrayBuffer()}).then(function(b){var path="images/area-"+slug(c)+"-"+slug(k||"other")+"-"+Date.now().toString(36)+".jpg";files.push({path:path,base64:b64(b)});tp[c]=tp[c]||{};tp[c][k||"_other"]=Object.assign({},tp[c][k||"_other"]||{},{image:"/"+path})})});
+    p.then(function(){var tout={};Object.keys(tp).forEach(function(c){Object.keys(tp[c]||{}).forEach(function(k){var e=tp[c][k];if(e&&e.image){tout[c]=tout[c]||{};tout[c][k]={image:e.image,x:Math.round((+e.x||0)*10)/10,y:Math.round((+e.y||0)*10)/10,zoom:Math.round((+e.zoom||1)*100)/100}}})});
+      files.push({path:"_data/country_photos.yml",text:Object.keys(out).length?jsyaml.dump(out,{lineWidth:-1}):"{}\n"});files.push({path:"_data/trip_photos.yml",text:Object.keys(tout).length?jsyaml.dump(tout,{lineWidth:-1}):"{}\n"});
+      return commit(files,"Update country and area pictures").then(function(){S.cphotos=out;S.tphotos=tout;tp=JSON.parse(JSON.stringify(tout));ablob={};btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./#blog" target="_blank" rel="noopener">View blog ↗</a>',"ok")})}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+  Array.prototype.forEach.call(document.querySelectorAll("#view .area-row"),function(row){var c=row.getAttribute("data-c"),k=row.getAttribute("data-k"),key=c+"|"+k,big=row.querySelector(".abox.big"),zr=row.querySelector("[data-azoom]");
+    function ent(){return(tp[c]&&tp[c][k||"_other"])||null}
+    function draw(){var e=ent(),src=ablob[key]?ablob[key].url:e&&e.image?siteUrl(e.image):siteUrl(tripPic(c,k)),x=e?(+e.x||0):50,y=e?(+e.y||0):50,z=e?(+e.zoom||1):1;if(!e){x=50;y=50}
+      Array.prototype.forEach.call(row.querySelectorAll(".abox img"),function(im){if(im.getAttribute("src")!==src)im.src=src;im.style.objectPosition=x+"% "+y+"%";im.style.transform="scale("+z+")";im.style.transformOrigin=x+"% "+y+"%"});
+      zr.value=z;row.querySelector(".astate").textContent=ablob[key]||(e&&e.image)?"Your picture":"Automatic (title picture of the newest story)"}
+    function own(){var e=ent();if(!e){tp[c]=tp[c]||{};e=tp[c][k||"_other"]={image:tripPic(c,k),x:50,y:50,zoom:1}}return e}
+    row.querySelector("[data-afile]").onchange=function(){var f=this.files[0];this.value="";if(!f)return;status("Preparing picture…");shrink(f).then(function(b){ablob[key]={blob:b,url:URL.createObjectURL(b)};var e=own();e.x=50;e.y=50;e.zoom=1;status("");draw()}).catch(function(er){status(esc(er.message),"bad")})};
+    row.querySelector("[data-aauto]").onclick=function(){delete ablob[key];if(tp[c])delete tp[c][k||"_other"];draw()};
+    zr.oninput=function(){var e=own();e.zoom=+this.value;draw()};
+    var drag=null;big.addEventListener("pointerdown",function(ev){var im=big.querySelector("img");if(!im.naturalWidth)return;var e=own();drag={sx:ev.clientX,sy:ev.clientY,x:+e.x||0,y:+e.y||0};big.setPointerCapture(ev.pointerId);ev.preventDefault()});
+    big.addEventListener("pointermove",function(ev){if(!drag)return;var im=big.querySelector("img"),W=big.clientWidth,H=big.clientHeight,r=im.naturalWidth/im.naturalHeight,e=own(),z=+e.zoom||1,dw=Math.max(W,H*r)*z,dh=Math.max(H,W/r)*z,ox=dw-W,oy=dh-H;
+      if(ox>1)e.x=Math.max(0,Math.min(100,drag.x-(ev.clientX-drag.sx)/ox*100));if(oy>1)e.y=Math.max(0,Math.min(100,drag.y-(ev.clientY-drag.sy)/oy*100));draw()});
+    function end(){drag=null}big.addEventListener("pointerup",end);big.addEventListener("pointercancel",end);
+    draw()});
 }
 
 function vPortfolio(){
