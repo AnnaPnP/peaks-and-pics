@@ -180,7 +180,7 @@ label.f input[type=range]{width:100%;accent-color:var(--accent);padding:0}
 <body>
 <div class="wrap">
 <header><div class="logo"><svg class="mark" viewBox="0 0 574.71 189.48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" vector-effect="non-scaling-stroke"><polyline points="287.36 189 571.38 101.91 476.39 101.91" vector-effect="non-scaling-stroke"/><polyline points="98.43 101.91 3.34 101.91 287.36 189" vector-effect="non-scaling-stroke"/><line x1="65.43" y1="120.95" x2="43.83" y2="133.41" vector-effect="non-scaling-stroke"/><polyline points="271.91 70.83 212.11 36.32 98.43 101.91" vector-effect="non-scaling-stroke"/><polyline points="476.39 101.91 355.62 .65 271.91 70.83" vector-effect="non-scaling-stroke"/><line x1="519.22" y1="137.81" x2="501.83" y2="123.23" vector-effect="non-scaling-stroke"/><line x1="98.43" y1="101.91" x2="65.43" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="271.91" y1="70.83" x2="212.13" y2="120.95" vector-effect="non-scaling-stroke"/><line x1="501.83" y1="123.23" x2="476.39" y2="101.91" vector-effect="non-scaling-stroke"/></g></svg><span>Peaks and Pics <small>Editor</small></span></div><nav id="nav" hidden>
-  <button type="button" data-v="stories">Stories</button><button type="button" data-v="home">Home page</button><button type="button" data-v="countries">Countries</button><button type="button" data-v="portfolio">Portfolio</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button><button type="button" data-v="notes">Notes</button>
+  <button type="button" data-v="stories">Stories</button><button type="button" data-v="home">Home page</button><button type="button" data-v="countries">Countries</button><button type="button" data-v="portfolio">Portfolio</button><button type="button" data-v="about">About</button><button type="button" data-v="design">Design</button><button type="button" data-v="notes">Notes</button><button type="button" data-v="settings">Settings</button>
   <a class="btn" href="./" target="_blank" rel="noopener" style="padding:6px 10px">View website ↗</a></nav></header>
 <div id="status"></div>
 <main id="view"><p>Loading…</p></main>
@@ -286,15 +286,15 @@ function start(){
   status("");$("#view").innerHTML="<p>Loading your stories…</p>";
   gh("/git/trees/"+BRANCH+"?recursive=1",{nocache:true}).then(function(t){
     var paths=t.tree.filter(function(x){return x.type==="blob"&&/^_stories\/[^\/]+\.md$/.test(x.path)}).map(function(x){return x.path});
-    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml"),readFile("_data/country_photos.yml"),readFile("_data/portfolio.yml"),readFile("_data/trip_photos.yml")]);
+    return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml"),readFile("_data/country_photos.yml"),readFile("_data/portfolio.yml"),readFile("_data/trip_photos.yml"),readFile("_data/settings.yml")]);
   }).then(function(r){
-    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};S.cphotos=jsyaml.load(r[5]||"{}")||{};var po=jsyaml.load(r[6]||"{}")||{};S.porder=Array.isArray(po.order)?po.order:[];S.tphotos=jsyaml.load(r[7]||"{}")||{};
+    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};S.cphotos=jsyaml.load(r[5]||"{}")||{};var po=jsyaml.load(r[6]||"{}")||{};S.porder=Array.isArray(po.order)?po.order:[];S.tphotos=jsyaml.load(r[7]||"{}")||{};S.settings=jsyaml.load(r[8]||"{}")||{};
     $("#nav").hidden=false;show(S.view);
   }).catch(function(e){if(e&&(e.status===401||e.status===403))vLogin("Your key no longer works. Please set up a new one.");else $("#view").innerHTML='<div class="msg bad">Couldn\'t load your website. Check your internet connection and reload this page.</div>'});
 }
 $("#nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b){status("");show(b.getAttribute("data-v"))}});
 function show(v){S.view=v;Array.prototype.forEach.call(document.querySelectorAll("#nav [data-v]"),function(b){b.setAttribute("aria-current",String(b.getAttribute("data-v")===v))});
-  if(v==="notes")vNotes();else if(v==="about")vAbout();else if(v==="countries")vCountries();else if(v==="portfolio")vPortfolio();else if(v==="home")vHome();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
+  if(v==="notes")vNotes();else if(v==="settings")vSettings();else if(v==="about")vAbout();else if(v==="countries")vCountries();else if(v==="portfolio")vPortfolio();else if(v==="home")vHome();else if(v==="design")vDesign();else vStories();window.scrollTo(0,0)}
 function cname(id){var c=S.countries.find(function(c){return c.id===id});return c?c.en:id||""}
 function sorted(){return S.stories.slice().sort(function(a,b){return ((+b.year||0)*100+(+b.month||0))-((+a.year||0)*100+(+a.month||0))})}
 
@@ -446,6 +446,19 @@ function notesKey(pass,salt){return crypto.subtle.importKey("raw",new TextEncode
 function encNotes(obj,pass){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
   return notesKey(pass,salt).then(function(k){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)))}).then(function(ct){return JSON.stringify({v:1,salt:b64(salt.buffer),iv:b64(iv.buffer),data:b64(ct)})+"\n"})}
 function decNotes(txt,pass){var o=JSON.parse(txt);return notesKey(pass,ub64(o.salt)).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.iv)},k,ub64(o.data))}).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})}
+function vSettings(){var st=S.settings||{};
+  $("#view").innerHTML='<h1>Settings</h1>'+
+   '<div class="card"><h2>Contact email</h2><label class="f">Email address<input id="s_email" type="email" autocomplete="off"></label><p class="hint">Shown at the bottom of your About page and in the privacy note, so people can ask before using a photo. Leave empty to hide it.</p></div>'+
+   '<div class="card"><h2>Visitor statistics</h2><label class="f">GoatCounter code<input id="s_gc" type="text" autocomplete="off" placeholder="e.g. peaksandpics"></label><p class="hint">1. Create a free account at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> and choose a code (for example “peaksandpics”). 2. Type only that code here and save. Your statistics are then at https://<i>code</i>.goatcounter.com. No cookies, so no cookie banner is needed.</p></div>'+
+   '<div class="card"><h2>Email sign-up</h2><label class="f">Buttondown username<input id="s_bd" type="text" autocomplete="off"></label><p class="hint">1. Create a free account at <a href="https://buttondown.com" target="_blank" rel="noopener">buttondown.com</a>. 2. Type your Buttondown username here and save. A sign-up box then appears at the bottom of every page. 3. After you publish a new story, write a short email to your subscribers in Buttondown (for example the title, one photo and the link).</p></div>'+
+   '<div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  $("#s_email").value=st.email||"";$("#s_gc").value=st.goatcounter||"";$("#s_bd").value=st.buttondown||"";
+  $("#save").onclick=function(){var btn=this,o={email:$("#s_email").value.trim(),goatcounter:$("#s_gc").value.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/\.goatcounter\.com.*$/,""),buttondown:$("#s_bd").value.trim().replace(/^@/,"")};
+    if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)){status("That email address doesn’t look right.","bad");return}
+    if(o.goatcounter&&!/^[a-z0-9_-]{2,60}$/.test(o.goatcounter)){status("The GoatCounter code can only contain letters, numbers and dashes.","bad");return}
+    if(o.buttondown&&!/^[A-Za-z0-9_-]{2,60}$/.test(o.buttondown)){status("The Buttondown username can only contain letters, numbers, dashes and underscores.","bad");return}
+    btn.disabled=true;status("Saving…");commit([{path:"_data/settings.yml",text:jsyaml.dump(o,{lineWidth:-1})}],"Update settings").then(function(){S.settings=o;btn.disabled=false;status("Saved. Your website updates in about 1–2 minutes.","ok")}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+}
 function vNotes(){
   $("#view").innerHTML="<p>Loading your notes…</p>";
   readFile(NOTES_PATH).then(function(txt){S.notesFile=txt||"";if(!txt)return notesSetup();if(!notesPass)return notesUnlock();decNotes(txt,notesPass).then(notesOpen,function(){notesPass="";notesUnlock("The saved password didn't work. Please type it again.")})})
