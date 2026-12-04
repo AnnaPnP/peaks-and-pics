@@ -1,0 +1,58 @@
+new-zealand:
+  _other:
+    image: /images/mount-john-mx3v76qz-1.jpg
+    x: 50
+    'y': 49.9
+    zoom: 1
+norway:
+  Svalbard:
+    image: /images/arctic-fox-summer-mx6kd1gw-1.jpg
+    x: 50
+    'y': 50.9
+    zoom: 1
+  Trollheimen:
+    image: /images/flanebba-smitsetnebba-7.jpg
+    x: 50
+    'y': 28
+    zoom: 1
+  Rondanee:
+    image: /images/ljsabelgen-mx80ucxf-3.jpg
+    x: 50
+    'y': 55.6
+    zoom: 1
+  Rondane:
+    image: /images/rondvassbu-mx81b9xn-1.jpg
+    x: 50
+    'y': 36.2
+    zoom: 1
+  Sylan:
+    image: /images/storsola-mx2ap8oo-4.jpg
+    x: 50
+    'y': 17.9
+    zoom: 1
+  Lofoten:
+    image: /images/kitinden-mx2buhth-1.jpg
+    x: 50
+    'y': 34.3
+    zoom: 1
+  Jotunheimen:
+    image: /images/veslbreatinden-mx3tg6mo-1.jpg
+    x: 50
+    'y': 33.6
+    zoom: 1
+  Møre og Romsdal:
+    image: /images/vasstindbu-kjovskartinden-mx3riflh-9.jpg
+    x: 50
+    'y': 10.2
+    zoom: 1
+  _other:
+    image: /images/random-birds-mx81wv4m-1.jpg
+    x: 50
+    'y': 27
+    zoom: 1
+portugal:
+  _other:
+    image: /images/praia-do-poco-velho-mx6gvjr9-5.jpg
+    x: 50
+    'y': 54.7
+    zoom: 1
