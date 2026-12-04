@@ -80,6 +80,15 @@ a.card{display:flex;flex-direction:column;gap:12px;min-width:0}
 a.card .frame{aspect-ratio:3/2}
 .card h3{font-family:var(--display);font-size:calc(19px*var(--title-scale));letter-spacing:.03em;font-weight:400}
 .card .meta{margin-top:-4px}
+.rail{position:relative;container-type:inline-size}
+.rail-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 56px) / 3);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail-track::-webkit-scrollbar{display:none}
+.rail-track>a.card{scroll-snap-align:start}
+.rail-b{position:absolute;z-index:2;top:30%;top:calc((100cqw - 56px) / 3 / 3);transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;transition:opacity .2s}
+.rail-b.prev{left:10px}.rail-b.next{right:10px}
+.rail-b.off{opacity:0;pointer-events:none}
+@media (max-width:900px){.rail-track{grid-auto-columns:calc((100% - 20px) / 2);gap:20px}.rail-b{top:calc((100cqw - 20px) / 2 / 3)}}
+@media (max-width:560px){.rail-track{grid-auto-columns:calc((100% - 12px) / 2);gap:12px}.rail-b{top:calc((100cqw - 12px) / 2 / 3);width:34px;height:34px;font-size:22px}.rail-b.prev{left:6px}.rail-b.next{right:6px}}
 .meta{font-size:13px;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 0}
 .meta span{display:inline-flex;align-items:center}
 .meta span+span::before{content:"";display:inline-block;width:1px;height:.95em;background:currentColor;opacity:.45;margin:0 .9em}
@@ -164,7 +173,7 @@ a.country .lbl div{font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:4px
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:30;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 48px) max(56px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 48px) max(56px,env(safe-area-inset-left,0px))}
-.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom}
 .lb button{position:absolute;background:none;border:0;color:#fff;font-size:30px;font-weight:200;cursor:pointer;padding:10px;line-height:1}
 .lb .x{top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 12px)}
 .lb .pv{left:calc(env(safe-area-inset-left,0px) + 6px);top:50%;transform:translateY(-50%)}
@@ -303,7 +312,7 @@ function render(){
   else if(r.indexOf("post-")===0){post=state.stories.find(function(p){return p.id===r.slice(5)});html=vPost(post)}
   else html=vHome();
   app.innerHTML=html;
-  markOrientation();
+  markOrientation();railInit();
   if(post&&post.gpx)loadTrack(post);else if(post&&locOf(post))drawSpot(locOf(post));
   if(document.getElementById("world"))drawWorld();
   document.title=post?L(post.title)+" — Peaks and Pics":"Peaks and Pics";
@@ -321,7 +330,7 @@ function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t(
   var hero=own?'<div class="hero welcome"><img alt="" src="'+esc(asset(hm.photo))+'"><div class="wsh" style="background:rgba(0,0,0,'+({light:.18,medium:.3,strong:.45}[hm.shade||(hm.boxes?"none":"light")]||0)+')"></div>'+homeBoxes(hm).map(function(b){var tx=L({en:b.text_en,de:b.text_de,no:b.text_no});return tx?boxHtml(b,tx):""}).join("")+'</div>'
     :'<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
   var h=(hasMap?'<div class="top">':'')+hero+(hasMap?'<div class="top-map"><div id="world" aria-label="'+esc(t("whereBeen"))+'"></div></div></div>':'');
-  var s0=own?0:1;if(ps.length>s0)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="grid">'+ps.slice(s0,s0+6).map(card).join("")+"</div>";
+  var s0=own?0:1;if(ps.length>s0)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="rail"><button type="button" class="rail-b prev" data-rail="-1" aria-label="Previous">‹</button><div class="rail-track">'+ps.slice(s0).map(card).join("")+'</div><button type="button" class="rail-b next" data-rail="1" aria-label="Next">›</button></div>';
   return h+'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()+'<div class="section-h"><span class="eyebrow">'+esc(tn("types"))+"</span></div>"+typeTiles()}
 function vBlog(){return'<h1 class="ph">'+esc(t("blog"))+'</h1><p class="sub">'+esc(t("blogSub"))+"</p>"+(state.stories.length?'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()+'<div class="section-h"><span class="eyebrow">'+esc(tn("types"))+"</span></div>"+typeTiles():'<p class="empty">'+esc(t("noPosts"))+"</p>")}
 function vCountry(id){var c=country(id),ps=stories().filter(function(p){return p.country===id});if(!ps.length)return vBlog();
@@ -359,14 +368,23 @@ function markOrientation(){var box=document.querySelector('.photos[data-gallery=
   Array.prototype.forEach.call(box.querySelectorAll("figure.u img"),function(img){function f(){img.parentNode.className=img.naturalWidth&&img.naturalHeight>img.naturalWidth?"p":"l";group()}if(img.complete)f();else{img.addEventListener("load",f);img.addEventListener("error",f)}});
   group()}
 
+/* latest stories rail */
+function railInit(){Array.prototype.forEach.call(document.querySelectorAll(".rail"),function(r){var tr=r.querySelector(".rail-track"),pv=r.querySelector(".prev"),nx=r.querySelector(".next");
+  function upd(){var max=tr.scrollWidth-tr.clientWidth;pv.classList.toggle("off",tr.scrollLeft<=4);nx.classList.toggle("off",tr.scrollLeft>=max-4)}
+  tr.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();Array.prototype.forEach.call(tr.querySelectorAll("img"),function(im){if(!im.complete)im.addEventListener("load",upd)})})}
 /* lightbox */
-var lb=null;
+var lb=null,lbT=null;
+document.addEventListener("touchstart",function(e){if(lb&&e.touches.length===1&&e.target.closest(".lb"))lbT={x:e.touches[0].clientX,y:e.touches[0].clientY};else lbT=null},{passive:true});
+document.addEventListener("touchend",function(e){if(!lb||!lbT||lb.list.length<2)return;var t=e.changedTouches[0],dx=t.clientX-lbT.x,dy=t.clientY-lbT.y;lbT=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){if(e.cancelable)e.preventDefault();lb.i=dx<0?(lb.i+1)%lb.list.length:(lb.i-1+lb.list.length)%lb.list.length;drawLb()}},{passive:false});
 function drawLb(){var layer=document.getElementById("layer");if(!lb){layer.innerHTML="";return}
   layer.innerHTML='<div class="lb" role="dialog" aria-modal="true"><img alt="" src="'+esc(lb.list[lb.i])+'"><button class="x" data-lbx aria-label="Close">×</button>'+(lb.list.length>1?'<button class="pv" data-lbp aria-label="Previous">‹</button><button class="nx" data-lbn aria-label="Next">›</button>':"")+"</div>";layer.querySelector("[data-lbx]").focus()}
 document.addEventListener("keydown",function(e){
   if(lb){if(e.key==="Escape")lb=null;else if(e.key==="ArrowRight")lb.i=(lb.i+1)%lb.list.length;else if(e.key==="ArrowLeft")lb.i=(lb.i-1+lb.list.length)%lb.list.length;else return;drawLb();return}
   if(e.key==="Enter"&&e.target.matches&&e.target.matches("figure[data-lb]"))e.target.click()});
 document.addEventListener("click",function(e){var el=e.target;
+  var rb=el.closest("[data-rail]");if(rb){var tr=rb.parentNode.querySelector(".rail-track");tr.scrollBy({left:(+rb.getAttribute("data-rail"))*tr.clientWidth,behavior:"smooth"});return}
+  if(lb&&el.tagName==="IMG"&&el.parentNode.classList.contains("lb")&&lb.list.length>1){var rc=el.getBoundingClientRect();lb.i=(e.clientX-rc.left<rc.width/2)?(lb.i-1+lb.list.length)%lb.list.length:(lb.i+1)%lb.list.length;drawLb();return}
   if(el.closest(".lb")){if(el.closest("[data-lbn]"))lb.i=(lb.i+1)%lb.list.length;else if(el.closest("[data-lbp]"))lb.i=(lb.i-1+lb.list.length)%lb.list.length;else if(el.closest("[data-lbx]")||el.classList.contains("lb"))lb=null;else return;drawLb();return}
   var fig=el.closest("figure[data-lb]");if(!fig)return;var gal=fig.closest("[data-gallery]"),figs=gal.querySelectorAll("figure[data-lb]");
   lb={list:Array.prototype.map.call(figs,function(f){return f.querySelector("img").src}),i:Array.prototype.indexOf.call(figs,fig)};drawLb()});
