@@ -1,0 +1,33 @@
+name: Protect photos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "images/**"
+      - "!images/thumbs/**"
+permissions:
+  contents: write
+concurrency:
+  group: protect-photos
+  cancel-in-progress: false
+jobs:
+  protect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Watermark older photos and make small previews
+        run: python .github/scripts/protect_photos.py
+      - name: Save the changes
+        run: |
+          git config user.name "photo-protector"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          if git diff --cached --quiet; then echo "Nothing to do"; exit 0; fi
+          git commit -m "Protect photos and make previews"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done
+          exit 1
