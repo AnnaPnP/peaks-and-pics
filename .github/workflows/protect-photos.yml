@@ -1,6 +1,11 @@
 name: Protect photos
 on:
   workflow_dispatch:
+    inputs:
+      rebuild_previews:
+        description: "Remake all small previews without the watermark"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -16,12 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pillow
       - name: Watermark older photos and make small previews
         run: python .github/scripts/protect_photos.py
+        env:
+          REBUILD: ${{ inputs.rebuild_previews && '1' || '0' }}
       - name: Save the changes
         run: |
           git config user.name "photo-protector"
