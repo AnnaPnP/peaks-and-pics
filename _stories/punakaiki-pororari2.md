@@ -183,4 +183,9 @@ text_no: |-
   Vi parkerte på en gratis parkeringsplass der vi også hadde tenkt å overnatte. Da vi tok av fra veien og satte kursen mot skogen, ruvet plutselig enorme klipper over oss. Så snart vi kom inn i skogen, ble det stadig stopp underveis fordi vi hele tiden måtte ta bilder.
   Den smale stien gikk gjennom en utrolig grønn, subtropisk skog av bregner og palmer. Det var rett og slett imponerende å se hvor frodig og livskraftig all slags vegetasjon vokste i skyggen av de gigantiske Rimu- og Rata-trærne. I tillegg kom de eksotiske fuglelydene, som virkelig ga oss jungelfølelse. Alt i alt møtte vi bare en håndfull mennesker langs hele ruta, noe jeg egentlig ikke kan forstå. Turen er jo ganske kjent.
   På vei tilbake passerte vi også Pancake Rocks. Lagene av leirstein og kalkstein eroderer i ulikt tempo, noe som får klippene til å se ut som stabler med pannekaker. Siden det var blitt ganske sent, hadde vi nesten stedet helt for oss selv, samtidig som vi fortsatt fikk nyte det vakre lyset fra den lave kveldssola.
+cover_pos:
+  image: /images/punakaiki-pororari2-mxc6abbc-9.jpg
+  x: 50
+  'y': 54.8
+  zoom: 1.25
 ---
