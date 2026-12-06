@@ -37,12 +37,12 @@ photos:
     portfolio: false
     cover: false
     orient: l
-  - image: /images/lac-blanc-mxc93ttr-5.jpg
+  - image: /images/lac-blanc-mxc93ttr-6.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: l
-  - image: /images/lac-blanc-mxc93ttr-6.jpg
+  - image: /images/lac-blanc-mxc93ttr-5.jpg
     caption: ''
     portfolio: false
     cover: false
