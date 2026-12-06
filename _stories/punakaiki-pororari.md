@@ -45,7 +45,7 @@ photos:
   - image: /images/punakaiki-pororari-mxc312dv-8.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
     orient: p
   - image: /images/punakaiki-pororari-mxc312dv-7.jpg
     caption: ''
@@ -55,7 +55,7 @@ photos:
   - image: /images/punakaiki-pororari-mxc312dv-20.jpg
     caption: ''
     portfolio: false
-    cover: true
+    cover: false
     orient: p
   - image: /images/punakaiki-pororari-mxc312dv-6.jpg
     caption: ''
