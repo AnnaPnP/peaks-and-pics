@@ -1,9 +1,10 @@
-import os, sys, urllib.request
+import os, sys, io, subprocess, urllib.request
 from PIL import Image, ImageOps, ImageDraw, ImageFont, ImageFilter
 MARK = "Peaks & Pics"
 ARTIST = "Anna - Peaks & Pics"
 COPY = "Copyright Peaks & Pics. All rights reserved."
 FONT = "/tmp/jost.ttf"
+REBUILD = os.environ.get("REBUILD") == "1"
 try:
     if not os.path.exists(FONT):
         urllib.request.urlretrieve("https://github.com/google/fonts/raw/main/ofl/jost/Jost%5Bwght%5D.ttf", FONT)
@@ -46,6 +47,25 @@ def exif():
     e[0x013B] = ARTIST
     e[0x8298] = COPY
     return e.tobytes()
+def original(name):
+    # the first version of this photo in the history, if it has no watermark yet
+    try:
+        shas = subprocess.run(["git", "log", "--diff-filter=A", "--format=%H", "--", "images/" + name], capture_output=True, text=True).stdout.split()
+        if not shas:
+            return None
+        data = subprocess.run(["git", "show", shas[-1] + ":images/" + name], capture_output=True).stdout
+        im = Image.open(io.BytesIO(data))
+        if MARK in str(im.getexif().get(0x8298, "")):
+            return None
+        im.load()
+        return im
+    except Exception as e:
+        print("no original for", name, e)
+        return None
+def save_thumb(src, tp):
+    t = ImageOps.exif_transpose(src).convert("RGB")
+    t.thumbnail((1000, 1000), Image.LANCZOS)
+    t.save(tp, "JPEG", quality=78, optimize=True, progressive=True, exif=exif())
 changed = thumbs = 0
 os.makedirs("images/thumbs", exist_ok=True)
 for name in sorted(os.listdir("images")):
@@ -55,22 +75,23 @@ for name in sorted(os.listdir("images")):
     try:
         im = Image.open(path)
         cr = str(im.getexif().get(0x8298, ""))
-        fresh = False
-        if MARK not in cr:
-            im = ImageOps.exif_transpose(im).convert("RGB")
-            im.thumbnail((1800, 1800), Image.LANCZOS)
-            im = watermark(im)
-            im.save(path, "JPEG", quality=80, optimize=True, progressive=True, exif=exif())
-            changed += 1
-            fresh = True
-            print("protected", name)
-            im = Image.open(path)
         tp = os.path.join("images/thumbs", name)
-        if fresh or not os.path.exists(tp):
-            t = ImageOps.exif_transpose(im).convert("RGB")
-            t.thumbnail((1000, 1000), Image.LANCZOS)
-            t.save(tp, "JPEG", quality=78, optimize=True, progressive=True, exif=exif())
+        if MARK not in cr:
+            raw = ImageOps.exif_transpose(im).convert("RGB")
+            raw.thumbnail((1800, 1800), Image.LANCZOS)
+            watermark(raw).save(path, "JPEG", quality=80, optimize=True, progressive=True, exif=exif())
+            changed += 1
+            print("protected", name)
+            save_thumb(raw, tp)
             thumbs += 1
+        elif REBUILD or not os.path.exists(tp):
+            src = original(name)
+            if src is not None:
+                save_thumb(src, tp)
+                thumbs += 1
+            elif not os.path.exists(tp):
+                save_thumb(im, tp)
+                thumbs += 1
     except Exception as e:
         print("skipped", name, e)
 print(changed, "photos protected,", thumbs, "previews made")
