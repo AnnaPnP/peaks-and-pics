@@ -56,3 +56,9 @@ portugal:
     x: 50
     'y': 54.7
     zoom: 1
+france:
+  Chamonix:
+    image: /images/lac-blanc-mxc93ttr-9.jpg
+    x: 50
+    'y': 39
+    zoom: 1
