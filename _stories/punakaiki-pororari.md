@@ -42,27 +42,37 @@ photos:
     portfolio: false
     cover: false
     orient: p
-  - image: /images/punakaiki-pororari-mxc312dv-6.jpg
-    caption: ''
-    portfolio: false
-    cover: false
-    orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-7.jpg
-    caption: ''
-    portfolio: false
-    cover: false
-    orient: p
   - image: /images/punakaiki-pororari-mxc312dv-8.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: p
+  - image: /images/punakaiki-pororari-mxc312dv-7.jpg
+    caption: ''
+    portfolio: false
+    cover: false
+    orient: p
+  - image: /images/punakaiki-pororari-mxc312dv-20.jpg
+    caption: ''
+    portfolio: false
+    cover: true
+    orient: p
+  - image: /images/punakaiki-pororari-mxc312dv-6.jpg
+    caption: ''
+    portfolio: false
+    cover: false
+    orient: l
+  - image: /images/punakaiki-pororari-mxc312dv-12.jpg
+    caption: ''
+    portfolio: false
+    cover: false
+    orient: l
   - image: /images/punakaiki-pororari-mxc312dv-9.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-10.jpg
+  - image: /images/punakaiki-pororari-mxc312dv-16.jpg
     caption: ''
     portfolio: false
     cover: false
@@ -72,7 +82,7 @@ photos:
     portfolio: false
     cover: false
     orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-12.jpg
+  - image: /images/punakaiki-pororari-mxc312dv-10.jpg
     caption: ''
     portfolio: false
     cover: false
@@ -92,11 +102,6 @@ photos:
     portfolio: false
     cover: false
     orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-16.jpg
-    caption: ''
-    portfolio: false
-    cover: false
-    orient: l
   - image: /images/punakaiki-pororari-mxc312dv-17.jpg
     caption: ''
     portfolio: false
@@ -112,11 +117,6 @@ photos:
     portfolio: false
     cover: false
     orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-20.jpg
-    caption: ''
-    portfolio: false
-    cover: true
-    orient: p
   - image: /images/punakaiki-pororari-mxc312dv-21.jpg
     caption: ''
     portfolio: false
@@ -152,27 +152,17 @@ photos:
     portfolio: false
     cover: false
     orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-28.jpg
-    caption: ''
-    portfolio: false
-    cover: false
-    orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-29.jpg
-    caption: ''
-    portfolio: false
-    cover: false
-    orient: l
   - image: /images/punakaiki-pororari-mxc312dv-30.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-31.jpg
+  - image: /images/punakaiki-pororari-mxc312dv-32.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: l
-  - image: /images/punakaiki-pororari-mxc312dv-32.jpg
+  - image: /images/punakaiki-pororari-mxc312dv-31.jpg
     caption: ''
     portfolio: false
     cover: false
