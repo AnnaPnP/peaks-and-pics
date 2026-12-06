@@ -123,6 +123,7 @@ label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-h
 .ph.cv{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .drop{display:block;border:1px dashed var(--muted);padding:22px;text-align:center;color:var(--muted);cursor:pointer;margin-top:12px}
 .drop:hover,.drop.over{border-color:var(--accent);color:var(--fg)}
+#delbox{flex-basis:100%}#delbox:empty{display:none}
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
 .msg{padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface);margin-bottom:18px}
 .msg.ok{border-color:var(--ok)}.msg.bad{border-color:var(--bad)}
@@ -369,8 +370,7 @@ function vStory(orig){
      '<div class="row" style="margin-top:14px"><label class="btn">Choose GPX file(s)<input id="gpxfile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden></label><span id="gpxinfo" class="hint"></span></div>'+
      '<p class="hint">In Komoot on a computer: open the tour → ⋯ → Download GPX. The map and elevation profile are drawn from this file, and distance and ascent are filled in if empty. Tour split into several parts? Select all GPX files at once (hold Ctrl): they are joined into one route, in the order they were recorded.</p></div>'+
    '<div class="card"><h2>Publishing</h2><div class="pubopts"><label><input type="radio" name="pub" value="now"> Publish now</label><label><input type="radio" name="pub" value="draft"> Save as draft <span class="hint">(not on the website yet)</span></label><label><input type="radio" name="pub" value="scheduled"> Publish automatically on <input id="pubat" type="datetime-local"></label></div><p class="hint" id="pubhint"></p></div>'+
-   '<div id="delbox"></div>'+
-   '<div class="bar"><div class="row">'+(orig?'<button class="btn danger" id="del" type="button">Delete story</button>':"")+'</div><div class="row"><button class="btn" id="cancel" type="button">Back</button><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+   '<div class="bar"><div id="delbox"></div><div class="row">'+(orig?'<button class="btn danger" id="del" type="button">Delete story</button>':"")+'</div><div class="row"><button class="btn" id="cancel" type="button">Back</button><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
   var pub=s.status==="draft"?"draft":(s.status==="scheduled"&&pubWhen(s)&&pubWhen(s)>Date.now()?"scheduled":"now");
   function pubUI(){var v=(document.querySelector('input[name=pub]:checked')||{}).value||"now";$("#save").textContent=v==="draft"?"Save draft":v==="scheduled"?"Save & schedule":"Save & publish";
     $("#pubhint").textContent=v==="draft"?"Drafts are only visible here in the editor. Note: your website's files on GitHub are public, so someone looking there directly could find a draft.":v==="scheduled"?"The story appears on your website by itself at this time (your computer's time zone). Until then it is hidden.":""}
