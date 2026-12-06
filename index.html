@@ -61,6 +61,8 @@ h1,h2,h3{font-weight:300;text-wrap:balance;margin:0}
 .frame{overflow:hidden;background:var(--line)}
 .frame img{transition:transform .8s ease,opacity .4s}
 a.card:hover .frame img{transform:scale(1.025)}
+a.card .frame img,a.hero img{object-position:var(--cx,50%) var(--cy,50%);transform:scale(var(--cz,1));transform-origin:var(--cx,50%) var(--cy,50%)}
+a.card:hover .frame img{transform:scale(calc(var(--cz,1) * 1.025))}
 
 /* home */
 .hero{position:relative;display:block;aspect-ratio:16/8;max-height:72vh;width:100%;overflow:hidden;background:var(--line)}
@@ -323,6 +325,7 @@ function boxHtml(b,txt,extra){var al={left:0,center:-50,right:-100}[b.align]!=nu
   return'<div class="wbox"'+(extra||"")+' style="left:'+x+'%;top:'+y+'%;transform:translate('+{left:0,center:-50,right:-100}[al]+'%,-50%);text-align:'+al+';font-family:'+(F[b.font]||F.title)+';font-weight:'+(W[b.weight]||400)+(b.italic?';font-style:italic':'')+';font-size:max(11px,'+(sz/8).toFixed(3)+'cqw);color:'+col+(b.caps?';text-transform:uppercase':'')+'">'+lines+"</div>"}
 function stories(){return state.stories.slice().sort(function(a,b){return (b.year*100+b.month)-(a.year*100+a.month)})}
 function country(id){var c=state.countries.find(function(c){return c.id===id});return c?{id:c.id,name:{en:c.en,de:c.de,no:c.no}}:{id:id,name:{en:id}}}
+function cpStyle(p){var c=p&&p.coverPos;if(!c||typeof c!=="object")return"";var ph=(p.photos||[]).filter(function(x){return x&&x.image}),cv=ph.find(function(x){return x.cover})||ph[0];if(!cv||cv.image!==c.image)return"";var x=+c.x,y=+c.y,z=+c.zoom||1;if(isNaN(x)||isNaN(y))return"";return' style="--cx:'+x+'%;--cy:'+y+'%;--cz:'+z+'"'}
 function cover(p){var ph=(p.photos||[]).filter(function(x){return x&&x.image});var c=ph.find(function(x){return x.cover})||ph[0];return c?asset(c.image):""}
 function rich(x){return esc(x).replace(/\[([^\]\n]+)\]\(#post-([A-Za-z0-9_-]+)\)/g,'<a class="slink" href="#post-$2">$1</a>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+?)\*/g,"<em>$1</em>")}
 function paras(s){return String(s||"").split(/\n+/).filter(function(x){return x.trim()}).map(function(x){x=x.trim();var h=/^#{1,3}\s+(.*)$/.exec(x);return h?'<h3 class="sec">'+rich(h[1])+"</h3>":"<p>"+rich(x)+"</p>"}).join("")}
@@ -356,7 +359,7 @@ function render(){
 window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
 
 function card(p){var c=country(p.country);
-  return'<a class="card" href="#post-'+esc(p.id)+'"><div class="frame">'+timg(cover(p),'class="img" loading="lazy" alt=""')+'</div><div class="eyebrow">'+esc(L(c.name))+(p.trip?" · "+esc(p.trip):"")+"</div><h3>"+esc(L(p.title))+'</h3><div class="meta">'+meta(p)+"</div></a>"}
+  return'<a class="card" href="#post-'+esc(p.id)+'"><div class="frame">'+timg(cover(p),'class="img" loading="lazy" alt=""'+cpStyle(p))+'</div><div class="eyebrow">'+esc(L(c.name))+(p.trip?" · "+esc(p.trip):"")+"</div><h3>"+esc(L(p.title))+'</h3><div class="meta">'+meta(p)+"</div></a>"}
 function countryTiles(){
   var ids=[];stories().forEach(function(p){if(ids.indexOf(p.country)<0)ids.push(p.country)});ids.sort(function(a,b){return abc(L((country(a)||{}).name),L((country(b)||{}).name))});
   return'<div class="countries">'+ids.map(function(id){var c=country(id),ps=stories().filter(function(p){return p.country===id}),n=ps.length;
@@ -364,7 +367,7 @@ function countryTiles(){
 function vHome(){var ps=stories();if(!ps.length)return'<p class="empty">'+esc(t("noPosts"))+"</p>";var f=ps[0],c=country(f.country);
   var hasMap=ps.some(function(p){return p.gpx||p.start}),hm=state.home||{},own=!!hm.photo,POS=["top-left","top-center","top-right","middle-left","middle-center","middle-right","bottom-left","bottom-center","bottom-right"];
   var hero=own?'<div class="hero welcome"><img alt="" src="'+esc(asset(hm.photo))+'"><div class="wsh" style="background:rgba(0,0,0,'+({light:.18,medium:.3,strong:.45}[hm.shade||(hm.boxes?"none":"light")]||0)+')"></div>'+homeBoxes(hm).map(function(b){var tx=L({en:b.text_en,de:b.text_de,no:b.text_no});return tx?boxHtml(b,tx):""}).join("")+'</div>'
-    :'<a class="hero" href="#post-'+esc(f.id)+'"><img alt="" src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
+    :'<a class="hero" href="#post-'+esc(f.id)+'"><img alt=""'+cpStyle(f)+' src="'+esc(cover(f))+'"><div class="cap"><div class="eyebrow">'+esc(L(c.name))+(f.trip?" · "+esc(f.trip):"")+"</div><h2>"+esc(L(f.title))+"</h2></div></a>";
   var h=(hasMap?'<div class="top">':'')+hero+(hasMap?'<div class="top-map"><div id="world" aria-label="'+esc(t("whereBeen"))+'"></div></div></div>':'');
   var s0=own?0:1;if(ps.length>s0)h+='<div class="section-h"><span class="eyebrow">'+esc(t("latest"))+'</span><a href="#blog">'+esc(t("allPosts"))+' →</a></div><div class="rail"><button type="button" class="rail-b prev" data-rail="-1" aria-label="Previous">‹</button><div class="rail-track">'+ps.slice(s0).map(card).join("")+'</div><button type="button" class="rail-b next" data-rail="1" aria-label="Next">›</button></div>';
   return h+'<div class="section-h"><span class="eyebrow">'+esc(t("countries"))+"</span></div>"+countryTiles()+'<div class="section-h"><span class="eyebrow">'+esc(tn("types"))+"</span></div>"+typeTiles()}
