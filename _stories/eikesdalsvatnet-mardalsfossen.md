@@ -30,7 +30,7 @@ photos:
   - image: /images/eikesdalsvatnet-mardalsfossen-mxi2pt1p-3.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
     orient: l
   - image: /images/eikesdalsvatnet-mardalsfossen-mxi2pt1p-4.jpg
     caption: ''
