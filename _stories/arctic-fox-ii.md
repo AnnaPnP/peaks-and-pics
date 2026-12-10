@@ -4,7 +4,7 @@ title_de: ''
 title_no: ''
 country: norway
 type: wildlife
-trip: ''
+trip: Svalbard
 year: 2024
 month: 4
 distance: ''
