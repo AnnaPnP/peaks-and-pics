@@ -20,16 +20,16 @@ photos:
     portfolio: true
     cover: false
     orient: l
-  - image: /images/random-birds-mx81wv4m-1.jpg
-    caption: ''
-    portfolio: false
-    cover: true
-    orient: p
   - image: /images/random-birds-mx81wv4m-3.jpg
     caption: ''
     portfolio: false
     cover: false
     orient: l
+  - image: /images/random-birds-mx81wv4m-1.jpg
+    caption: ''
+    portfolio: false
+    cover: true
+    orient: p
   - image: /images/random-birds-mx81wv4m-4.jpg
     caption: ''
     portfolio: false
