@@ -107,6 +107,14 @@ label.f textarea{min-height:240px;font-family:var(--serif);font-size:17px;line-h
 .jarr{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}
 .jarr button{background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:4px;width:30px;height:28px;cursor:pointer;font-size:15px}
 .jarr button:disabled{opacity:.3;cursor:default}
+.jrm{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.jrm:hover{background:#b4442f}
+.jsrc{position:absolute;left:6px;bottom:8px;max-width:calc(100% - 84px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 6px;pointer-events:none}
+.jcap{position:absolute;left:6px;bottom:6px;width:calc(100% - 84px);font-size:12px;padding:3px 6px;border:0;background:rgba(255,255,255,.88);color:#111}
+.pk{display:flex;flex-wrap:wrap;gap:6px}
+.pk button{padding:0;border:2px solid transparent;background:var(--line);cursor:pointer;width:96px;height:72px;overflow:hidden}
+.pk button:hover{border-color:var(--accent)}
+.pk img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:640px){.jgrid{--rh:100px}}
 .ph .t em{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:11px;padding:2px 6px}
 .ph .t .ori{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 6px;pointer-events:none}
@@ -299,7 +307,7 @@ function start(){
     var paths=t.tree.filter(function(x){return x.type==="blob"&&/^_stories\/[^\/]+\.md$/.test(x.path)}).map(function(x){return x.path});
     return Promise.all([Promise.all(paths.map(function(p){return readFile(p).then(function(txt){var d=parseFM(txt);d.__path=p;return d})})),readFile("_data/countries.yml"),readFile("_data/about.yml"),readFile("_data/style.yml"),readFile("_data/home.yml"),readFile("_data/country_photos.yml"),readFile("_data/portfolio.yml"),readFile("_data/trip_photos.yml"),readFile("_data/settings.yml")]);
   }).then(function(r){
-    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};S.cphotos=jsyaml.load(r[5]||"{}")||{};var po=jsyaml.load(r[6]||"{}")||{};S.porder=Array.isArray(po.order)?po.order:[];S.tphotos=jsyaml.load(r[7]||"{}")||{};S.settings=jsyaml.load(r[8]||"{}")||{};
+    S.stories=r[0];S.countries=jsyaml.load(r[1]||"[]")||[];S.about=jsyaml.load(r[2]||"{}")||{};S.style=jsyaml.load(r[3]||"{}")||{};S.home=jsyaml.load(r[4]||"{}")||{};S.cphotos=jsyaml.load(r[5]||"{}")||{};var po=jsyaml.load(r[6]||"{}")||{};S.porder=Array.isArray(po.order)?po.order:[];S.pextra=Array.isArray(po.extra)?po.extra:[];S.tphotos=jsyaml.load(r[7]||"{}")||{};S.settings=jsyaml.load(r[8]||"{}")||{};
     $("#nav").hidden=false;show(S.view);
   }).catch(function(e){if(e&&(e.status===401||e.status===403))vLogin("Your key no longer works. Please set up a new one.");else $("#view").innerHTML='<div class="msg bad">Couldn\'t load your website. Check your internet connection and reload this page.</div>'});
 }
@@ -599,24 +607,50 @@ function vCountries(){
 }
 
 function vPortfolio(){
-  var list=[],R={},from=-1;sorted().forEach(function(s){(s.photos||[]).forEach(function(p){if(p&&p.image&&p.portfolio&&!list.some(function(x){return x.image===p.image}))list.push(p)})});
-  var ord=S.porder||[];list=list.map(function(p,i){var k=ord.indexOf(p.image);return{p:p,i:i,k:k<0?1e6:k}}).sort(function(a,b){return a.k-b.k||a.i-b.i}).map(function(x){return x.p});
-  var h='<h1>Portfolio</h1><p class="hint" style="margin:-8px 0 18px">Drag the photos into the order you like, or use the arrows. The website shows them in this order, left to right and row by row, and fits them into neat rows by itself. To add or remove a photo, tick or untick “Portfolio” on that photo in its story.</p>';
-  if(!list.length)h+='<p class="hint">No portfolio photos yet. Tick “Portfolio” on a photo in a story.</p>';
-  h+='<div class="card"><div class="jgrid" id="pg"></div></div><div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
+  var R={},from=-1,dirty=[],stamp=Date.now().toString(36),up=0,list=[];
+  sorted().forEach(function(s){(s.photos||[]).forEach(function(p){if(p&&p.image&&p.portfolio&&!list.some(function(x){return x.p.image===p.image}))list.push({p:p,s:s})})});
+  (S.pextra||[]).forEach(function(e){if(e&&e.image&&!list.some(function(x){return x.p.image===e.image}))list.push({p:{image:e.image,caption:e.caption||"",orient:e.orient||""},s:null})});
+  var ord=S.porder||[];list=list.map(function(x,i){var k=ord.indexOf(x.p.image);x.k=k<0?1e6:k;x.i=i;return x}).sort(function(a,b){return a.k-b.k||a.i-b.i});
+  var h='<h1>Portfolio</h1><p class="hint" style="margin:-8px 0 14px">Drag the photos into the order you like, or use the arrows; the website shows them in this order and fits them into neat rows by itself. Remove a photo with ×. Removing a photo that belongs to a story also unticks “Portfolio” in that story (the photo stays in the story). Ticking “Portfolio” on a photo in a story still works as before.</p>'+
+    '<div class="row" style="gap:10px;margin:0 0 14px;flex-wrap:wrap"><label class="btn">Upload photos<input id="pfiles" type="file" accept="image/*" multiple hidden></label><button class="btn" type="button" id="padd">Add photos from your stories</button></div>'+
+    '<div class="card" id="ppick" hidden></div>'+
+    '<div class="card"><p class="hint" id="pempty" style="margin:0" hidden>No portfolio photos yet. Upload some, add them from your stories, or tick “Portfolio” on a photo in a story.</p><div class="jgrid" id="pg"></div></div><div class="bar"><span></span><div class="row"><button class="btn primary" id="save" type="button">Save &amp; publish</button></div></div>';
   $("#view").innerHTML=h;var pg=$("#pg");
-  function draw(){pg.innerHTML=list.map(function(p,i){var r=R[p.image]||(p.orient==="p"?0.6667:1.5);return'<div class="jitem" draggable="true" data-i="'+i+'" style="--r:'+r+'"><img alt="" src="'+esc(siteUrl(p.image))+'" data-src="'+esc(p.image)+'"><span class="jnum">'+(i+1)+'</span><div class="jarr"><button type="button" data-mv="-1" aria-label="Move earlier"'+(i?"":" disabled")+'>←</button><button type="button" data-mv="1" aria-label="Move later"'+(i<list.length-1?"":" disabled")+'>→</button></div></div>'}).join("");
-    Array.prototype.forEach.call(pg.querySelectorAll("img"),function(im){function fit(){if(im.naturalWidth){var r=+(im.naturalWidth/im.naturalHeight).toFixed(4);R[im.getAttribute("data-src")]=r;im.parentNode.style.setProperty("--r",r)}}if(im.complete)fit();else im.onload=fit})}
+  function key(p){return p.image||p.preview}
+  function draw(){$("#pempty").hidden=list.length>0;pg.innerHTML=list.map(function(x,i){var p=x.p,r=R[key(p)]||(p.orient==="p"?0.6667:1.5);return'<div class="jitem" draggable="true" data-i="'+i+'" style="--r:'+r+'"><img alt="" src="'+esc(p.preview||siteUrl(p.image))+'" data-src="'+esc(key(p))+'"><span class="jnum">'+(i+1)+'</span><button type="button" class="jrm" data-rm title="Remove from portfolio" aria-label="Remove from portfolio">×</button>'+
+      (x.s?'<span class="jsrc">'+esc(x.s.title_en||"")+"</span>":'<input class="jcap" data-cap type="text" placeholder="Caption (optional)" value="'+esc(p.caption||"")+'">')+
+      '<div class="jarr"><button type="button" data-mv="-1" aria-label="Move earlier"'+(i?"":" disabled")+'>←</button><button type="button" data-mv="1" aria-label="Move later"'+(i<list.length-1?"":" disabled")+'>→</button></div></div>'}).join("");
+    Array.prototype.forEach.call(pg.querySelectorAll("img"),function(im){function fit(){if(im.naturalWidth){var r=+(im.naturalWidth/im.naturalHeight).toFixed(4),it=list[+im.parentNode.getAttribute("data-i")];R[im.getAttribute("data-src")]=r;im.parentNode.style.setProperty("--r",r);if(it&&!it.s)it.p.orient=r<1?"p":"l"}}if(im.complete)fit();else im.onload=fit})}
+  function pick(){var box=$("#ppick");if(box.hidden)return;var hh='<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><b>Click a photo to add it to the portfolio</b><button class="btn" type="button" id="pclose">Done</button></div>',n=0;
+    sorted().forEach(function(s){var ph=(s.photos||[]).filter(function(p){return p&&p.image&&!p.portfolio});if(!ph.length)return;n+=ph.length;
+      hh+='<div class="hint" style="margin:10px 0 6px">'+esc(s.title_en||"")+'</div><div class="pk">'+ph.map(function(p){var t=String(p.image).replace(/\/images\/([^\/]+)$/,"/images/thumbs/$1");return'<button type="button" data-padd="'+esc(p.image)+'" data-st="'+esc(s.__path)+'" title="Add to portfolio"><img alt="" loading="lazy" src="'+esc(siteUrl(t))+'" onerror="this.onerror=null;this.src=\''+esc(siteUrl(p.image))+'\'"></button>'}).join("")+"</div>"});
+    if(!n)hh+='<p class="hint">All photos from your stories are already in the portfolio.</p>';box.innerHTML=hh;$("#pclose").onclick=function(){box.hidden=true}}
+  function mark(s){if(s&&dirty.indexOf(s)<0)dirty.push(s)}
   function move(a,b){if(a<0||b<0||a>=list.length||b>=list.length||a===b)return;var x=list.splice(a,1)[0];list.splice(b,0,x);draw()}
-  pg.addEventListener("click",function(e){var b=e.target.closest("[data-mv]");if(!b)return;var i=+b.closest("[data-i]").getAttribute("data-i");move(i,i+(+b.getAttribute("data-mv")))});
-  pg.addEventListener("dragstart",function(e){var it=e.target.closest("[data-i]");if(!it)return;from=+it.getAttribute("data-i");it.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(from))}catch(er){}});
+  pg.addEventListener("click",function(e){var b=e.target.closest("[data-mv]");if(b){var i=+b.closest("[data-i]").getAttribute("data-i");move(i,i+(+b.getAttribute("data-mv")));return}
+    var rm=e.target.closest("[data-rm]");if(rm){var j=+rm.closest("[data-i]").getAttribute("data-i"),x=list[j];if(x.s){x.p.portfolio=false;mark(x.s)}list.splice(j,1);draw();pick()}});
+  pg.addEventListener("input",function(e){var c=e.target.closest("[data-cap]");if(!c)return;var x=list[+c.closest("[data-i]").getAttribute("data-i")];if(x)x.p.caption=c.value});
+  pg.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest("input"))return;var it=e.target.closest("[data-i]");if(!it)return;from=+it.getAttribute("data-i");it.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(from))}catch(er){}});
   pg.addEventListener("dragover",function(e){var it=e.target.closest("[data-i]");if(!it||from<0)return;e.preventDefault();Array.prototype.forEach.call(pg.querySelectorAll(".over"),function(x){if(x!==it)x.classList.remove("over")});it.classList.add("over")});
   pg.addEventListener("drop",function(e){var it=e.target.closest("[data-i]");if(!it||from<0)return;e.preventDefault();var to=+it.getAttribute("data-i"),f=from;from=-1;move(f,to)});
   pg.addEventListener("dragend",function(){from=-1;Array.prototype.forEach.call(pg.querySelectorAll(".drag,.over"),function(x){x.classList.remove("drag","over")})});
+  $("#padd").onclick=function(){var box=$("#ppick");box.hidden=!box.hidden;pick()};
+  $("#ppick").addEventListener("click",function(e){var b=e.target.closest("[data-padd]");if(!b)return;var s=S.stories.find(function(x){return x.__path===b.getAttribute("data-st")});if(!s)return;var p=(s.photos||[]).find(function(q){return q&&q.image===b.getAttribute("data-padd")});if(!p)return;p.portfolio=true;mark(s);list.push({p:p,s:s});draw();pick()});
+  $("#pfiles").onchange=function(){var fs=Array.prototype.filter.call(this.files,function(f){return/^image\//.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name)});this.value="";if(!fs.length)return;
+    up+=fs.length;$("#save").disabled=true;status("Preparing "+up+" photo"+(up>1?"s":"")+"…");
+    fs.reduce(function(ch,f){return ch.then(function(){return shrink(f).then(function(blob){return rawThumb(blob).then(function(tb){list.push({p:{preview:URL.createObjectURL(blob),blob:blob,thumb:tb,pending:true,caption:"",orient:""},s:null});draw()})}).catch(function(err){status(esc(f.name)+": "+esc(err.message),"bad")}).then(function(){up--;if(!up){$("#save").disabled=false;if(!/bad/.test($("#status").innerHTML))status("")}else status("Preparing "+up+" photo"+(up>1?"s":"")+"…")})})},Promise.resolve())};
   draw();
-  $("#save").onclick=function(){var btn=this,out=list.map(function(p){return p.image});btn.disabled=true;status("Saving…");
-    commit([{path:"_data/portfolio.yml",text:jsyaml.dump({order:out},{lineWidth:-1})}],"Update portfolio order").then(function(){S.porder=out;btn.disabled=false;status('Saved. Your website updates in about 1–2 minutes. <a href="./#portfolio" target="_blank" rel="noopener">View portfolio ↗</a>',"ok")}).catch(function(e){btn.disabled=false;status(errText(e),"bad")})};
+  $("#save").onclick=function(){if(up)return;var btn=this,files=[],k=0;btn.disabled=true;status("Saving…");
+    list.forEach(function(x){if(x.p.pending){k++;var path="images/portfolio-"+stamp+"-"+k+".jpg";files.push({path:path,blob:x.p.blob});if(x.p.thumb)files.push({path:"images/thumbs/portfolio-"+stamp+"-"+k+".jpg",blob:x.p.thumb});x.p.newImage="/"+path}});
+    var order=list.map(function(x){return x.p.newImage||x.p.image}),extra=list.filter(function(x){return!x.s}).map(function(x){return{image:x.p.newImage||x.p.image,caption:x.p.caption||"",orient:x.p.orient||""}});
+    files.push({path:"_data/portfolio.yml",text:jsyaml.dump({order:order,extra:extra},{lineWidth:-1})});
+    dirty.forEach(function(s){var o={};Object.keys(s).forEach(function(kk){if(kk.slice(0,2)!=="__")o[kk]=s[kk]});files.push({path:s.__path,text:dumpFM(o)})});
+    Promise.all(files.map(function(f){return f.blob?f.blob.arrayBuffer().then(function(b){return{path:f.path,base64:b64(b)}}):f})).then(function(all){
+      return commit(all,"Update portfolio",function(i,n){if(n>2)status("Saving… uploading file "+Math.min(i,n)+" of "+n+". Please keep this page open.")})}).then(function(){
+      list.forEach(function(x){if(x.p.newImage){x.p.image=x.p.newImage;delete x.p.newImage;delete x.p.pending;delete x.p.blob;delete x.p.thumb}});S.porder=order;S.pextra=extra;dirty=[];stamp=Date.now().toString(36);btn.disabled=false;
+      status('Saved. Your website updates in about 1–2 minutes. <a href="./#portfolio" target="_blank" rel="noopener">View portfolio ↗</a>',"ok")}).catch(function(e){list.forEach(function(x){delete x.p.newImage});btn.disabled=false;status(errText(e),"bad")})};
 }
+
 
 function vAbout(){
   var a=JSON.parse(JSON.stringify(S.about||{})),lang="en",photo=null,photo2=null;
