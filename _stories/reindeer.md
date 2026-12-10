@@ -27,7 +27,7 @@ photos:
   - image: /images/reindeer-mxi11fzu-2.jpg
     caption: ''
     portfolio: false
-    cover: false
+    cover: true
     orient: p
   - image: /images/reindeer-mxi11fzu-3.jpg
     caption: ''
