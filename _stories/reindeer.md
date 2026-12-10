@@ -64,4 +64,9 @@ text_no: |-
   Da et reinsdyr plutselig krysset veien, stoppet vi bilen en liten stund. Fra veikanten fikk jeg øye på en liten flokk. Reinsdyret som nettopp hadde krysset veien, sto først i motlys. Fargene var så intense at jeg faktisk måtte redusere en god del av metningen under etterbehandlingen for at bildet ikke skulle se for unaturlig ut.
   Noen meter lenger borte sto flere reinsdyr rett foran en innsjø. Det at jeg fotograferte gjennom noen busker, ga bildene faktisk en veldig fin, naturlig innramming.
   Selv om jeg skriver så rolig om det her, klarte jeg nesten ikke å stå stille da det skjedde. Jeg var så utrolig glad for dette tilfeldige møtet! Helt siden den helgen har jeg vært fullstendig opphengt i de knallgule høstfargene og prøver derfor å få mest mulig ut av hver eneste september.
+cover_pos:
+  image: /images/reindeer-mxi11fzu-2.jpg
+  x: 33.5
+  'y': 53.1
+  zoom: 1.35
 ---
