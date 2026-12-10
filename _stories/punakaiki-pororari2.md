@@ -1,5 +1,5 @@
 ---
-title_en: Punakaiki - Pororari2
+title_en: Punakaiki - Pororari
 title_de: ''
 title_no: ''
 country: new-zealand
